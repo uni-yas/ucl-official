@@ -37,8 +37,8 @@
 
     ['Products', '製品'],
     ['Services', 'サービス'],
-    ['Products and services', '製品とサービス'],
-    ['Explore products and services', '製品・サービスを見る'],
+    ['Services and products', 'サービスと製品'],
+    ['Explore services and products', 'サービス・製品を見る'],
     ['On this page', 'このページ内の移動'],
     ['Released', '公開日'],
     ['October 1, 2026', '2026年10月1日'],
@@ -52,11 +52,6 @@
     ['Visit product website', '製品サイトを見る'],
     ['QuotaEcho app and sample usage screen', 'QuotaEchoのアプリアイコンと利用状況のサンプル画面'],
     ['QuotaEcho sample screen comparing time left, amount left, and the gap between them.', '時間の残り、利用枠の残り、その差を見比べるQuotaEchoのサンプル画面。'],
-    ['Discover your taste. Explore other perspectives.', '自分の好みを知る。誰かの感性に出会う。'],
-    ['A visual discovery app built around choosing between two images. Explore what draws you in, see how your preferences compare with others, and discover how people respond to your own images.', '2枚の画像から選ぶことを通じて、自分の好みを探るアプリです。何に惹かれるのか、他の人とはどこが似ていて、どこが違うのか。自分が投稿した画像への反応も、新しい発見につながります。'],
-    ['SenseGap image choices', 'SenseGapで見比べる2枚の画像'],
-    ['A neon-lit city on a rainy evening.', '雨の夜、ネオンに照らされた街。'],
-    ['A quiet turquoise lake surrounded by mountains.', '山々に囲まれた、静かな青緑色の湖。'],
     ['A research prototype for screening material candidates and reviewing those outside standard selection rules. It is designed to make selection criteria and decisions traceable, and to organize candidates for further computational or experimental evaluation.', '材料候補の選別と、標準の選定ルールに当てはまらない候補の再評価を扱う、研究用プロトタイプです。選定基準や判断の経緯を追跡できる形で残し、その後の計算評価や実験に進める候補を整理することを目指しています。'],
     ['Practical technology for your everyday work.', '日々の仕事に、使える技術を。'],
     ['We help businesses simplify everyday work, build practical digital tools, and turn scattered information into usable data.', '日々の業務をシンプルにすること。実務に役立つデジタルツールをつくること。散らばった情報を使えるデータに整えること。事業に合わせて、必要なところからお手伝いします。'],
@@ -81,7 +76,6 @@
   // The original text nodes are restored before each language render.
   const japanesePhrases = new Map([
     ["Codexの利用状況を、もっとわかりやすく。", ["Codexの利用状況を、", "もっとわかりやすく。"]],
-    ["自分の好みを知る。誰かの感性に出会う。", ["自分の好みを知る。", "誰かの感性に出会う。"]],
     ["科学の発想を、役立つ技術へ。", ["科学の発想を、", "役立つ技術へ。"]],
     ["日々の仕事に、使える技術を。", ["日々の仕事に、", "使える技術を。"]],
     ["改善したいことを、お聞かせください。", ["改善したいことを、", "お聞かせください。"]],
@@ -161,8 +155,8 @@
 
     for (const productLink of document.querySelectorAll('.products-content .portfolio-link[href*="/apple/quotaecho/"], [data-quotaecho-link]')) {
       productLink.href = locale === 'ja'
-        ? 'https://universion-closure-logic.com/apple/quotaecho/'
-        : 'https://universion-closure-logic.com/apple/quotaecho/en/';
+        ? '/apple/quotaecho/'
+        : '/apple/quotaecho/en/';
       productLink.hreflang = locale;
     }
 

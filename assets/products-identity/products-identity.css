@@ -19,8 +19,8 @@ html[data-page="products"] .portfolio-visual{border-radius:14px}
 html[data-page="products"] .visual-mge>img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain}
 html[data-page="products"] .quotaecho-app-screen{width:auto;height:84%;max-width:48%;object-fit:contain;right:18%;top:8%;transform:rotate(-3deg)}
 html[data-page="products"] .quotaecho-app-icon{width:18%;height:auto;left:19%;top:32%}
-html[data-page="products"] .sensegap-pair{width:78%;gap:4%;height:auto}
-html[data-page="products"] .sensegap-pair img{aspect-ratio:1;object-fit:cover}
+
+
 html[data-page="products"] .service-visual{margin:14px 0 22px}
 html[data-page="products"] .service-visual::before{display:none}
 html[data-page="products"] .service-visual img{width:100%;height:100%;object-fit:contain;opacity:1;filter:none}

@@ -8,7 +8,7 @@
     if (home) home.setAttribute('aria-label', japanese ? 'Universion Closure Logic — ホーム' : 'Universion Closure Logic — Home');
     for (const text of document.querySelectorAll('[data-ucl-back-label]')) text.textContent = japanese ? 'ページの先頭へ' : 'Back to top';
     for (const text of document.querySelectorAll('[data-ucl-footer-company]')) text.textContent = japanese ? '株式会社 Universion Closure Logic' : 'Universion Closure Logic';
-    const names = {research:'RESEARCH',company:'COMPANY',products:'PRODUCTS & SERVICES',contact:'CONTACT'};
+    const names = {research:'RESEARCH',company:'COMPANY',products:'SERVICES & PRODUCTS',contact:'CONTACT'};
     const kicker = document.querySelector('[data-section-kicker]');
     if (kicker) kicker.textContent = names[root.dataset.page] || '';
   }

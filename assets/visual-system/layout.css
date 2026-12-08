@@ -10,7 +10,6 @@
  html body :is(.company-identity,.products-identity,.contact-identity),
  html body.research-page .research-identity{width:100%;max-width:520px;margin:0 auto}
  html[data-page="contact"] .contact-content{padding-top:0}
- html[data-page="products"] .portfolio-entry:first-child{background-position:left top}
  html[data-page="products"] .portfolio-jump{padding-top:20px;padding-bottom:0}
  html[data-page="company"] .company-facts-layout{grid-template-columns:minmax(0,var(--desktop-left)) minmax(0,var(--desktop-right));gap:var(--desktop-gap)}
  html body.research-page .overview-text p{font-size:16px;line-height:1.95;letter-spacing:0}

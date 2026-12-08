@@ -53,23 +53,22 @@
   .company-business-list{font-size:16px;line-height:1.9}
   .company-business-list li{padding:18px 0;gap:14px}
   .company-business-list p{margin:0}
-  .products-content>.portfolio-jump{grid-column:2;grid-row:1;align-self:start;z-index:1;position:relative;margin:0;padding:0 0 20px;min-width:0;justify-content:flex-start}
-  .portfolio-products,.portfolio-list{display:contents}
-  .portfolio-products>#portfolio-products-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .portfolio-entry{grid-row:2;padding:34px 0 0;margin-top:72px;min-width:0;display:flex;flex-direction:column;border-top:1px solid #74829926}
-  .portfolio-entry:first-child{grid-column:2;grid-row:1;margin:0;padding:66px 0 0;border-top:0}
-  .portfolio-entry:nth-child(2){grid-column:1}
-  .portfolio-entry:nth-child(3){grid-column:2}
+  .portfolio-services{display:contents}
+  .portfolio-service-intro{grid-column:2;grid-row:1;min-width:0}
+  .portfolio-services>.portfolio-service-list{grid-column:1/-1;grid-row:2}
+  .service-options{grid-column:1/-1;grid-row:3;min-width:0}
+  .portfolio-products{grid-column:1/-1;grid-row:4;min-width:0;margin-top:88px}
+  .portfolio-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--desktop-gap)}
+  .portfolio-list>.portfolio-entry{min-width:0;display:flex;flex-direction:column;padding:12px 0 0;margin:0;border:0}
   .portfolio-entry h3{font-size:34px;line-height:1.25}
   .products-content .portfolio-lead,.products-content:lang(ja) .portfolio-lead{font-size:18px;line-height:1.7;letter-spacing:0}
   .portfolio-visual{width:100%;aspect-ratio:1.9;margin:22px 0 26px}
   .portfolio-entry .portfolio-link{align-self:flex-start}
-  .sensegap-pair{width:80%;gap:15px}
+  
   .quotaecho-app-screen{width:40%;right:16%;top:8%}
   .quotaecho-app-icon{width:17%;left:20%;top:28%}
   .quotaecho-orbit{width:50%;left:5%;top:-8%}
-  .portfolio-services{grid-column:1/-1;grid-row:3;margin-top:88px;min-width:0}
-  .portfolio-services>.research-lead,.portfolio-services>p{max-width:680px}
+  .portfolio-service-intro>p{max-width:680px}
   .portfolio-service-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:34px}
   .portfolio-service-list .field-copy{display:flex;flex-direction:column}
   .portfolio-service-list .field-copy h3{min-height:64px}

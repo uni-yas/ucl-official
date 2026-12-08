@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="株式会社Universion Closure Logicの公式サイト。研究、製品・サービス、会社概要、お問い合わせをご案内します。">
+  <meta name="description" content="株式会社Universion Closure Logicの公式サイト。研究、サービス・製品、会社概要、お問い合わせをご案内します。">
   <link rel="canonical" href="https://universion-closure-logic.com/">
   <meta name="theme-color" content="#fcfcfd">
   <title>株式会社Universion Closure Logic｜公式サイト</title>
@@ -13,9 +13,9 @@
   <link rel="icon" href="/ucl-favicon-32.png?v=ucl-20261012-1" type="image/png" sizes="32x32">
   <link rel="icon" href="/ucl-favicon.svg?v=ucl-20261012-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ucl-20261012-1" sizes="180x180">
-  <link rel="stylesheet" href="/ucl-identity.css?v=mobile-20261012-2">
-  <link rel="stylesheet" href="/ucl-layout.css?v=desktop-20261014-4">
-  <link rel="stylesheet" href="/ucl-desktop.css?v=desktop-20261014-4">
+  <link rel="stylesheet" href="/ucl-identity.css?v=services-20261208">
+  <link rel="stylesheet" href="/ucl-layout.css?v=services-20261208">
+  <link rel="stylesheet" href="/ucl-desktop.css?v=services-20261208">
   <noscript><style>.fallback{opacity:1;visibility:visible}</style></noscript>
   <script type="importmap">{"imports":{"three":"/ucl-three.module.min.js","three/addons/loaders/SVGLoader.js":"/ucl-SVGLoader.js"}}</script>
 <style data-ucl-intro="emergence-20261012-1">
@@ -32,7 +32,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
  document.documentElement.setAttribute('data-intro-pending','');
  window.setTimeout(()=>document.documentElement.removeAttribute('data-intro-pending'),20000);
 }
-</script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/contact-identity/contact-identity.css?v=1"><link rel="stylesheet" href="/assets/products-identity/products-identity.css?v=1"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/company-identity/company-identity.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=1"><link rel="stylesheet" href="/assets/visual-system/layout.css?v=2"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1"><link rel="stylesheet" href="/assets/news-identity/news.css?v=8"></head>
+</script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/contact-identity/contact-identity.css?v=1"><link rel="stylesheet" href="/assets/products-identity/products-identity.css?v=services-20261208"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/company-identity/company-identity.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=services-20261208"><link rel="stylesheet" href="/assets/visual-system/layout.css?v=2"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1"><link rel="stylesheet" href="/assets/news-identity/news.css?v=8"><style>
+.home-destinations{position:absolute;inset-inline:12px;bottom:calc(192px + env(safe-area-inset-bottom,0px));display:flex;gap:8px 20px;justify-content:center;align-items:center;flex-wrap:wrap}
+.home-destinations a{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:500;font-size:14px;line-height:1.45;color:#273f40;text-decoration:underline;text-decoration-color:#768e8c;text-underline-offset:5px}
+.home-destinations a:focus-visible,.other-support summary:focus-visible{outline:2px solid #426463;outline-offset:3px}
+@media(min-width:1100px){.home-destinations{bottom:108px}}
+.other-support{margin:24px 0 0;border-top:1px solid #a5b4b2;padding:10px 0}
+.contact-intro [data-contact-copy="rdGuidance"]{max-width:52ch;margin:12px 0 0;line-height:1.7}
+.other-support summary{cursor:pointer;padding:10px 0;font-weight:500}.other-support p{margin:6px 0 12px}
+</style><link rel="stylesheet" href="/assets/research-services/design.css?v=20261208-5"></head>
 <body class="ucl-continuous-surface"><div class="ucl-page-background" aria-hidden="true"></div>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
@@ -76,7 +84,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
     </a>
     <a class="global-link" href="/products/?lang=ja" data-page-link="products">
       <svg class="ui-icon" aria-hidden="true"><use href="#icon-products"/></svg>
-      <span class="nav-label"><span>Products &amp;</span><span>Services</span></span>
+      <span class="nav-label"><span>Services &amp;</span><span>Products</span></span>
     </a>
     <a class="global-link nav-contact" href="/contact/?lang=ja" data-page-link="contact">
       <svg class="ui-icon" aria-hidden="true"><use href="#icon-contact"/></svg>
@@ -102,11 +110,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
     <section data-ucl-scroller class="home-view" aria-labelledby="home-heading" tabindex="0">
       <div class="home-hero">
         <h1 class="sr-only" id="home-heading" tabindex="-1">Universion Closure Logic</h1>
+        <div class="home-destinations"><a href="/research/en/#publications" data-research-target="publications" data-content-ja="研究成果を見る">Explore the research</a><a href="/contact/?lang=en" data-rd-contact data-content-ja="研究開発を相談する">Discuss an R&amp;D project</a></div>
         <button class="home-news-cue" type="button" aria-label="Scroll to news"><span class="news-cue-label" lang="en">NEWS</span><svg class="news-down-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></button>
       </div>
       <section class="home-news" aria-labelledby="news-heading">
         <h2 class="ucl-chapter-rule" id="news-heading" tabindex="-1">News</h2>
         <ol class="news-list" role="list">
+<li class="news-item" data-research-news="hexagonal-strip-equality"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-12-07" data-content-ja="2026年12月7日">December 7, 2026</time><h3><a data-research-target="hexagonal-strip-equality" href="/research/en/#hexagonal-strip-equality" data-content-ja="六角格子の帯の最小密度を全幅で決定したプレプリントを公開">New preprint on the minimum locating-dominating density at every strip width</a></h3><p data-content-ja="GomesとWakabayashiの予想9を扱った論文と検算資料をZenodoで公開しました。">The paper resolves Conjecture 9 of Gomes and Wakabayashi. The preprint and verification materials are available on Zenodo.</p></div></li>
 <li class="news-item" data-research-news="pauli-affine-threshold-limits"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-11-25" data-content-ja="2026年11月25日">November 25, 2026</time><h3><a data-research-target="pauli-affine-threshold-limits" href="/research/en/#pauli-affine-threshold-limits" data-content-ja="Pauli測定記録の単一閾値による判定の限界を、プレプリントとして公開">New preprint: limits of single-threshold tests on Pauli measurement records</a></h3><p  data-content-ja="校正記録を集約した条件の下で、重み付き和による判定と複合検定を比較しました。論文と検算資料をZenodoで公開しています。">We compare a weighted-sum test with a joint test under pooled calibration. The paper and verification materials are available on Zenodo.</p><p><a data-research-target="pauli-affine-threshold-limits" href="/research/en/#pauli-affine-threshold-limits" data-content-ja="研究成果を見る">Explore the research</a></p></div></li>
 <li class="news-item" data-research-news="twelve-qubit-pauli-certification"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-11-21" data-content-ja="2026年11月21日">November 21, 2026</time><h3><a data-research-target="twelve-qubit-pauli-certification" href="/research/en/#twelve-qubit-pauli-certification" data-content-ja="同じ測定記録からの12量子ビット状態認証を、プレプリントとして公開">New preprint: certifying a twelve-qubit state from the same measurement record</a></h3><p  data-content-ja="局所Pauli測定の同じ記録を使う二つの認証手法を比較しました。論文と、日英ガイド付きの検算資料をZenodoで公開しています。">We compare two certification rules using the same local Pauli measurement record. The paper and verification materials, including a bilingual guide, are available on Zenodo.</p><p><a data-research-target="twelve-qubit-pauli-certification" href="/research/en/#twelve-qubit-pauli-certification" data-content-ja="研究成果を見る">Explore the research</a></p></div></li>
 <li class="news-item" data-research-news="ono-shiozaki-band-sum-finite-mesh"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-11-12" data-content-ja="2026年11月12日">November 12, 2026</time><h3><a data-research-target="ono-shiozaki-band-sum-finite-mesh" href="/research/en/#ono-shiozaki-band-sum-finite-mesh" data-content-ja="Ono–Shiozaki論文の予想1の証明と、トポロジカル不変量の有限メッシュ評価を公開">Ono–Shiozaki Conjecture 1 and finite-mesh evaluation: new preprint</a></h3><p data-content-ja="電子バンドの構成における予想1を証明し、原著の規約と適合条件の下で、対称性クラスAIの遷移符号を有限メッシュから評価する定理をまとめました。論文とHTML検算ガイドをZenodoで公開しています。">A proof in the original electronic-band setting, together with finite-mesh evaluation of symmetry-class AI transition signs under the source conventions and admissibility conditions. The paper and HTML verification guide are available on Zenodo.</p><p><a data-research-target="ono-shiozaki-band-sum-finite-mesh" href="/research/en/#ono-shiozaki-band-sum-finite-mesh" data-content-ja="研究成果を見る">Explore the research</a></p></div></li>
@@ -142,7 +152,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
             <span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-update"/></svg></span>
             <div class="news-copy">
               <time datetime="2026-10-12">October 12, 2026</time>
-              <h3><a data-quotaecho-link href="https://universion-closure-logic.com/apple/quotaecho/en/">QuotaEcho 1.1 update released</a></h3>
+              <h3><a data-quotaecho-link href="/apple/quotaecho/en/">QuotaEcho 1.1 update released</a></h3>
               <p>We’ve improved usage-limit refresh handling and data availability indicators.</p>
             </div>
           </li>
@@ -150,7 +160,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
             <span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-products"/></svg></span>
             <div class="news-copy">
               <time datetime="2026-10-01">October 1, 2026</time>
-              <h3><a data-quotaecho-link href="https://universion-closure-logic.com/apple/quotaecho/en/">QuotaEcho released on the Mac App Store</a></h3>
+              <h3><a data-quotaecho-link href="/apple/quotaecho/en/">QuotaEcho released on the Mac App Store</a></h3>
               <p>A macOS menu bar app for understanding your Codex usage pace.</p>
             </div>
           </li>
@@ -169,7 +179,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
       <div class="section-layout">
       <div class="section-heading">
 <img class="company-identity" src="/assets/company-identity/company-identity.svg" alt="" aria-hidden="true" width="520" height="430">
-<img class="products-identity" src="/assets/products-identity/products-identity.svg" alt="" aria-hidden="true" width="520" height="430">
+<img class="products-identity" src="/assets/products-identity/products-identity.svg?v=services-20261208" alt="" aria-hidden="true" width="520" height="430">
 <img class="contact-identity" src="/assets/contact-identity/contact-identity.svg" alt="" aria-hidden="true" width="520" height="430">
         <span class="section-kicker" data-section-kicker aria-hidden="true">RESEARCH</span>
         <h1 id="section-heading" tabindex="-1">Research</h1>
@@ -680,7 +690,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
             </div>
             <div class="company-fact company-president">
               <dt>President</dt>
-              <dd data-content-ja="辻村 康人">Yasuhito Tsujimura</dd>
+              <dd data-content-ja="辻村 康人（ツジムラ ヤスヒト）">Yasuhito Tsujimura</dd>
             </div>
             <div class="company-fact">
               <dt>Established</dt>
@@ -711,15 +721,33 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         </section>
       </article>
       <article class="research-content products-content" lang="en" hidden>
-        <nav class="portfolio-jump" aria-label="On this page">
-          <button type="button" data-scroll-target="portfolio-products-heading">Products</button>
+        <section class="portfolio-services" aria-labelledby="portfolio-services-heading">
+          <div class="portfolio-service-intro"><h2 class="research-eyebrow content-divider ucl-chapter-rule" id="portfolio-services-heading">Services</h2><p class="research-lead" data-content-ja="研究開発のご相談">Research &amp; development</p><div class="application-list"><details class="application-item" id="application-quantum"><summary><span class="application-copy"><span class="application-title" data-content-ja="量子コンピュータ・量子計測">Quantum computing &amp; measurement</span><span class="application-work" data-content-ja="再測定の前に、今の記録でどこまで状態を確かめられるか">What can existing records establish before remeasuring?</span></span><span class="application-toggle" aria-hidden="true"></span></summary><div class="application-body"><p class="application-question"><span class="" data-content-ja="量子プロセッサで狙った状態を準備できたかを確かめる、状態認証の場面です。">The task is to certify whether a quantum processor prepared the intended state.</span></p><p class="application-evidence-label"><span class="" data-content-ja="関連する研究・試作">Related research and prototypes</span></p><p class="application-evidence"><span class="" data-content-ja="特定の12量子ビット状態について、理想的な測定を仮定して認証規則を比較しました。同じ二体Pauli集計でも、一方の規則では判定を保留する記録から、別の規則では状態を認証できる場合があることを示しています。">For a specific twelve-qubit state, we compared certification rules under ideal measurement assumptions. Even with the same two-body Pauli summaries, one rule can certify the state from a record on which the other withholds certification.</span></p><a class="application-link" href="/research/en/#twelve-qubit-pauli-certification" data-research-target="twelve-qubit-pauli-certification"><span class="" data-content-ja="12量子ビット状態認証の研究を見る">Explore the twelve-qubit certification study</span><span aria-hidden="true"> →</span></a><button type="button" class="application-next" data-scroll-target="service-forms-heading"><span class="" data-content-ja="研究開発の支援内容を見る">Explore our R&amp;D support</span><span aria-hidden="true"> ↓</span></button></div></details><details class="application-item" id="application-infrastructure"><summary><span class="application-copy"><span class="application-title" data-content-ja="通信・インフラの設備監視">Telecom &amp; infrastructure monitoring</span><span class="application-work" data-content-ja="同じ警報が出る故障を、どこで見分けるか">Where can we distinguish faults that trigger the same alarm?</span></span><span class="application-toggle" aria-hidden="true"></span></summary><div class="application-body"><p class="application-question"><span class="" data-content-ja="接続された設備の監視で、異なる故障箇所が同じ警報として現れる場合を考えます。">Consider equipment monitoring where different fault locations produce the same alarm.</span></p><p class="application-evidence-label"><span class="" data-content-ja="関連する研究・試作">Related research and prototypes</span></p><p class="application-evidence"><span class="" data-content-ja="六角格子の帯のモデルで、未観測地点を見分けるために必要な観測点の最小密度を、すべての幅で決定した研究があります。設備監視への応用では、実際の接続関係や警報の仕組みとモデルの対応を検討します。">In a hexagonal-strip model, our research determines the minimum observation density needed to distinguish unobserved locations, for every strip width. Applying this to equipment monitoring requires examining how actual connections and alarm rules correspond to the model.</span></p><a class="application-link" href="/research/en/#hexagonal-strip-equality" data-research-target="hexagonal-strip-equality"><span class="" data-content-ja="六角格子の帯の識別・配置研究を見る">Explore identification on hexagonal strips</span><span aria-hidden="true"> →</span></a><button type="button" class="application-next" data-scroll-target="service-forms-heading"><span class="" data-content-ja="研究開発の支援内容を見る">Explore our R&amp;D support</span><span aria-hidden="true"> ↓</span></button></div></details><details class="application-item" id="application-materials"><summary><span class="application-copy"><span class="application-title" data-content-ja="製造業・材料開発">Manufacturing &amp; materials development</span><span class="application-work" data-content-ja="選定基準から外れた材料を、どれから再評価するか">Which materials outside the selection criteria should we reassess first?</span></span><span class="application-toggle" aria-hidden="true"></span></summary><div class="application-body"><p class="application-question"><span class="" data-content-ja="次の計算・実験に進める候補を選び、その判断理由をチームで追跡できる形に残す場面です。">The task is to select candidates for the next calculation or experiment and retain the reasons in a form the team can trace.</span></p><p class="application-evidence-label"><span class="" data-content-ja="関連する研究・試作">Related research and prototypes</span></p><p class="application-evidence"><span class="" data-content-ja="MGEは、材料候補の選別と再評価を扱う研究試作です。選定基準と判断の経緯を追跡できる形で残すことを目指しています。">MGE is a research prototype for material candidate screening and reassessment. It aims to retain traceable selection criteria and decision histories.</span></p><button type="button" class="application-link" data-scroll-target="portfolio-mge"><span class="" data-content-ja="MGEの研究試作を見る">Explore the MGE research prototype</span><span aria-hidden="true"> ↓</span></button><button type="button" class="application-next" data-scroll-target="service-forms-heading"><span class="" data-content-ja="研究開発の支援内容を見る">Explore our R&amp;D support</span><span aria-hidden="true"> ↓</span></button></div></details></div><div class="service-start-row"><a class="service-start" href="/contact/?lang=en" data-rd-contact data-content-ja="研究開発を相談する">Discuss an R&amp;D project</a><nav class="portfolio-jump" aria-label="On this page">
+          <button type="button" data-scroll-target="portfolio-services-heading">Services</button>
           <span aria-hidden="true">/</span>
-          <button type="button" data-scroll-target="portfolio-services-heading">Services <span aria-hidden="true">↓</span></button>
-        </nav>
+          <button type="button" data-scroll-target="portfolio-products-heading">Products <span aria-hidden="true">↓</span></button>
+        </nav></div></div>
+<div class="service-context"><h2 class="research-eyebrow content-divider ucl-chapter-rule" id="service-forms-heading"><span class="" data-content-ja="研究開発の支援内容">R&amp;D support</span></h2><p><span class="" data-content-ja="技術顧問・数理レビュー、共同研究、アルゴリズム・検算器の共同開発。分野や検討の段階に応じて、関わり方を一緒に考えます。">Technical advisory, joint research, and algorithm and verifier development. We discuss an approach suited to your field and the stage of your work.</span></p></div>
+<ol class="research-fields portfolio-service-list" role="list">
+<li id="service-advisory" tabindex="-1"><span class="field-number" aria-hidden="true">01</span><div class="field-copy"><h3 data-content-ja="技術顧問・数理レビュー">Technical advisory</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/data-research.svg" width="720" height="360" alt="" loading="lazy" decoding="async"></figure><p><span class="" data-content-ja="追加実験や実装に進む前に、今のデータで判断できることと、次に確かめるべきことを整理します。">Before moving on to further experiments or implementation, we clarify what the current data can establish and what needs to be checked next.</span></p></div></li>
+<li id="service-joint-research" tabindex="-1"><span class="field-number" aria-hidden="true">02</span><div class="field-copy"><h3 data-content-ja="共同研究">Joint research</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/joint-research.svg" width="720" height="360" alt="" loading="lazy" decoding="async"></figure><p><span class="" data-content-ja="現場の制約を数理モデルにし、どの条件で方式が成立し、どこで限界に達するかを一緒に調べます。">We turn practical constraints into a mathematical model and investigate together the conditions under which a method works and where it reaches its limits.</span></p><p class="service-publication-note"><span class="" data-content-ja="成果の公表範囲は、研究開始前にご相談します。">We discuss the scope of publication with you before the research begins.</span></p></div></li>
+<li id="service-development" tabindex="-1"><span class="field-number" aria-hidden="true">03</span><div class="field-copy"><h3 data-content-ja="アルゴリズム・検算器の共同開発">Algorithm and verifier development</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/joint-development.svg" width="720" height="360" alt="" loading="lazy" decoding="async"></figure><p><span class="" data-content-ja="参照実装、テスト用の入力例、出力を別手順で確かめる検算器をまとめ、貴社のチームでも結果を再現できる形でお渡しします。">We deliver a reference implementation, sample test inputs, and a verifier that checks the output through a separate procedure, packaged so your team can reproduce the results.</span></p></div></li>
+</ol>
+<div class="service-options"><div class="service-invitation"><p><span class="" data-content-ja="課題や進め方が固まっていない段階から、ご相談いただけます。現在の状況を伺い、次に確かめるべきことを一緒に整理します。">You can contact us before your research question or approach is fully defined. We will discuss your current situation and work with you to identify what needs to be checked next.</span></p><a class="service-start" href="/contact/?lang=en" data-rd-contact data-content-ja="研究開発を相談する">Discuss an R&amp;D project</a></div><details class="other-support"><summary><span class="" data-content-ja="その他の開発支援">Other development services</span></summary><p><span class="" data-content-ja="Webサイト・アプリの開発、業務の自動化、データ処理のご相談も承ります。">We also take enquiries about web and app development, workflow automation and data processing.</span></p></details></div>
+        </section>
         <section class="portfolio-products" aria-labelledby="portfolio-products-heading">
           <h2 class="research-eyebrow content-divider ucl-chapter-rule" id="portfolio-products-heading">Products</h2>
           <div class="portfolio-list">
-            <section class="portfolio-entry" aria-labelledby="portfolio-quotaecho">
+            <section class="portfolio-entry" aria-labelledby="portfolio-mge">
+              <div class="portfolio-meta"><span>B2B · Materials research</span><span class="portfolio-status">Research prototype</span></div>
+              <h3 id="portfolio-mge">MGE</h3>
+              <p class="portfolio-lead">Material Governance Engine</p>
+              <figure class="portfolio-visual visual-mge" aria-hidden="true">
+                <img src="/ucl-mge.svg" alt="" width="720" height="360" loading="lazy" decoding="async">
+              </figure>
+              <p>A research prototype for screening material candidates and reviewing those outside standard selection rules. It is designed to make selection criteria and decisions traceable, and to organize candidates for further computational or experimental evaluation.</p>
+            <p class="mge-collaboration"><span class="" data-content-ja="材料候補の選定や再評価について、共同研究のご相談も承ります。">We also welcome discussions about joint research on material candidate selection and reassessment.</span></p></section>
+<section class="portfolio-entry" aria-labelledby="portfolio-quotaecho">
               <div class="portfolio-meta"><span>B2C · macOS</span><span>Released <time datetime="2026-10-01">October 1, 2026</time></span></div>
               <h3 id="portfolio-quotaecho">QuotaEcho</h3>
               <p class="portfolio-lead">A clearer view of your Codex usage.</p>
@@ -729,61 +757,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
                 <img class="quotaecho-app-screen" src="/ucl-quotaecho-screen-en.webp" alt="QuotaEcho sample screen comparing time left, amount left, and the gap between them." width="720" height="1120" decoding="async">
               </figure>
               <p>A macOS menu bar app for understanding your Codex usage pace. Compare remaining allowance with time to reset, and revisit the tasks and model settings active during periods of larger usage changes.</p>
-              <a class="portfolio-link" href="https://universion-closure-logic.com/apple/quotaecho/en/">Visit product website <span aria-hidden="true">↗</span></a>
+              <a class="portfolio-link" href="/apple/quotaecho/en/">Visit product website <span aria-hidden="true">↗</span></a>
             </section>
-            <section class="portfolio-entry" aria-labelledby="portfolio-sensegap">
-              <div class="portfolio-meta"><span>B2C · App</span><span class="portfolio-status">In development</span></div>
-              <h3 id="portfolio-sensegap">SenseGap</h3>
-              <p class="portfolio-lead">Discover your taste. Explore other perspectives.</p>
-              <figure class="portfolio-visual visual-sensegap" aria-label="SenseGap image choices">
-                <div class="sensegap-pair">
-                  <img src="/ucl-sensegap-city-600.webp" alt="A neon-lit city on a rainy evening." width="1024" height="1024" loading="lazy" decoding="async">
-                  <img src="/ucl-sensegap-lake-600.webp" alt="A quiet turquoise lake surrounded by mountains." width="1024" height="1024" loading="lazy" decoding="async">
-                </div>
-                <span class="sensegap-pearl" aria-hidden="true"></span>
-              </figure>
-              <p>A visual discovery app built around choosing between two images. Explore what draws you in, see how your preferences compare with others, and discover how people respond to your own images.</p>
-            </section>
-            <section class="portfolio-entry" aria-labelledby="portfolio-mge">
-              <div class="portfolio-meta"><span>B2B · Materials research</span><span class="portfolio-status">Research prototype</span></div>
-              <h3 id="portfolio-mge">MGE</h3>
-              <p class="portfolio-lead">Material Governance Engine</p>
-              <figure class="portfolio-visual visual-mge" aria-hidden="true">
-                <img src="/ucl-mge.svg" alt="" width="720" height="360" loading="lazy" decoding="async">
-              </figure>
-              <p>A research prototype for screening material candidates and reviewing those outside standard selection rules. It is designed to make selection criteria and decisions traceable, and to organize candidates for further computational or experimental evaluation.</p>
-            </section>
-          </div>
-        </section>
-        <section class="portfolio-services" aria-labelledby="portfolio-services-heading">
-          <h2 class="research-eyebrow content-divider ucl-chapter-rule" id="portfolio-services-heading">Services</h2>
-          <p class="research-lead">Practical technology for your everyday work.</p>
-          <p>We help businesses simplify everyday work, build practical digital tools, and turn scattered information into usable data.</p>
-          <ol class="research-fields portfolio-service-list" role="list">
-<li><span class="field-number" aria-hidden="true">01</span><div class="field-copy"><h3 data-content-ja="共同研究">Joint Research</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/joint-research.svg" alt="" width="720" height="360" loading="lazy" decoding="async"></figure><p data-content-ja="研究課題や検証方法を共有し、専門性を持ち寄って共同で取り組みます。">We work together on research questions and validation methods, bringing complementary expertise.</p></div></li>
-<li><span class="field-number" aria-hidden="true">02</span><div class="field-copy"><h3 data-content-ja="共同開発">Joint Development</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/joint-development.svg" alt="" width="720" height="360" loading="lazy" decoding="async"></figure><p data-content-ja="目的や要件を共有し、試作から開発・検証まで共同で進めます。">We define goals and requirements together, collaborating on prototypes, development, and validation.</p></div></li>
-<li><span class="field-number" aria-hidden="true">03</span><div class="field-copy"><h3>Web &amp; App Development</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/web-app.svg" alt="" width="720" height="360" loading="lazy" decoding="async"></figure><p>We create and improve websites, dashboards, and lightweight applications around your needs—from a service website to a practical tool for everyday operations.</p><p class="service-examples">Business websites · Internal tools · Dashboards · App improvements</p></div></li>
-<li><span class="field-number" aria-hidden="true">04</span><div class="field-copy"><h3>Workflow &amp; AI Automation</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/automation.svg" alt="" width="720" height="360" loading="lazy" decoding="async"></figure><p>Reduce repetitive work with workflows tailored to your business. We connect existing tools, automate routine tasks, and incorporate AI where it adds value.</p><p class="service-examples">File processing · Tool integrations · Report generation · Content scheduling</p></div></li>
-<li><span class="field-number" aria-hidden="true">05</span><div class="field-copy"><h3>Data Processing &amp; Research</h3><figure class="service-visual" aria-hidden="true"><img src="/assets/products-identity/services/data-research.svg" alt="" width="720" height="360" loading="lazy" decoding="async"></figure><p>Turn files and public information into organized, usable data. We support web research, data entry, format conversion, cleanup, and reporting, with checks against agreed requirements.</p><p class="service-examples">Research lists · Spreadsheet cleanup · Data consolidation · Reports</p></div></li>
-</ol>
-          <div class="service-approach">
-            <p>Every project starts with a clear scope, defined deliverables, and agreed checks.</p>
-            <p class="portfolio-lead">Tell us what you want to improve.</p>
-            <p>We’ll help define a practical way forward.</p>
-            <a class="portfolio-link service-contact-link" href="/contact/?lang=ja">Contact us <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </article>
       <article class="contact-content" hidden>
         <div class="contact-compose">
-          <div class="contact-intro ucl-chapter-rule">
-            <h2 data-contact-copy="lead">ご質問、アイデア、お仕事のご相談など、気軽にお聞かせください。</h2>
-          </div>
+          <div class="contact-intro ucl-chapter-rule"><h2 data-contact-copy="lead">R&amp;D inquiries</h2><p data-contact-copy="rdScope">We welcome inquiries about technical advisory, mathematical review, joint research, and algorithm or verifier development.</p><p id="contact-rdGuidance" data-contact-copy="rdGuidance">You can contact us before your research question or approach is fully defined. For your initial message, please share a brief, non-confidential overview.</p><p id="contact-rdNda" data-contact-copy="rdNda">Where needed, we can discuss a non-disclosure agreement (NDA) before you share confidential details.</p></div>
           <form class="contact-form" action="https://formsubmit.co/contact@universion-closure-logic.com" method="post" novalidate aria-label="お問い合わせフォーム" data-state="idle">
-            <div class="contact-field">
-              <label for="contact-name"><span data-contact-copy="name">Name / Company</span><span class="contact-field-hint" data-contact-copy="optional">Optional</span></label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120">
-            </div>
+            
             <div class="contact-field">
               <label for="contact-email"><span data-contact-copy="email">Email</span><span class="contact-field-hint" data-contact-copy="required">Required</span></label>
               <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-email-error">
@@ -791,10 +774,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
             </div>
             <div class="contact-field">
               <label for="contact-message"><span data-contact-copy="message">Message</span><span class="contact-field-hint" data-contact-copy="required">Required</span></label>
-              <textarea id="contact-message" name="message" rows="3" maxlength="5000" required aria-describedby="contact-message-error"></textarea>
+              <textarea id="contact-message" name="message" rows="3" maxlength="5000" required aria-describedby="contact-rdGuidance contact-message-error"></textarea>
               <p class="contact-error" id="contact-message-error" hidden></p>
             </div>
-            <div class="contact-actions">
+            <details class="contact-optional"><summary><span data-contact-copy="name">Name / Company</span><span class="contact-field-hint" data-contact-copy="optional">Optional</span><span aria-hidden="true">＋</span></summary><div class="contact-field">
+              <label for="contact-name"><span data-contact-copy="name">Name / Company</span><span class="contact-field-hint" data-contact-copy="optional">Optional</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120">
+            </div></details>
+<div class="contact-actions">
               <input class="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="contact-send" type="submit" disabled aria-describedby="contact-privacy-note">
                 <span data-contact-copy="send">Send message</span>
@@ -829,15 +816,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
     </section>
   </main>
 
-  <script src="/ucl-content-i18n.js?v=20261111-paths"></script>
-  <script src="/ucl-layout.js?v=desktop-20261014-4"></script>
+  <script src="/ucl-content-i18n.js?v=services-20261208"></script>
+  <script src="/ucl-layout.js?v=services-20261208"></script>
   <script type="module">
     import { sendContactMessage } from '/ucl-contact.js?v=mobile-20261012-2';
     (()=>{
       const root=document.documentElement;
       const copy={
-        en:{home:'Home',navigation:'Main navigation',research:['Research'],company:['Company','Profile'],products:['Products &','Services'],contact:['Contact Us']},
-        ja:{home:'ホーム',navigation:'メインナビゲーション',research:['研究'],company:['会社概要'],products:['製品・サービス'],contact:['お問い合わせ']}
+        en:{home:'Home',navigation:'Main navigation',research:['Research'],company:['Company','Profile'],products:['Services &','Products'],contact:['Contact Us']},
+        ja:{home:'ホーム',navigation:'メインナビゲーション',research:['研究'],company:['会社概要'],products:['サービス・製品'],contact:['お問い合わせ']}
       };
       const section=document.querySelector('.section-view');
       const sectionHeading=document.querySelector('#section-heading');
@@ -1272,7 +1259,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
       orbitReduced.addEventListener('change',()=>{if(orbitReduced.matches){pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];}});
       document.querySelectorAll('[data-scroll-target]').forEach(button=>button.addEventListener('click',()=>{
         const target=document.getElementById(button.dataset.scrollTarget);
-        if(button.dataset.scrollTarget==='portfolio-products-heading'&&matchMedia('(min-width:1100px)').matches){section.scrollTo({top:0,behavior:orbitReduced.matches?'instant':'smooth'});sectionHeading.focus({preventScroll:true});return;}
         const y=target.getBoundingClientRect().top-section.getBoundingClientRect().top+section.scrollTop-document.querySelector('.site-header').getBoundingClientRect().height-24;
         section.scrollTo({top:Math.max(0,y),behavior:orbitReduced.matches?'instant':'smooth'});
         target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
@@ -1310,6 +1296,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
           privacyLink.textContent=language==='en'?'Privacy':'プライバシー';
         }
         homeLink.href=`/?lang=${language}`;
+        for(const link of document.querySelectorAll("[data-rd-contact]")) link.href=`/contact/?lang=${language}`;
         for(const navLink of links){if(navLink.dataset.pageLink!=='research')navLink.href=`/${navLink.dataset.pageLink}/?lang=${language}`;}
 
         document.querySelector('[data-home-label]').textContent=words.home;
@@ -1336,7 +1323,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         if(page!==previousPage){section.scrollTop=0;homeView.scrollTop=0;syncHomeScroll();}
         if(page!=='home'){
           if(page==='products'&&language==='en'){
-            const lines=['Products &','Services'];
+            const lines=['Services &','Products'];
             sectionHeading.replaceChildren(...lines.map((text,index)=>{
               const span=document.createElement('span');span.className='heading-line';span.textContent=text+(index===0?' ':'');return span;
             }));
@@ -1360,9 +1347,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         render();
       }));
       const contactWords={
-        en:{lead:'Feel free to share your questions, ideas, or business inquiries.',intro:'Questions, ideas, or a project to discuss.',name:'Name / Company',optional:'Optional',email:'Email',required:'Required',message:'Message',send:'Send message',sending:'Sending…',privacy:'* Please note that we may not reply to every inquiry.',privacyTitle:'How your message is handled',privacyDetail:'Your name, email address, and message are delivered to us through FormSubmit. That service retains submissions for 30 days.',privacyLink:'FormSubmit privacy policy',thanks:'Thank you.',completeTitle:'Your inquiry has been sent.',completeNote:'We’ll review your message and reply to the email address you provided.',again:'Send another message',formLabel:'Contact form',emailMissing:'Please enter your email address.',emailInvalid:'Please enter a valid email address.',messageMissing:'Please add a message.',invalid:'Please check the highlighted fields.',failed:'We couldn’t confirm your submission. Your message is still here. Please try again.',timeout:'The request timed out, so we couldn’t confirm your submission. Your message is still here. Please wait a moment before trying again.',notReady:'The form is temporarily unavailable. Your message is still here. Please try again later.'},
-        ja:{lead:'ご質問、アイデア、お仕事のご相談など、気軽にお聞かせください。',intro:'ご質問、アイデア、お仕事のご相談など。',name:'お名前・会社名',optional:'任意',email:'メールアドレス',required:'必須',message:'お問い合わせ内容',send:'メッセージを送る',sending:'送信中…',privacy:'＊内容によっては返信しないものもございますので予めご了承ください。',privacyTitle:'送信内容の取り扱い',privacyDetail:'お名前、メールアドレス、お問い合わせ内容は、メール送信サービス FormSubmit を通じて当社へ届きます。送信内容は同サービスに30日間保存されます。',privacyLink:'FormSubmit のプライバシーポリシー',thanks:'ありがとうございます。',completeTitle:'お問い合わせを送信しました。',completeNote:'内容を確認し、ご入力のメールアドレスへ返信いたします。',again:'別のお問い合わせを送る',formLabel:'お問い合わせフォーム',emailMissing:'メールアドレスを入力してください。',emailInvalid:'メールアドレスの形式を確認してください。',messageMissing:'お問い合わせ内容を入力してください。',invalid:'入力欄のメッセージをご確認ください。',failed:'送信を確認できませんでした。入力内容は残っています。もう一度お試しください。',timeout:'通信に時間がかかり、送信を確認できませんでした。入力内容は残っています。少し待ってから、もう一度お試しください。',notReady:'現在フォームを利用できません。入力内容は残っています。時間をおいて、もう一度お試しください。'}
+        en:{rdGuidance:'A short note such as “I’m interested in joint research” is enough. We’ll follow up to hear more.',lead:'Get in touch.',intro:'Questions, ideas, or a project to discuss.',name:'Name / Company',optional:'Optional',email:'Email',required:'Required',message:'Message',send:'Send message',sending:'Sending…',privacy:'* Please note that we may not reply to every inquiry.',privacyTitle:'How your message is handled',privacyDetail:'Your name, email address, and message are delivered to us through FormSubmit. That service retains submissions for 30 days.',privacyLink:'FormSubmit privacy policy',thanks:'Thank you.',completeTitle:'Your inquiry has been sent.',completeNote:'We’ll review your message and reply to the email address you provided.',again:'Send another message',formLabel:'Contact form',emailMissing:'Please enter your email address.',emailInvalid:'Please enter a valid email address.',messageMissing:'Please add a message.',invalid:'Please check the highlighted fields.',failed:'We couldn’t confirm your submission. Your message is still here. Please try again.',timeout:'The request timed out, so we couldn’t confirm your submission. Your message is still here. Please wait a moment before trying again.',notReady:'The form is temporarily unavailable. Your message is still here. Please try again later.'},
+        ja:{rdGuidance:'「共同研究について相談したい」など、一言で結構です。詳しいお話は、その後のやり取りで伺います。',lead:'まずはお気軽にご連絡ください。',intro:'ご質問、アイデア、お仕事のご相談など。',name:'お名前・会社名',optional:'任意',email:'メールアドレス',required:'必須',message:'お問い合わせ内容',send:'メッセージを送る',sending:'送信中…',privacy:'＊内容によっては返信しないものもございますので予めご了承ください。',privacyTitle:'送信内容の取り扱い',privacyDetail:'お名前、メールアドレス、お問い合わせ内容は、メール送信サービス FormSubmit を通じて当社へ届きます。送信内容は同サービスに30日間保存されます。',privacyLink:'FormSubmit のプライバシーポリシー',thanks:'ありがとうございます。',completeTitle:'お問い合わせを送信しました。',completeNote:'内容を確認し、ご入力のメールアドレスへ返信いたします。',again:'別のお問い合わせを送る',formLabel:'お問い合わせフォーム',emailMissing:'メールアドレスを入力してください。',emailInvalid:'メールアドレスの形式を確認してください。',messageMissing:'お問い合わせ内容を入力してください。',invalid:'入力欄のメッセージをご確認ください。',failed:'送信を確認できませんでした。入力内容は残っています。もう一度お試しください。',timeout:'通信に時間がかかり、送信を確認できませんでした。入力内容は残っています。少し待ってから、もう一度お試しください。',notReady:'現在フォームを利用できません。入力内容は残っています。時間をおいて、もう一度お試しください。'}
       };
+      Object.assign(contactWords.ja, {"lead": "研究開発のご相談", "rdScope": "技術顧問・数理レビュー、共同研究、アルゴリズム・検算器の開発に関するお問い合わせを受け付けています。", "rdGuidance": "課題や進め方が固まっていない段階でも、ご相談いただけます。初回は、機密情報を含まない範囲で概要をお知らせください。", "rdNda": "必要に応じて、詳細を伺う前に秘密保持契約（NDA）の締結をご相談します。", "example": "例：保存済みの測定記録を用いた検証について、共同研究の可能性を相談したい。"});
+      Object.assign(contactWords.en, {"lead": "R&D inquiries", "rdScope": "We welcome inquiries about technical advisory, mathematical review, joint research, and algorithm or verifier development.", "rdGuidance": "You can contact us before your research question or approach is fully defined. For your initial message, please share a brief, non-confidential overview.", "rdNda": "Where needed, we can discuss a non-disclosure agreement (NDA) before you share confidential details.", "example": "Example: We would like to discuss joint research on verification using existing measurement records."});
       const contactForm=contactContent.querySelector('form');
       const contactCompose=contactContent.querySelector('.contact-compose');
       const contactComplete=contactContent.querySelector('.contact-complete');
@@ -1401,6 +1390,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
           }else node.textContent=text;
         });
         contactForm.setAttribute('aria-label',contactWords[language].formLabel);
+        contactMessage.placeholder=contactWords[language].example;
         contactContent.querySelectorAll('[data-error-key]').forEach(node=>{
           if(node.dataset.errorKey)node.textContent=contactWords[language][node.dataset.errorKey];
         });
@@ -1424,18 +1414,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         contactEmail.value=contactEmail.value.trim();
         const valid=[contactEmail,contactMessage].map(showContactError).every(Boolean);
         if(!valid){
-          contactAnnouncement.textContent=contactWords[language].invalid;
+          contactAnnouncement.dataset.errorKey='invalid';contactAnnouncement.textContent=contactWords[language].invalid;
           contactForm.querySelector('[aria-invalid="true"]').focus();return;
         }
         const fields=Object.fromEntries(new FormData(contactForm));fields.language=language;
-        setContactSubmitting(true);contactAnnouncement.textContent=contactWords[language].sending;
+        setContactSubmitting(true);contactAnnouncement.dataset.errorKey='sending';contactAnnouncement.textContent=contactWords[language].sending;
         try{
           await sendContactMessage(fields);
           window.dispatchEvent(new Event('ucl:contact-sent'));
           contactForm.reset();
           [contactEmail,contactMessage].forEach(input=>input.removeAttribute('aria-invalid'));
           contactCompose.hidden=true;contactComplete.hidden=false;
-          contactAnnouncement.textContent=contactWords[language].completeNote;
+          contactAnnouncement.dataset.errorKey='completeNote';contactAnnouncement.textContent=contactWords[language].completeNote;
           if(root.dataset.page==='contact'){
             section.scrollTo({top:0,behavior:orbitReduced.matches?'instant':'smooth'});
             contactContent.querySelector('#contact-complete-heading').focus({preventScroll:true});
@@ -1444,16 +1434,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         }catch(error){
           const key=['invalid','timeout','notReady'].includes(error.code)?error.code:'failed';
           contactStatus.dataset.errorKey=key;contactStatus.textContent=contactWords[language][key];contactStatus.hidden=false;
-          contactAnnouncement.textContent=contactWords[language][key];
+          contactAnnouncement.dataset.errorKey=key;contactAnnouncement.textContent=contactWords[language][key];
         }finally{setContactSubmitting(false);}
       });
       contactContent.querySelector('.contact-again').addEventListener('click',()=>{
-        contactComplete.hidden=true;contactCompose.hidden=false;contactAnnouncement.textContent='';
-        contactContent.querySelector('#contact-name').focus({preventScroll:true});
+        contactComplete.hidden=true;contactCompose.hidden=false;contactAnnouncement.textContent='';delete contactAnnouncement.dataset.errorKey;
+        contactContent.querySelector('#contact-email').focus({preventScroll:true});
       });
       window.addEventListener('popstate',()=>render(true));
       window.addEventListener('hashchange',()=>render(true));
       render();
+      if (root.dataset.page === 'products' && new URLSearchParams(location.search).get('section') === 'services') {
+        requestAnimationFrame(() => document.querySelector('[data-scroll-target="portfolio-services-heading"]').click());
+      }
     })();
   </script>
   <script type="module" src="/ucl-identity.js?v=opal-20261111"></script>
