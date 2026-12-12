@@ -18,7 +18,9 @@
   <link rel="stylesheet" href="/ucl-desktop.css?v=services-20261208">
   <noscript><style>.fallback{opacity:1;visibility:visible}</style></noscript>
   <script type="importmap">{"imports":{"three":"/ucl-three.module.min.js","three/addons/loaders/SVGLoader.js":"/ucl-SVGLoader.js"}}</script>
-<style data-ucl-intro="emergence-20261012-1">
+<style data-ucl-intro="cosmos-20261212">
+html[data-intro-pending]:not([data-intro="afterglow"]) :is(body,.identity){background:#080e1a!important}
+html[data-intro-pending] .home-destinations{visibility:hidden}
 :root[data-page="home"],[data-page="home"] body,[data-page="home"] .identity{background:#151219}
 .identity-canvas{transition:opacity .5s ease}
 .home-news-cue{opacity:var(--intro-cue,0);pointer-events:auto}
@@ -29,8 +31,16 @@
   <script type="module" src="/assets/analytics/analytics.mjs?v=20261111-cookieless"></script>
 <link rel="stylesheet" href="/assets/opal/shell.css"><script defer src="/assets/opal/shell.js"></script><script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname==='/' && (!location.hash || location.hash==='#home')){
- document.documentElement.setAttribute('data-intro-pending','');
- window.setTimeout(()=>document.documentElement.removeAttribute('data-intro-pending'),20000);
+ const root=document.documentElement;
+ try{if(sessionStorage.getItem('ucl-cosmos-seen')==='1')root.dataset.quick='yes'}catch{}
+ if(!root.dataset.quick){
+   root.setAttribute('data-intro-pending','');
+   const plate=document.createElement('link');
+   plate.rel='preload';plate.as='image';plate.crossOrigin='anonymous';
+   plate.href='/assets/intro-cosmos-20261212/interstellar.jpg';
+   document.head.append(plate);
+   window.setTimeout(()=>root.removeAttribute('data-intro-pending'),20000);
+ }
 }
 </script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/contact-identity/contact-identity.css?v=1"><link rel="stylesheet" href="/assets/products-identity/products-identity.css?v=services-20261208"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/company-identity/company-identity.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=services-20261208"><link rel="stylesheet" href="/assets/visual-system/layout.css?v=20261212e"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1"><link rel="stylesheet" href="/assets/news-identity/news.css?v=8"><style>
 .home-destinations{position:absolute;inset-inline:12px;bottom:calc(192px + env(safe-area-inset-bottom,0px));display:flex;gap:8px 20px;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -1449,6 +1459,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
       }
     })();
   </script>
-  <script type="module" src="/ucl-identity.js?v=opal-20261111"></script>
+  <script type="module" src="/assets/intro-cosmos-20261212/identity.js"></script>
 </body>
 </html>
