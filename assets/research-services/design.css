@@ -153,3 +153,14 @@ html[data-page="products"] .service-context h2{margin:0 0 22px;font-size:13px;co
  .application-title{font-size:15px;line-height:1.5}
  html[data-page="products"] .service-start-row{margin-top:14px}
 }
+
+html[data-page="products"] .portfolio-service-list .service-visual {
+  width: 100%;
+  height: clamp(148px, 18vw, 210px);
+  max-height: none;
+}
+html[data-page="products"] .portfolio-products .portfolio-visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
