@@ -133,8 +133,14 @@ function cover(figure,view,markup){
 const tools=all('.portfolio-service-list .service-visual');
 if(tools.length===3){
  cover(tools[0],'960 510','<defs><linearGradient id="glass" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#8fe1ff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff6c9"/><stop offset="1" stop-color="#bbf0ec" stop-opacity="0"/></linearGradient></defs><ellipse cx="468" cy="177" rx="93" ry="36" transform="rotate(9 468 177)" fill="url(#glass)" class="focus-lens"/><g class="optics"><path d="M387 174 429 315Q478 348 529 325L555 187" fill="url(#glass)" opacity=".52"/><ellipse cx="481" cy="319" rx="58" ry="12" stroke="#c96c32" stroke-width="3" fill="#fff4d2" fill-opacity=".55"/></g>');
- const lightDots=[[419,102],[461,132],[419,156],[375,184],[462,186],[419,208],[460,234],[419,260],[460,287]];
- cover(tools[1],'960 510','<g class="correspondence" fill="#ffedb8" stroke="#bc7439" stroke-width="2.8">'+lightDots.map(([x,y],i)=>'<circle style="--d:'+i+'" cx="'+x+'" cy="'+y+'" r="8"/><circle style="--d:'+i+'" cx="'+(1008-x)+'" cy="'+y+'" r="8"/>').join('')+'</g><path class="hinge" d="M503 108V328" stroke="#fffad0" stroke-width="8"/>');
+ const lightDots=[
+  [1058,101,1238,115],[1101,133,1191,141],[1059,153,1238,168],
+  [1016,174,1287,194],[1101,184,1191,194],[1059,204,1238,221],
+  [1102,232,1191,246],[1060,256,1238,273],[1102,281,1191,297]
+ ];
+ const pins=lightDots.map(([x,y,u,v],i)=>[[x,y],[u,v]].map(([cx,cy])=>
+   '<circle style="--d:'+i+'" cx="'+cx+'" cy="'+cy+'" r="7"/>').join('')).join('');
+ cover(tools[1],'960 510','<g transform="matrix(1.01 0 0 1.01 -651.2 1)"><g class="correspondence" fill="#ffedb8" stroke="#bc7439" stroke-width="2.8">'+pins+'</g><path class="hinge" d="M1143.5 107V323" stroke="#fffad0" stroke-width="7" stroke-linecap="round"/></g>');
  const holes=[1,9,12,6,15,4,13,2,11,7,3,5,14,9,4,1,13,6,8,3,15,2,5,10].map((code,row)=>[1,2,4,8].map((bit,j)=>code&bit?'<circle cx="'+(j*7)+'" cy="'+(row*9)+'" r="1.9"/>':'').join('')).join('');
  cover(tools[2],'960 510','<defs><clipPath id="slots"><path d="M350 351h30l-23 84-32-1z M523 362h32l-22 84-33-1Z"/></clipPath></defs><g clip-path="url(#slots)"><path d="M320 350H568V450H320" fill="#f4e1c6"/><g class="tape" fill="#312921"><g transform="translate(355 350) skewX(-15) translate(0 -110)">'+holes+'</g><g transform="translate(528 361) skewX(-15) translate(0 -110)">'+holes+'</g></g></g><g class="match-lights" fill="#fffbc9" stroke="#247e58" stroke-width="2"><circle cx="360" cy="329" r="6"/><circle cx="531" cy="338" r="6"/></g>');
 }
