@@ -65,8 +65,6 @@ html[data-page="contact"] .contact-privacy summary{min-height:32px}
  .home-destinations a{min-width:210px}
  html[data-page="products"] .section-view,html[data-page="contact"] .section-view{padding-top:132px}
  html[data-page="products"] .section-layout{row-gap:0}
- html[data-page="products"] .section-heading{align-self:center}
- html[data-page="products"] .products-identity{max-width:460px}
  html[data-page="products"] .portfolio-service-intro{padding:0}
  html[data-page="products"] .service-context{grid-column:1/-1;grid-row:2;margin-top:64px}
  html[data-page="products"] .portfolio-service-list{grid-row:3;gap:42px;margin-top:30px}
@@ -74,18 +72,14 @@ html[data-page="contact"] .contact-privacy summary{min-height:32px}
  html[data-page="products"] .portfolio-products{grid-row:5;margin-top:48px}
  html[data-page="products"] .service-visual{max-height:150px;aspect-ratio:auto;margin:20px 0;height:150px}
  html[data-page="contact"] .contact-content{padding-top:0}
- html[data-page="contact"] .contact-identity{max-width:440px;margin:28px auto 0}
 }
 @media(max-width:1099px){
- html[data-page="products"] .section-view,html[data-page="contact"] .section-view{padding-top:76px}
- html[data-page="products"] .products-identity{width:174px;max-width:174px;margin:0 auto 6px}
- html[data-page="contact"] .contact-identity{width:136px;max-width:136px;margin:0 auto 10px}
  html[data-page="products"] .portfolio-service-intro .content-divider{padding-top:14px;margin-bottom:9px;font-size:12px}
  html[data-page="products"] .portfolio-service-intro .research-lead{font-size:23px;margin-bottom:16px}
  html[data-page="products"] .service-index button{padding:14px 0;gap:10px;grid-template-columns:24px minmax(0,1fr) 28px}
  .service-index-name{font-size:16px;line-height:1.6}
  .service-index-note{font-size:12px;line-height:1.6}
- html[data-page="products"] .service-start-row{margin-top:20px;gap:16px}
+ html[data-page="products"] .service-start-row{margin-top:14px;gap:16px}
  html[data-page="products"] .service-context{margin-top:44px}
  html[data-page="products"] .portfolio-service-list>li{display:block;padding:26px 0}
  html[data-page="products"] .portfolio-service-list .field-number{display:block;margin:0 0 8px}
@@ -100,8 +94,6 @@ html[data-page="contact"] .contact-privacy summary{min-height:32px}
 @media(max-width:600px){.home-destinations{gap:10px}.home-destinations a{flex:1;min-width:0;padding:12px 9px;font-size:13px;min-height:52px}}
 @media(max-width:350px){
  .home-destinations{inset-inline:22px;gap:8px}.home-destinations a{font-size:12px;padding:10px 5px}
- html[data-page="products"] .products-identity{width:145px;max-width:145px}
- html[data-page="contact"] .contact-identity{width:125px;max-width:125px}
  html[data-page="products"] .portfolio-service-intro .research-lead{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.home-destinations a,.service-index-sign{transition:none}}
@@ -129,29 +121,31 @@ html[data-page="products"] .application-link{display:inline;background:transpare
 html[data-page="products"] .application-next{display:block;margin-top:18px;padding:8px 0;min-height:40px;border:0;background:transparent;color:var(--rd-muted);font-family:inherit;font-size:13px;line-height:1.8;cursor:pointer;text-align:left}
 html[data-page="products"] .service-context h2{margin:0 0 22px;font-size:13px;color:var(--rd-muted)}
 @keyframes application-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:1100px){html[data-page="products"] .section-heading{align-self:start;margin-top:38px}}
 @media(max-width:1099px){
- .application-item summary{padding:15px 0;min-height:80px;gap:12px}
+ .application-item summary{padding:11px 0;min-height:74px;gap:12px}
  .application-title{font-size:16px;line-height:1.6}
- .application-work{font-size:12px}
+ .application-work{font-size:12px;text-wrap:balance}
  html[data-page="products"] .application-question{font-size:16px;margin-bottom:20px}
  html[data-page="products"] .application-evidence{font-size:14px}
  html[data-page="products"] .service-context{margin-top:48px}
 }
 @media(prefers-reduced-motion:reduce){html[data-page="products"] .application-body{animation:none}.application-toggle::after{transition:none}}
 @media(max-width:350px){
- html[data-page="products"] .products-identity{width:110px;max-width:110px}
- .application-item summary{padding:12px 0;min-height:76px}
+ .application-item summary{padding:10px 0;min-height:72px}
  .application-title{font-size:15px;line-height:1.5}
 }
 @media(max-height:650px) and (max-width:1099px){
- html[data-page="products"] .section-view{padding-top:70px}
- html[data-page="products"] .products-identity{display:none}
  html[data-page="products"] .portfolio-service-intro .content-divider{padding-top:10px;margin-bottom:6px}
  html[data-page="products"] .portfolio-service-intro .research-lead{font-size:21px;margin-bottom:10px}
- .application-item summary{padding:10px 0;min-height:66px}
- .application-title{font-size:15px;line-height:1.5}
- html[data-page="products"] .service-start-row{margin-top:14px}
+ .application-item summary{padding:8px 0;min-height:64px}
+ .application-title,.application-work{line-height:1.4}
+ .application-copy{gap:3px}
+ .application-title{font-size:15px}
+}
+
+@media(max-width:360px) and (max-height:650px){
+ html:lang(en) .application-item summary{gap:6px;padding:7px 0}
+ html:lang(en) .application-title{font-size:14px;letter-spacing:-.012em}
 }
 
 html[data-page="products"] .portfolio-service-list .service-visual {

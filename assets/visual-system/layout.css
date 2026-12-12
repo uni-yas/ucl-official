@@ -6,6 +6,13 @@
  html body.research-page .wrap{width:var(--desktop-width);max-width:none}
  html body.research-page .research-hero{margin-top:0}
  html body.research-page .hero{grid-template-columns:minmax(0,var(--desktop-left)) minmax(0,var(--desktop-right));gap:var(--desktop-gap);padding-top:148px;padding-bottom:56px;align-items:start}
+ /* Only the introduction shares row one with the illustration. */
+ html body.research-page .hero-identity,
+ html:is([data-page="company"],[data-page="products"],[data-page="contact"]) .section-heading,
+ html body.research-page .hero-copy,
+ html[data-page="company"] .company-summary,
+ html[data-page="contact"] .contact-content,
+ html[data-page="products"] .portfolio-service-intro{align-self:center}
  html body.research-page .hero-copy{padding-top:20px}
  html body :is(.company-identity,.products-identity,.contact-identity),
  html body.research-page .research-identity{width:100%;max-width:520px;margin:0 auto}
@@ -43,4 +50,28 @@ html[data-page] .research-content .portfolio-entry h3{font-size:var(--ucl-lead-s
  html[data-page="company"] .company-summary>p:not(.research-lead){width:100%;max-width:none;box-sizing:border-box;margin-inline:0;text-wrap:wrap;word-break:normal;overflow-wrap:break-word;line-break:strict}
  html[lang="ja"] body.research-page .overview-text p,
  html[lang="ja"][data-page="company"] .company-summary>p:not(.research-lead){text-align:justify;text-align-last:left;text-justify:inter-character}
+}
+
+/* Give all four artworks the same frame without stretching or clipping the SVGs. */
+html body.research-page .hero-identity .research-identity,
+html[data-page="company"] .section-heading .company-identity,
+html[data-page="contact"] .section-heading .contact-identity,
+html[data-page="products"] .section-heading .products-identity{
+ display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1.3;
+ object-fit:contain;object-position:center;margin:0 auto
+}
+@media(max-width:1099px){
+ :root{
+  --ucl-art-width:clamp(140px,calc(58vh - 190px),340px);
+  --ucl-art-width:clamp(140px,calc(58svh - 190px),340px);
+  --ucl-art-gap:clamp(8px,1.5vh,14px)
+ }
+ html body.research-page .hero,
+ html:is([data-page="company"],[data-page="products"],[data-page="contact"]) .section-view{padding-top:calc(64px + var(--ucl-art-gap))}
+ html body.research-page .hero-identity .research-identity,
+ html[data-page="company"] .section-heading .company-identity,
+ html[data-page="contact"] .section-heading .contact-identity,
+html[data-page="products"] .section-heading .products-identity{
+  max-width:var(--ucl-art-width);margin-bottom:var(--ucl-art-gap)
+ }
 }
