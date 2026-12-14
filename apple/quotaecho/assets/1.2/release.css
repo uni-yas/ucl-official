@@ -1,0 +1,72 @@
+/* QuotaEcho 1.2 · the screen selector works without script, including keyboard navigation. */
+.hero-grid > * {min-width:0}
+.hero .eyebrow {color:#3b6062;letter-spacing:.05em}
+.qe-examples {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;width:min(100%,342px);min-width:0;padding:0;margin:0;border:0;color:#213f42}
+.qe-examples label {display:grid;place-items:center;min-height:44px;cursor:pointer;color:#52646c;line-height:1.5;font-size:13px;border-bottom:1px solid #25474c30;position:relative;text-wrap:balance}
+.qe-examples label:after {content:"";position:absolute;bottom:-1px;left:10%;right:10%;height:2px;background:#234f50;opacity:0}
+.qe-examples input:checked + label {font-weight:600;color:#163c3d}
+.qe-examples input:checked + label:after {opacity:1}
+.qe-examples input:focus-visible + label {outline:2px solid #205e6b;outline-offset:-2px;border-radius:5px}
+.qe-examples figure {display:none;grid-column:1/-1;margin:0;align-content:start;text-align:center}
+#qe-home:checked ~ #view-home,#qe-settings:checked ~ #view-settings,#qe-credit:checked ~ #view-credit {display:grid}
+.qe-examples figcaption {display:grid;place-items:center;min-height:7.1em;margin:0;line-height:1.65;color:#485860;font-size:13px;text-wrap:balance;padding:10px 0 13px}
+.qe-examples img {display:block;margin:auto;width:min(100%,262px);height:auto;box-shadow:var(--shadow);border-radius:13px}
+.qe-examples figure:after {content:"";width:min(100%,262px);aspect-ratio:360/140;display:none}
+#view-credit:after {display:block}
+.menu-story .menu-strip {padding:5px;justify-content:center}
+.menu-story .menu-status {gap:0;font-size:clamp(11px,1.2vw,14px);color:#162d36}
+.menu-story .menu-status strong {font-weight:650}
+.story-landing .story-app-shot img[src*="/1.2/"] {height:auto}
+@media (max-width:1000px){.qe-wide {display:none}}
+@media (max-width:767px){
+ .qe-examples label {font-size:12px}
+ .qe-examples figcaption {font-size:12px}
+ .qe-examples img,.qe-examples figure:after {width:min(100%,274px)}
+ .menu-story .menu-status {font-size:clamp(10px,3.25vw,14px)}
+}
+@media (max-width:360px){.menu-story .menubar-journey {padding:12px}}
+@media (prefers-reduced-motion:no-preference){
+ .qe-examples figure {animation:qe-show .23s ease-out}
+ @keyframes qe-show {from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+
+/* Keep the application preview alongside the introduction on shorter displays. */
+.product-context {padding-top:14px}
+.product-brand {margin-top:6px}
+.product-toc {margin-top:4px;padding-bottom:4px}
+.hero {padding-top:21px}
+.hero-actions .app-store-download {padding:5px 8px}
+.hero .hero-lead {text-wrap:balance}
+@media (min-width:768px){
+ .product-context {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 24px;padding-top:14px}
+ .product-breadcrumb {grid-column:1/-1}
+ .product-brand,.product-toc {margin:0;padding:0}
+ .product-toc {justify-content:flex-end;border:0;column-gap:clamp(16px,2.3vw,32px)}
+ .hero-grid {gap:clamp(22px,4vw,60px)}
+ .hero .app-stage {padding:0}
+ .qe-examples figcaption {min-height:6.85em}
+ .hero .hero-lead {text-wrap:pretty}
+ .qe-examples img,.qe-examples figure:after {width:min(100%,clamp(230px,calc((100svh - 356px)*.5143),280px))}
+ .hero .hero-copy {padding-bottom:32px}
+}
+@media (min-width:768px) and (max-height:760px) {
+ .hero {padding-top:10px}
+ .product-context {padding-top:5px}
+ .qe-examples figcaption {min-height:6.1em;padding-block:6px 8px}
+ .hero .hero-copy {padding-bottom:58px}
+}
+@media (max-width:767px) {
+ .product-context {padding-top:10px}
+ .hero-grid {gap:16px}
+ .hero-actions {margin-top:16px}
+ .hero .hero-lead {text-wrap:pretty}
+ .hero .platform-line {margin-top:13px}
+ .qe-examples figcaption {min-height:7.15em}
+ .hero .app-store-download {padding-inline:4px}
+}
+@media (max-width:360px){
+ .hero .app-store-download img {height:36px}
+ .hero .button-primary {padding-inline:8px;gap:7px}
+ .hero .hero-actions {gap:8px}
+ .product-toc {justify-content:space-between;column-gap:6px}
+}

@@ -1,0 +1,73 @@
+/* Printed figures on the publication margin. */
+html .publication-browser .paper .engraving {
+  display:block;width:110px;height:auto;aspect-ratio:128/98;object-fit:contain;
+  margin:18px auto 6px 0;opacity:.9;transition:opacity .2s ease;
+}
+html .publication-browser .paper:is(:hover,:focus-within) .engraving{opacity:1}
+@media(max-width:700px){
+  html body .publication-browser .paper{position:relative}
+  html .publication-browser .paper .engraving{position:absolute;inset:20px 1px auto auto;margin:0;width:76px}
+  html .publication-browser .paper-date,html .publication-browser .paper-labels{padding-right:81px}
+  html .publication-browser .paper-labels{min-height:23px}
+}
+/* News. The paper advances only when the selected item changes. */
+.wire .wire-sheet{opacity:0}
+.wire .dispatch-field{font-family:"Courier New","Hiragino Kaku Gothic ProN",Meiryo,monospace}
+.wire .inking{transform-box:fill-box}
+html body .home-news .news-item.is-dispatched time{color:#893e2c}
+html body .home-news .news-item time{transition:color .25s ease}
+.news-slip{display:none}
+@media(max-width:1099px){
+ .news-slip{display:block;position:sticky;top:var(--tape-top,60px);height:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .2s}
+ .news-slip.printed{opacity:1}
+ .news-slip>div{height:32px;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:450px;margin:0 auto;gap:6px;padding:0 24px;border-bottom:1px solid #a8957655;color:#363b34;background:radial-gradient(circle,#b9afa0 1.5px,transparent 2px) left center/13px 9px repeat-y,radial-gradient(circle,#b9afa0 1.5px,transparent 2px) right center/13px 9px repeat-y,linear-gradient(90deg,#f7eedf,#f4ebdcf8),url(grain.svg);box-shadow:0 6px 13px #4437230a}
+ .news-slip b{font:600 13px/1 "Courier New",monospace;letter-spacing:.075em}
+ .news-slip span{font:600 11px/1 "Courier New","Hiragino Kaku Gothic ProN",Meiryo,monospace;letter-spacing:.035em;color:#8b422e}
+}
+/* Illustrative threshold control. Its selected limit never changes the layout of the instrument. */
+html .visual-mge .pin-glints{opacity:0;transition:opacity .3s ease var(--offset)}
+html .visual-mge.operating .pin-glints,html .visual-mge svg.for-review .pin-glints{opacity:.78}
+html .visual-mge .test-spec{opacity:.3;transition:opacity .35s}
+html .visual-mge .spec-glow{opacity:0;transition:opacity .45s .05s}
+html .visual-mge svg.for-review .test-spec{opacity:1}
+html .visual-mge svg.for-review .spec-glow{opacity:.96}
+html[data-page] .portfolio-entry .sample-test:not([hidden]){display:grid;gap:11px;margin:0 0 20px;color:#173d40;min-width:0;max-width:590px}
+.sample-top,.sample-switch{display:flex;align-items:center;justify-content:space-between}
+.sample-top{gap:12px;flex-wrap:wrap}
+.sample-heading{display:grid;gap:5px}
+.sample-heading>span{font-size:11px;font-weight:500;color:#726540;line-height:1.35;letter-spacing:.05em}
+.sample-heading>strong{font-size:15px;font-weight:600;line-height:1.45}
+.sample-switch{border:1px solid #274d4c55;box-shadow:0 1px 2px #192c3321 inset,0 1px 0 #fff8;background:#30424907;border-radius:7px;padding:3px}
+html body .sample-switch button{width:76px;min-height:44px;padding:0 8px;font:600 16px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.015em;color:#314b4a;cursor:pointer;border:1px solid transparent;background:none;border-radius:4px}
+html body .sample-switch button span{font-size:12px;margin-left:2px}
+html body .sample-switch button[aria-pressed="true"]{background:linear-gradient(#346060,#1c4141);color:#fff7e4;border-color:#143537;box-shadow:0 1px 0 #ffffff66 inset,0 2px 4px #1b272331}
+#sample-result{display:flex;align-items:baseline;gap:11px;line-height:1.75;font-size:14px;color:#3a5051;min-height:3.5em;text-wrap:pretty}
+#sample-result i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:radial-gradient(at 40% 30%,#c4c3b9,#696e62);box-shadow:0 0 0 1px #654e2a55,0 0 0 3px #ffc75b00;transition:box-shadow .35s}
+.for-review #sample-result i{background:radial-gradient(at 45% 40%,#fffcd4,#d77d22);box-shadow:0 0 0 1px #9e5819,0 0 9px #ffab3e}
+@media(max-width:550px){
+  .sample-heading>strong{font-size:13.5px}
+  html body .sample-switch button{width:65px;font-size:15px}
+  #sample-result{font-size:13px}
+  .sample-top{gap:8px}
+}
+@media(max-width:410px){
+ html:lang(en) .sample-heading{max-width:118px}
+ html:lang(en) .sample-heading>span{letter-spacing:0}
+ html:lang(en) .sample-heading>strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .news-slip,html body .home-news .news-item time,html .visual-mge svg *,#sample-result i{transition:none!important}
+ html .visual-mge .pin-glints{opacity:.65}
+}
+@media(max-width:440px){
+ html:lang(en) .publication-browser .paper-labels,html:lang(ja) .publication-browser .paper-labels{row-gap:0}
+ html:lang(en) .publication-browser .paper-labels{display:grid;gap:2px}
+ html:lang(en) .publication-browser .paper-labels span+span{padding-left:0;border-left:0}
+}
+@media(max-width:350px){
+ html:lang(ja) .publication-browser .paper-labels{display:grid;gap:2px}
+ html:lang(ja) .publication-browser .paper-labels span+span{padding-left:0;border-left:0}
+ html body .sample-switch button{width:59px}
+ html:lang(en) .sample-heading{max-width:113px}
+}
+#portfolio-mge:focus,#service-forms-heading:focus{outline:none}

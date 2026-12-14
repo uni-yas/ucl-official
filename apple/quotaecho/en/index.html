@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#292e3b">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="QuotaEcho is a macOS menu bar app that places your Codex weekly allowance beside time to reset, then helps you review periods with the largest usage changes.">
+  <meta name="description" content="Plan your weekly Codex allowance with QuotaEcho 1.2 for Mac. See today’s share, check your pace in the menu bar and review the last recorded credit balance.">
   <title>QuotaEcho — A clearer view of your Codex usage.</title>
   <link rel="canonical" href="https://universion-closure-logic.com/apple/quotaecho/en/">
   <link rel="alternate" hreflang="ja" href="https://universion-closure-logic.com/apple/quotaecho/">
@@ -23,7 +23,8 @@
 <script src="../assets/ucl-layout.js?v=desktop-20261014-4" defer></script>
   
   <script type="module" src="/assets/analytics/analytics.mjs?v=20261111-cookieless"></script>
-<link rel="stylesheet" href="/assets/opal/shell.css"><script defer src="/assets/opal/shell.js"></script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=1"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1"></head>
+<link rel="stylesheet" href="/assets/opal/shell.css"><script defer src="/assets/opal/shell.js"></script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=1"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1">  <link rel="stylesheet" href="../assets/1.2/release.css">
+<link rel="stylesheet" href="../assets/1.2/instrument.css"><script defer src="../assets/1.2/instrument.js"></script></head>
 <body class="ucl-continuous-surface"><div class="ucl-page-background" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   
@@ -66,82 +67,105 @@
   <main id="main">
     <div class="product-context">
       <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="/products/?lang=en">Services &amp; Products</a><span aria-hidden="true">›</span><span aria-current="page">QuotaEcho</span></nav>
-      <a class="product-brand" href="#top"><img src="../assets/quotaecho-icon.png" alt="" width="44" height="44"><span>QuotaEcho</span></a>
-      <nav class="product-toc" aria-label="On this page"><a href="#experience">Overview</a><a href="#features">Features</a><a href="#daily-use">Everyday use</a><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
+      <a class="product-brand" href="#main"><img src="../assets/quotaecho-icon.png" alt="" width="44" height="44"><span>QuotaEcho</span><small>1.2</small></a>
+      <nav class="product-toc" aria-label="On this page"><a href="#experience">Screens</a><a href="#features">Features</a><a href="#daily-use">Appearance</a><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
     </div>
 <section class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">A Mac app for OpenAI Codex</p>
-          <h1>Your Codex usage.<span class="quiet">A clearer view.</span></h1>
-          <p class="hero-lead">Compare time left with allowance remaining. Review tasks and recorded model settings from the periods with the largest drops.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#features">Explore the features <span aria-hidden="true">↓</span></a>
+        <div class="hero-grid qe-hero">
+          <div class="qe-opening"><p class="eyebrow">Mac menu bar app</p><h1>How much Codex<br>can I use today?</h1><p class="hero-lead">Plan how much of your weekly allowance to use today based on your work schedule.</p></div>
+          <div class="qe-console" role="group" aria-label="Change the number of days to compare allocations">
+            <div class="qe-balance"><span>Example</span>Weekly allowance left <strong>86%</strong></div>
+            <div id="ucl-qe-instrument">
+    <div class="qe-case">
+      <i class="qe-foot"></i><i class="qe-foot"></i>
+      <div class="qe-edge">
+        <div class="qe-face">
+          <i class="qe-bolt tl"></i><i class="qe-bolt tr"></i><i class="qe-bolt bl"></i><i class="qe-bolt br"></i>
+          <div class="qe-rim" aria-hidden="true">
+            <div class="qe-dial">
+              <svg class="qe-scale" viewBox="0 0 300 190" role="presentation">
+                <g id="qe-arc"></g>
+                <g fill="none" stroke-linecap="round" stroke-width=".6" stroke="#564b32" opacity=".28">
+                  <path d="M27 13l24 12m-15-9.2 8 4M206 21l32-9m-18 7 11-4M10 151l13-2M211 169l30-11M252 155l25-10"/>
+                  <path stroke="white" d="M27 14l23.5 12m155-4 32-9M16 149l40-6M221 167l22-8M267 150l13-6"/>
+                </g>
+                <text x="66" y="139" text-anchor="middle" style="letter-spacing:2.2px;font-size:13px;fill:#4e554e;font-weight:650">TODAY</text>
+                <text x="66" y="163" text-anchor="middle" style="font:italic 22px Georgia,serif;fill:#796850">%</text>
+                <g class="qe-arm">
+                  <path d="M147.7 182L149.3 43Q150 40 150.7 43L152.3 182Z" fill="#4b311d" opacity=".32" transform="translate(3.7,2.4)" style="filter:blur(1.25px)"/>
+                  <path d="M147.9 182L149.3 43Q150 41 150.7 43L152.1 182Z" fill="#b44420"/>
+                  <path d="M149.3 44L147.9 182L149.5 182Z" fill="#ff9864"/>
+                </g>
+              </svg>
+              <div class="qe-hub"></div>
+            </div>
+          </div>
+          <div class="qe-right">
+            <div class="qe-read" aria-live="polite" aria-atomic="true">
+              <div><span>Today</span><b><output class="qe-now">6.6</output><small>%</small></b></div>
+              <div><span>Later days</span><b><output class="qe-later">79.4</output><small>%</small></b></div>
+            </div>
+            <div class="qe-bank">
+              <div class="qe-days" id="qe-days-label">Plan duration</div>
+              <div class="qe-keys" role="group" aria-labelledby="qe-days-label">
+                <button type="button" data-days="3" aria-pressed="false"><i></i>3<span>days</span></button>
+                <button type="button" data-days="5" aria-pressed="false"><i></i>5<span>days</span></button>
+                <button type="button" data-days="7" aria-pressed="true"><i></i>7<span>days</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+            <p class="qe-clock">9 am to 9 pm daily · 3 pm on day one</p>
+          </div>
+          <div class="qe-actions"><div class="hero-actions">
+            <a class="button button-primary" href="#experience">See the app <span aria-hidden="true">↓</span></a>
             <!-- store-cta:start -->
             <a class="app-store-download" href="https://apps.apple.com/app/id6816256561" aria-label="Download on the Mac App Store" target="_blank" rel="noopener noreferrer">
               <img src="../assets/mac-app-store-en.svg" alt="Download on the Mac App Store" width="187" height="48">
             </a>
-            <!-- store-cta:end -->
-          </div>
-          <div class="platform-line" aria-label="Compatibility">
+            <!-- store-cta:end --></div><div class="platform-line" aria-label="Compatibility">
             <span>macOS 13 or later</span>
             <span>Apple Silicon</span>
             <span>日本語 / English</span>
-          </div>
+          </div></div>
         </div>
-
-        <div class="app-stage reveal" aria-label="QuotaEcho app screen">
-          <div class="app-window">
-            <img src="../assets/quotaecho-home.png?v=100-30" alt="QuotaEcho screen showing Time left, Gap, and Amount left" width="360" height="560">
-          </div>
-        </div>
-      </div>
     </section>
-
     <section class="section experience" id="experience">
-      <div class="section-inner ucl-chapter-rule">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-number">01 / EXPERIENCE</span>
-            <h2>Sound familiar?</h2>
-          </div>
-          <p class="section-intro">Sometimes you need to pace yourself. Sometimes you have room to explore. See your remaining allowance alongside the time and work behind it.</p>
-        </div>
-
-        <div class="pain-grid">
-          <article class="pain-card reveal">
-            <span class="pain-index">01</span>
-            <h3>Am I using too much this week?</h3>
-            <p>A remaining percentage tells only part of the story. Compare it with the time until reset to understand your current pace.</p>
-          </article>
-          <article class="pain-card reveal">
-            <span class="pain-index">02</span>
-            <h3>What was running when it dropped?</h3>
-            <p>Your allowance fell faster than expected. You want to revisit the tasks, model settings, and overlapping work from that time.</p>
-          </article>
-          <article class="pain-card reveal">
-            <span class="pain-index">03</span>
-            <h3>Is there still room before reset?</h3>
-            <p>The reset is close and you still have allowance left. It could be a chance to try something new or go deeper on your work.</p>
-          </article>
-        </div>
-
-        <div class="bridge reveal">
-          <span class="bridge-mark" aria-hidden="true">↘</span>
-          <div>
-            <strong>See the room ahead and the work behind you.</strong>
-            <p>QuotaEcho brings the information for your next decision into your Mac menu bar.</p>
-          </div>
-        </div>
+      <div class="section-inner ucl-chapter-rule qe-gallery">
+        <div><span class="section-number">01 / QUOTAECHO 1.2</span>
+         <h2>Your plan on the Mac.</h2>
+         <p>The Today screen shows the seven-day example above. In the app, you can also choose when your workday starts and ends.</p>
+         <a href="#features" class="story-next">Understand your pace <span aria-hidden="true">↓</span></a></div>
+        <div class="app-stage"><fieldset class="qe-examples">
+            <legend class="sr-only">QuotaEcho 1.2 screen previews</legend>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-home" aria-controls="view-home" checked><label for="qe-home">Today</label>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-settings" aria-controls="view-settings"><label for="qe-settings">Schedule</label>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-credit" aria-controls="view-credit"><label for="qe-credit">Credits</label>
+            <figure id="view-home">
+              <figcaption>With 86.0% left, this example sets aside 6.6% of the weekly allowance for today and 79.4% for later.</figcaption>
+              <img src="../assets/1.2/en-home.png" width="360" height="700" alt="Sample allocation showing usage so far today, the rest of today and later days">
+            </figure>
+            <figure id="view-settings">
+              <figcaption>Set the number of days and your usual hours. Your daily allocation adjusts as you use Codex.</figcaption>
+              <img src="../assets/1.2/en-settings.png" width="360" height="700" alt="Usage pace settings for start time, end time and number of days">
+            </figure>
+            <figure id="view-credit">
+              <figcaption>Out of weekly allowance? Your last recorded credit balance and its timestamp stay visible until reset.</figcaption>
+              <img src="../assets/1.2/en-credit.png" width="360" height="560" alt="Sample credit balance, time recorded and time until reset">
+            </figure>
+          </fieldset></div>
       </div>
     </section>
-
     <section class="features story-features" id="features">
       <div class="story-section-label section-inner"><span class="section-number">02 / WHAT YOU CAN SEE</span><p>From your allowance back to your work.</p></div>
       <article class="scroll-story pace-story" data-story="pace" aria-labelledby="pace-title">
         <div class="story-sticky">
           <div class="story-inner">
-            <div class="story-topline"><span>01 — YOUR PACE</span><a href="#pace-in-app">See the app <span aria-hidden="true">↘</span></a></div>
+            <div class="story-topline"><span>01 — YOUR PACE</span><a href="#pace-in-app">Try the menu bar <span aria-hidden="true">↘</span></a></div>
             <h2 class="sr-only" id="pace-title">Time and allowance together reveal your headroom.</h2>
             <div class="story-headlines" aria-hidden="true">
               <p class="story-title" data-step="0">26.5% left.</p>
@@ -161,12 +185,33 @@
         </div>
       </article>
 
-      <div class="story-landing section-inner" id="pace-in-app">
-        <div class="story-landing-copy"><span class="feature-kicker">IN THE APP · ANOTHER EXAMPLE</span><h3>That little insight.<br>Right in your menu bar.</h3><p>Time and allowance, on one shared scale. Their difference shows whether usage is ahead of an even pace or you have headroom.</p><ul class="feature-list"><li>Hours and minutes until the reset time recorded by Codex</li><li>Positive Gap: usage ahead. Negative Gap: headroom</li><li>Automatic updates from the latest Codex records</li></ul><a class="story-next" href="#work-story">What about that bigger drop? <span aria-hidden="true">↓</span></a></div>
-        <figure class="story-app-shot"><img src="../assets/quotaecho-home.png?v=100-30" alt="Actual QuotaEcho English screen: an example with 85.7% time left, 80.0% allowance left and a positive 5.7-point Gap" width="360" height="560" loading="lazy"><figcaption>QuotaEcho · Your pace</figcaption></figure>
-      </div>
-
-      <article class="scroll-story work-story" id="work-story" data-story="work" aria-labelledby="work-title">
+      <div class="story-landing section-inner qe-demo" id="pace-in-app">
+        <div class="behavior-copy">
+          <span class="feature-kicker">MAC MENU BAR</span>
+          <h3>Your weekly pace at a glance.</h3>
+          <p>With 75% of the week left, move the slider to try the five pace levels.</p>
+          <div class="qe-drag"><label for="qe-remaining">Weekly allowance left</label><output for="qe-remaining" id="qe-value">70.0%</output></div>
+          <input type="range" id="qe-remaining" min="65" max="85" step="0.5" value="70" aria-describedby="qe-effect">
+          <p id="qe-effect">The time in parentheses estimates how long it takes to get back on pace if you pause.</p>
+          <a class="story-next" href="#work-story">What happened when usage spiked? <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="menubar-journey">
+          <button type="button" class="qe-menu-switch" aria-expanded="true" aria-controls="qe-menu-details">
+             <span class="menu-status"><span>〔70.0%｜+5.0pt〕</span><strong>High Speed</strong><span>（8h25m）</span></span>
+             <span class="qe-switch-caption" data-closed="Show details" data-open="Hide details">Hide details</span>
+          </button>
+          <div class="menu-popover" id="qe-menu-details">
+                <div class="menu-popover-head"><strong>QuotaEcho</strong><span>Example</span></div>
+                <div class="menu-metric"><span>Time left</span><strong>75.0%</strong></div>
+                <div class="menu-meter"><i style="--meter: 75%; --meter-color: var(--time);"></i></div>
+                <div class="menu-metric accent"><span>Gap</span><strong>+5.0 pt</strong></div>
+                <div class="menu-metric"><span>Amount left</span><strong>70.0%</strong></div>
+                <div class="menu-meter"><i style="--meter: 70%; --meter-color: var(--blue);"></i></div>
+                
+           <p class="qe-signal" aria-live="polite"></p>
+          </div>
+        </div></div>
+        <article class="scroll-story work-story" id="work-story" data-story="work" aria-labelledby="work-title">
         <div class="story-sticky">
           <div class="story-inner">
             <div class="story-topline"><span>02 — WORK IN CONTEXT</span><a href="#work-in-app">See the app <span aria-hidden="true">↘</span></a></div>
@@ -193,7 +238,7 @@
       </article>
 
       <div class="story-landing work-landing section-inner" id="work-in-app">
-        <div class="story-landing-copy"><span class="feature-kicker">IN THE APP · ANOTHER EXAMPLE</span><h3>From a period<br>back to your work.</h3><p>See up to five periods with the largest usage changes over the last 7 days (168 hours). Pick one to review its tasks and model settings, then open a task in Codex.</p><ul class="feature-list"><li>Usage is compared at roughly hourly checks. Displayed periods use the actual timestamps recorded by Codex; older records without timestamps use QuotaEcho check times</li><li>If the recorded interval differs from about an hour, its duration is shown too</li><li>History stays after reset. Each period must fall entirely within the last 7 days; older periods leave the list as time passes</li><li>Usage changes calculated separately within each weekly window</li><li>Processing counts, duration, concurrency, and tool use. A recent median when the selected record interval is roughly an hour and at least three other periods are comparable</li><li>Automatic checks while the display is off or locked; missed periods reconstructed where the remaining usage records allow</li></ul></div>
+        <div class="story-landing-copy"><span class="feature-kicker">IN THE APP · ANOTHER EXAMPLE</span><h3>From a period<br>back to your work.</h3><p>See up to five periods with the largest usage changes over the last 7 days (168 hours). Pick one to review its tasks and model settings, then open a task in Codex.</p><details class="qe-history-terms"><summary>How history is calculated</summary><ul class="feature-list"><li>Usage is compared at roughly hourly checks. Displayed periods use the actual timestamps recorded by Codex; older records without timestamps use QuotaEcho check times</li><li>If the recorded interval differs from about an hour, its duration is shown too</li><li>History stays after reset. Each period must fall entirely within the last 7 days; older periods leave the list as time passes</li><li>Usage changes calculated separately within each weekly window</li><li>Processing counts, duration, concurrency, and tool use. A recent median when the selected record interval is roughly an hour and at least three other periods are comparable</li><li>Automatic checks while the display is off or locked; missed periods reconstructed where the remaining usage records allow</li></ul></details></div>
         <div class="story-app-pair"><figure class="story-app-shot"><img src="../assets/quotaecho-top5.png?v=100-30" alt="Actual QuotaEcho English screen showing up to five periods with the largest usage changes" width="360" height="560" loading="lazy"><figcaption>Choose a period</figcaption></figure><figure class="story-app-shot"><img src="../assets/quotaecho-detail.png?v=100-30" alt="Actual QuotaEcho English screen showing a task, model setting and processing during the selected period" width="360" height="560" loading="lazy"><figcaption>Revisit tasks and models</figcaption></figure></div>
       </div>
       <div class="section-inner ucl-chapter-rule"><p class="boundary-note">Codex, Work and other supported services share the allowance. QuotaEcho displays usage recorded by Codex on your Mac, alongside tasks and processing activity available on that same Mac. Use them to review changes alongside the work happening at the time. They do not establish per-task consumption or the cause of a change.</p></div>
@@ -202,47 +247,20 @@
     <section class="section everyday" id="daily-use">
       <div class="section-inner ucl-chapter-rule">
         <div class="behavior-stack">
-          <article class="behavior-panel menu-story reveal">
-            <div class="behavior-copy">
-              <span class="section-number">02.1 / MENU BAR</span>
-              <h2>A quick check.<br>Right in your menu bar.</h2>
-              <p>Your current Gap appears in the menu bar when QuotaEcho is running. Click it to see your remaining allowance or explore a period in more detail.</p>
-            </div>
-            <div class="menubar-journey" aria-hidden="true">
-              <div class="menu-strip">
-                <div class="menu-status">
-                  <i><b></b><b></b><b></b></i>
-                  <span>QuotaEcho</span>
-                  <strong>+5.7 pt</strong>
-                </div>
-              </div>
-              <div class="menu-cue"><span>CLICK</span><b>↓</b></div>
-              <div class="menu-popover">
-                <div class="menu-popover-head"><strong>QuotaEcho</strong><span>Current state</span></div>
-                <div class="menu-metric"><span>Time left</span><strong>85.7%</strong></div>
-                <div class="menu-meter"><i style="--meter: 86%; --meter-color: var(--time);"></i></div>
-                <div class="menu-metric accent"><span>Gap</span><strong>+5.7 pt</strong></div>
-                <div class="menu-metric"><span>Amount left</span><strong>80.0%</strong></div>
-                <div class="menu-meter"><i style="--meter: 80%; --meter-color: var(--blue);"></i></div>
-                <div class="menu-open-row">Open details <span>›</span></div>
-              </div>
-            </div>
-          </article>
-
           <article class="behavior-panel appearance-story reveal">
             <div class="behavior-copy">
-              <span class="section-number">02.2 / APPEARANCE</span>
+              <span class="section-number">02.1 / APPEARANCE</span>
               <h2>Light or Dark.<br>Make yourself at home.</h2>
               <p>Choose either appearance in Help, independently of macOS. Your choice stays with you after relaunch. You can also turn button and refresh sounds on or off.</p>
             </div>
             <div class="appearance-pair" aria-label="QuotaEcho in Light and Dark appearance">
               <figure class="appearance-shot is-light">
                 <figcaption>LIGHT</figcaption>
-                <img src="../assets/quotaecho-home-en-light.png?v=100-30" alt="QuotaEcho in English Light appearance" width="360" height="560" loading="lazy">
+                <img src="../assets/1.2/en-light.png" alt="QuotaEcho in English Light appearance" width="360" height="700" loading="lazy">
               </figure>
               <figure class="appearance-shot is-dark">
                 <figcaption>DARK</figcaption>
-                <img src="../assets/quotaecho-home.png?v=100-30" alt="QuotaEcho in English Dark appearance" width="360" height="560" loading="lazy">
+                <img src="../assets/1.2/en-home.png" alt="QuotaEcho in English Dark appearance" width="360" height="700" loading="lazy">
               </figure>
             </div>
           </article>
@@ -250,7 +268,13 @@
       </div>
     </section>
 
-    <section class="section privacy" id="privacy">
+    <div class="qe-download section-inner"><div><strong>QuotaEcho 1.2</strong>
+          <p>Try sample data on first launch.</p></div><!-- store-cta:start -->
+            <a class="app-store-download" href="https://apps.apple.com/app/id6816256561" aria-label="Download on the Mac App Store" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/mac-app-store-en.svg" alt="Download on the Mac App Store" width="187" height="48">
+            </a>
+            <!-- store-cta:end --></div>
+        <section class="section privacy" id="privacy">
       <div class="section-inner ucl-chapter-rule">
         <div class="section-heading reveal">
           <div>

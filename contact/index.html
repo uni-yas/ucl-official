@@ -40,7 +40,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
 .other-support{margin:24px 0 0;border-top:1px solid #a5b4b2;padding:10px 0}
 .contact-intro [data-contact-copy="rdGuidance"]{max-width:52ch;margin:12px 0 0;line-height:1.7}
 .other-support summary{cursor:pointer;padding:10px 0;font-weight:500}.other-support p{margin:6px 0 12px}
-</style><link rel="stylesheet" href="/assets/research-services/design.css?v=20261212e"><link rel="stylesheet" href="/assets/design-20261212/design.css"><script defer src="/assets/design-20261212/design.js?v=joint-2"></script><script defer src="/assets/case-20261212b/loop.js"></script></head>
+</style><link rel="stylesheet" href="/assets/research-services/design.css?v=20261212e"><link rel="stylesheet" href="/assets/design-20261212/design.css"><script defer src="/assets/design-20261212/design.js?v=studio-20261214"></script><script defer src="/assets/case-20261212b/loop.js"></script><link rel="stylesheet" href="/assets/studio-20261214/site.css"><script defer src="/assets/studio-20261214/site.js"></script>
+</head>
 <body class="ucl-continuous-surface"><div class="ucl-page-background" aria-hidden="true"></div>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
@@ -116,6 +117,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
       <section class="home-news" aria-labelledby="news-heading">
         <h2 class="ucl-chapter-rule" id="news-heading" tabindex="-1">News</h2>
         <ol class="news-list" role="list">
+          <li class="news-item">
+            <span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-update"/></svg></span>
+            <div class="news-copy">
+              <time datetime="2026-12-11" data-content-ja="2026年12月11日">December 11, 2026</time>
+              <h3><a data-quotaecho-link href="/apple/quotaecho/en/" data-content-ja="QuotaEcho 1.2をリリース">QuotaEcho 1.2 released</a></h3>
+              <p data-content-ja="Codexの週間使用枠を、利用日数と時間帯に合わせて今日と明日以降に配分できるようになりました。Macのメニューバーでは、消費ペースを5段階で確認できます。">Plan how much of your weekly Codex allowance to use today and how much to save for later. The Mac menu bar now shows your pace on a five-level scale.</p>
+            </div>
+          </li>
 <li class="news-item" data-research-news="hexagonal-strip-equality"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-12-07" data-content-ja="2026年12月7日">December 7, 2026</time><h3><a data-research-target="hexagonal-strip-equality" href="/research/en/#hexagonal-strip-equality" data-content-ja="六角格子の帯で、未観測点の識別に必要な最小密度を全幅で決定">Minimum locating-dominating density determined for every hexagonal strip width</a></h3><p data-content-ja="GomesとWakabayashiの予想9を扱った論文と検算資料をZenodoで公開しました。">The paper resolves Conjecture 9 of Gomes and Wakabayashi. The preprint and verification materials are available on Zenodo.</p></div></li>
 <li class="news-item" data-research-news="pauli-affine-threshold-limits"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-11-25" data-content-ja="2026年11月25日">November 25, 2026</time><h3><a data-research-target="pauli-affine-threshold-limits" href="/research/en/#pauli-affine-threshold-limits" data-content-ja="Pauli測定記録を単一の閾値で判定する方法の限界">Limits of a single threshold for Pauli measurement records</a></h3><p  data-content-ja="校正記録を集約した条件の下で、重み付き和による判定と複合検定を比較しました。論文と検算資料をZenodoで公開しています。">We compare a weighted-sum test with a joint test under pooled calibration. The paper and verification materials are available on Zenodo.</p><p><a data-research-target="pauli-affine-threshold-limits" href="/research/en/#pauli-affine-threshold-limits" data-content-ja="研究成果を見る">Explore the research</a></p></div></li>
 <li class="news-item" data-research-news="twelve-qubit-pauli-certification"><span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span><div class="news-copy"><time datetime="2026-11-21" data-content-ja="2026年11月21日">November 21, 2026</time><h3><a data-research-target="twelve-qubit-pauli-certification" href="/research/en/#twelve-qubit-pauli-certification" data-content-ja="同じ測定記録から12量子ビット状態を認証">Certifying a twelve-qubit state from the same measurement record</a></h3><p  data-content-ja="局所Pauli測定の同じ記録を使う二つの認証手法を比較しました。論文と、日英ガイド付きの検算資料をZenodoで公開しています。">We compare two certification rules using the same local Pauli measurement record. The paper and verification materials, including a bilingual guide, are available on Zenodo.</p><p><a data-research-target="twelve-qubit-pauli-certification" href="/research/en/#twelve-qubit-pauli-certification" data-content-ja="研究成果を見る">Explore the research</a></p></div></li>
@@ -747,19 +756,29 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
               <p class="portfolio-lead">Material Governance Engine</p>
               <figure class="portfolio-visual visual-mge" aria-hidden="true">
                 <img src="/assets/research-services/instruments/mge.webp" alt="" width="720" height="360" loading="lazy" decoding="async">
-              </figure>
+              </figure><div class="sample-test" hidden>
+  <div class="sample-top">
+    <div class="sample-heading"><span data-content-ja="架空の試料で試す">Illustrative sample</span><strong id="sample-label" data-content-ja="工程の上限温度">Process temperature limit</strong></div>
+    <div class="sample-switch" role="group" aria-labelledby="sample-label">
+      <button type="button" data-limit="180" aria-pressed="true" aria-controls="sample-result">180<span>°C</span></button>
+      <button type="button" data-limit="200" aria-pressed="false" aria-controls="sample-result">200<span>°C</span></button>
+    </div>
+  </div>
+  <div id="sample-result" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span></span></div>
+</div>
+
               <p>A research prototype for screening material candidates and reviewing those outside standard selection rules. It is designed to make selection criteria and decisions traceable, and to organize candidates for further computational or experimental evaluation.</p>
             <p class="mge-collaboration"><span class="" data-content-ja="材料候補の選定や再評価について、共同研究のご相談も承ります。">We also welcome discussions about joint research on material candidate selection and reassessment.</span></p></section>
 <section class="portfolio-entry" aria-labelledby="portfolio-quotaecho">
-              <div class="portfolio-meta"><span>B2C · macOS</span><span>Released <time datetime="2026-10-01">October 1, 2026</time></span></div>
+              <div class="portfolio-meta"><span>B2C · macOS</span><span>1.2 · <time datetime="2026-12-11" data-content-ja="2026年12月11日 更新">Updated December 11, 2026</time></span></div>
               <h3 id="portfolio-quotaecho">QuotaEcho</h3>
-              <p class="portfolio-lead">A clearer view of your Codex usage.</p>
+              <p class="portfolio-lead" data-content-ja="Codexは、今日あとどれだけ使える？">How much of your Codex allowance is left for today?</p>
               <figure class="portfolio-visual visual-quotaecho" aria-label="QuotaEcho app and sample usage screen">
                 <div class="quotaecho-orbit" aria-hidden="true"></div>
                 <img class="quotaecho-app-icon" src="/ucl-quotaecho-icon-256.webp" alt="" width="256" height="256" decoding="async">
-                <img class="quotaecho-app-screen" src="/ucl-quotaecho-screen-en.webp" alt="QuotaEcho sample screen comparing time left, amount left, and the gap between them." width="720" height="1120" decoding="async">
+                <img class="quotaecho-app-screen" src="/apple/quotaecho/assets/1.2/en-home.png" data-src-ja="/apple/quotaecho/assets/1.2/ja-home.png" data-src-en="/apple/quotaecho/assets/1.2/en-home.png" alt="QuotaEcho sample screen comparing time left, amount left, and the gap between them." width="360" height="700" decoding="async">
               </figure>
-              <p>A macOS menu bar app for understanding your Codex usage pace. Compare remaining allowance with time to reset, and revisit the tasks and model settings active during periods of larger usage changes.</p>
+              <p data-content-ja="Codexを使う日数と時間帯を設定すると、週間使用枠の残りを今日と明日以降に配分します。Macのメニューバーで消費ペースを確認でき、使用量が大きく変わった時間帯のタスクやモデル設定も振り返れます。">Choose how many days you plan to use Codex and set your usual hours. QuotaEcho divides your remaining allowance between today and later days. Check your pace in the Mac menu bar and review the tasks and model settings in use when your allowance dropped most.</p>
               <a class="portfolio-link" href="/apple/quotaecho/en/">Visit product website <span aria-hidden="true">↗</span></a>
             </section>
           </div>

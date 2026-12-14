@@ -30,7 +30,7 @@ const news=$('.home-news'), heading=$('#news-heading');
 if(news){
  const left=doc.createElement('div');left.className='wire-left';news.prepend(left);left.append(heading);
  const wire=doc.createElement('div');wire.className='wire';wire.setAttribute('aria-hidden','true');
- wire.innerHTML='<img loading="lazy" decoding="async" fetchpriority="low" src="/assets/design-20261212/news.png" width="1448" height="1086" alt=""><i class="pilot"></i><svg viewBox="0 0 1448 1086"><defs><clipPath id="roller"><path d="M300 129 1018 102 1048 204 300 238Z"/></clipPath></defs><g clip-path="url(#roller)"><g class="typing" fill="#594536" font-family="monospace" font-size="12" letter-spacing="1.5" opacity=".66" transform="rotate(-2 720 166)"><text x="363" y="228">1428　 OSA　 0322　　　　　　　 1433　 BRU　 0327　　　　　　　1438　 YVR　 0332</text><text x="363" y="244">1429　 AMS　 0323　　　　　　　 1434　 CDG　 0328　　　　　　　1439　 MEL　 0333</text></g></g></svg>';
+ wire.innerHTML='<img loading="lazy" decoding="async" fetchpriority="low" src="/assets/design-20261212/news.png" width="1448" height="1086" alt=""><i class="pilot"></i>';
  left.append(wire);
  const rows=all('.news-item');
  const labels=[
@@ -41,22 +41,15 @@ if(news){
   rows.forEach(row=>{
    const date=$('time',row),headline=$('h3 a',row);
    const i=rowKeys.indexOf(row.dataset.researchNews||date?.getAttribute('datetime'));
-   if(!date||!labels[i])return;
-   date.dataset.group=labels[i][ja()?0:1]+(i<3?tx('　／　プレプリント','   /   Preprint'):'');
+   if(!date)return;
+   if(headline?.hasAttribute('data-quotaecho-link'))date.dataset.group=tx('製品','Product');
+   else if(labels[i])date.dataset.group=labels[i][ja()?0:1]+(i<3?tx('　／　プレプリント','   /   Preprint'):'');
+   else return;
    if(headline)headline.classList.add('wire-head');
    if(!headline){let title=$('h3',row),a=$('a[data-research-target]',row);if(a && title){a.textContent=title.textContent;a.classList.add('wire-head');title.replaceChildren(a)}}
   });
  };
  update();addEventListener('ucl:pagechange',update);
- const feed=()=>{
-  const image=$('img',wire);
-  if(wire.dataset.running)return;
-  wire.dataset.running='1';
-  const plate=doc.createElement('div');plate.className='wire-sheet';plate.style.backgroundImage='url('+image.getAttribute('src')+')';wire.prepend(plate);
-  const turn=plate.animate([{transform:'translateY(0)'},{transform:'translateY(-.9%)',offset:.22},{transform:'translateY(-.9%)',offset:.58},{transform:'translateY(-1.8%)'}],{duration:1160,easing:'steps(5)',fill:'forwards'});
-  turn.finished.then(()=>{plate.style.opacity='0';setTimeout(()=>{plate.remove();delete wire.dataset.running},750)}).catch(()=>{});
- };
- rig(wire,feed,170);
 }
 function makeInstrument(){
  const fig=$('.perspective-graph-figure');
@@ -146,7 +139,7 @@ if(tools.length===3){
 }
 const mge=$('.visual-mge');
 if(mge){
- cover(mge,'1200 800','<defs><linearGradient id="beam"><stop stop-color="#ffc385" stop-opacity="0"/><stop offset=".5" stop-color="#fff7e3"/><stop offset="1" stop-color="#ffc385" stop-opacity="0"/></linearGradient></defs><rect class="probe" x="175" y="218" width="44" height="183" fill="url(#beam)" /><g class="evaluate"><rect x="547" y="426" width="117" height="73" rx="12" fill="#ffd173" fill-opacity=".23" stroke="#ffdfae" stroke-width="6"/><path d="M582 460l17 14 31-31" fill="none" stroke="#ffecc5" stroke-width="7"/></g>');
+ cover(mge,'1200 800','');
  const a=doc.createElement('a');a.className='portfolio-link lab-contact';$('.mge-collaboration').after(a);
  const sync=()=>{a.href='/contact/?lang='+root.lang;a.textContent=tx('共同研究を相談する','Discuss joint research')+'　→'};
  sync();addEventListener('ucl:pagechange',sync);

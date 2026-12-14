@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#292e3b">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="QuotaEchoは、Codexの週間使用枠とリセットまでの時間を並べ、使用ペースと大きく変化した時間帯を振り返るためのMac用メニューバーアプリです。">
+  <meta name="description" content="QuotaEcho 1.2はCodexの週間使用枠を今日と明日以降に配分するMacアプリです。メニューバーで消費ペースを5段階で確認し、週間枠を使い切った後は最後に記録されたクレジット残高と記録日時を確認できます。">
   <title>QuotaEcho — Codexの余力を、ひと目で。</title>
   <link rel="canonical" href="https://universion-closure-logic.com/apple/quotaecho/">
   <link rel="alternate" hreflang="ja" href="https://universion-closure-logic.com/apple/quotaecho/">
@@ -23,7 +23,8 @@
 <script src="./assets/ucl-layout.js?v=desktop-20261014-4" defer></script>
   
   <script type="module" src="/assets/analytics/analytics.mjs?v=20261111-cookieless"></script>
-<link rel="stylesheet" href="/assets/opal/shell.css"><script defer src="/assets/opal/shell.js"></script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=1"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1"></head>
+<link rel="stylesheet" href="/assets/opal/shell.css"><script defer src="/assets/opal/shell.js"></script><link rel="stylesheet" href="/assets/opal/cleanup.css"><link rel="stylesheet" href="/assets/navigation/navigation.css?v=20261115-2"><link rel="stylesheet" href="/assets/numbering.css?v=1"><link rel="stylesheet" href="/assets/chapter-rules.css?v=1"><link rel="stylesheet" href="/assets/visual-system/surfaces.css?v=1">  <link rel="stylesheet" href="./assets/1.2/release.css">
+<link rel="stylesheet" href="./assets/1.2/instrument.css"><script defer src="./assets/1.2/instrument.js"></script></head>
 <body class="ucl-continuous-surface"><div class="ucl-page-background" aria-hidden="true"></div>
   <a class="skip-link" href="#main">本文へ移動</a>
   
@@ -66,82 +67,105 @@
   <main id="main">
     <div class="product-context">
       <nav class="product-breadcrumb" aria-label="現在地"><a href="/products/?lang=ja">サービス・製品</a><span aria-hidden="true">›</span><span aria-current="page">QuotaEcho</span></nav>
-      <a class="product-brand" href="#top"><img src="./assets/quotaecho-icon.png" alt="" width="44" height="44"><span>QuotaEcho</span></a>
-      <nav class="product-toc" aria-label="このページの内容"><a href="#experience">特徴</a><a href="#features">機能</a><a href="#daily-use">使い方</a><a href="#privacy">プライバシー</a><a href="#support">サポート</a></nav>
+      <a class="product-brand" href="#main"><img src="./assets/quotaecho-icon.png" alt="" width="44" height="44"><span>QuotaEcho</span><small>1.2</small></a>
+      <nav class="product-toc" aria-label="このページの内容"><a href="#experience">画面例</a><a href="#features">機能</a><a href="#daily-use">外観</a><a href="#privacy">プライバシー</a><a href="#support">サポート</a></nav>
     </div>
 <section class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">OpenAI Codex対応 · Mac用アプリ</p>
-          <h1>Codexの余力を、<span class="quiet">ひと目で。</span></h1>
-          <p class="hero-lead">残り枠と時間で、使うペースをつかむ。<br>減った時間帯のタスクとモデルを振り返る。</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#features">見られる情報 <span aria-hidden="true">↓</span></a>
+        <div class="hero-grid qe-hero">
+          <div class="qe-opening"><p class="eyebrow">Macのメニューバーアプリ</p><h1>Codex、今日はあと<br>どれだけ使える？</h1><p class="hero-lead">使う日数と時間帯に合わせて、週間の残り枠を今日と明日以降に配分します。</p></div>
+          <div class="qe-console" role="group" aria-label="日数を切り替えて配分を比較">
+            <div class="qe-balance"><span>配分例</span>週間枠の残り <strong>86%</strong></div>
+            <div id="ucl-qe-instrument">
+    <div class="qe-case">
+      <i class="qe-foot"></i><i class="qe-foot"></i>
+      <div class="qe-edge">
+        <div class="qe-face">
+          <i class="qe-bolt tl"></i><i class="qe-bolt tr"></i><i class="qe-bolt bl"></i><i class="qe-bolt br"></i>
+          <div class="qe-rim" aria-hidden="true">
+            <div class="qe-dial">
+              <svg class="qe-scale" viewBox="0 0 300 190" role="presentation">
+                <g id="qe-arc"></g>
+                <g fill="none" stroke-linecap="round" stroke-width=".6" stroke="#564b32" opacity=".28">
+                  <path d="M27 13l24 12m-15-9.2 8 4M206 21l32-9m-18 7 11-4M10 151l13-2M211 169l30-11M252 155l25-10"/>
+                  <path stroke="white" d="M27 14l23.5 12m155-4 32-9M16 149l40-6M221 167l22-8M267 150l13-6"/>
+                </g>
+                <text x="66" y="139" text-anchor="middle" style="letter-spacing:2.2px;font-size:13px;fill:#4e554e;font-weight:650">TODAY</text>
+                <text x="66" y="163" text-anchor="middle" style="font:italic 22px Georgia,serif;fill:#796850">%</text>
+                <g class="qe-arm">
+                  <path d="M147.7 182L149.3 43Q150 40 150.7 43L152.3 182Z" fill="#4b311d" opacity=".32" transform="translate(3.7,2.4)" style="filter:blur(1.25px)"/>
+                  <path d="M147.9 182L149.3 43Q150 41 150.7 43L152.1 182Z" fill="#b44420"/>
+                  <path d="M149.3 44L147.9 182L149.5 182Z" fill="#ff9864"/>
+                </g>
+              </svg>
+              <div class="qe-hub"></div>
+            </div>
+          </div>
+          <div class="qe-right">
+            <div class="qe-read" aria-live="polite" aria-atomic="true">
+              <div><span>今日の目安</span><b><output class="qe-now">6.6</output><small>%</small></b></div>
+              <div><span>明日以降</span><b><output class="qe-later">79.4</output><small>%</small></b></div>
+            </div>
+            <div class="qe-bank">
+              <div class="qe-days" id="qe-days-label">配分する日数</div>
+              <div class="qe-keys" role="group" aria-labelledby="qe-days-label">
+                <button type="button" data-days="3" aria-pressed="false"><i></i>3<span>日</span></button>
+                <button type="button" data-days="5" aria-pressed="false"><i></i>5<span>日</span></button>
+                <button type="button" data-days="7" aria-pressed="true"><i></i>7<span>日</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+            <p class="qe-clock">毎日 9:00〜21:00 に利用　·　初日 15:00 時点</p>
+          </div>
+          <div class="qe-actions"><div class="hero-actions">
+            <a class="button button-primary" href="#experience">実画面を見る <span aria-hidden="true">↓</span></a>
             <!-- store-cta:start -->
             <a class="app-store-download" href="https://apps.apple.com/jp/app/quotaecho/id6816256561?mt=12" aria-label="Mac App Storeからダウンロード" target="_blank" rel="noopener noreferrer">
               <img src="./assets/mac-app-store-ja.svg" alt="Mac App Storeからダウンロード" width="168" height="48">
             </a>
-            <!-- store-cta:end -->
-          </div>
-          <div class="platform-line" aria-label="対応環境">
+            <!-- store-cta:end --></div><div class="platform-line" aria-label="対応環境">
             <span>macOS 13以降</span>
             <span>Apple Silicon</span>
             <span>日本語 / English</span>
-          </div>
+          </div></div>
         </div>
-
-        <div class="app-stage reveal" aria-label="QuotaEchoのアプリ画面">
-          <div class="app-window">
-            <img src="./assets/quotaecho-home-ja.png?v=100-30" alt="残り時間、差分、残り使用枠を表示するQuotaEchoの日本語画面" width="360" height="560">
-          </div>
-        </div>
-      </div>
     </section>
-
     <section class="section experience" id="experience">
-      <div class="section-inner ucl-chapter-rule">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-number">01 / EXPERIENCE</span>
-            <h2>Codexを使っていて、<br>こんなことはありませんか？</h2>
-          </div>
-          <p class="section-intro">使うペースを調整したいときも、余った枠を活かしたいときも。残量に、時間と作業の手掛かりを添えます。</p>
-        </div>
-
-        <div class="pain-grid">
-          <article class="pain-card reveal">
-            <span class="pain-index">01</span>
-            <h3>今週、少し使いすぎた？</h3>
-            <p>残量だけでは、リセットまで余裕があるのか分かりづらい。時間の経過と並べて、今のペースを確かめたい。</p>
-          </article>
-          <article class="pain-card reveal">
-            <span class="pain-index">02</span>
-            <h3>大きく減ったとき、何をしていた？</h3>
-            <p>想定より使用枠が減った。その時間に動いていたタスクやモデル、同時に進めた処理を振り返りたい。</p>
-          </article>
-          <article class="pain-card reveal">
-            <span class="pain-index">03</span>
-            <h3>リセットまで、まだ使える？</h3>
-            <p>もうすぐリセットなのに、まだ枠が残っている。新しいことを試したり、作業を深めたりする余力に気づきたい。</p>
-          </article>
-        </div>
-
-        <div class="bridge reveal">
-          <span class="bridge-mark" aria-hidden="true">↘</span>
-          <div>
-            <strong>今の余力と、これまでの使い方を。</strong>
-            <p>QuotaEchoは、次にどう使うかを考えるための情報を、メニューバーにまとめます。</p>
-          </div>
-        </div>
+      <div class="section-inner ucl-chapter-rule qe-gallery">
+        <div><span class="section-number">01 / QUOTAECHO 1.2</span>
+         <h2>配分を、Macで確かめる。</h2>
+         <p>先ほどの計器で「7日」を選んだ例です。アプリでは、使い始める時刻と終える時刻も設定できます。</p>
+         <a href="#features" class="story-next">残り枠とペースの見方 <span aria-hidden="true">↓</span></a></div>
+        <div class="app-stage"><fieldset class="qe-examples">
+            <legend class="sr-only">QuotaEcho 1.2の画面例</legend>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-home" aria-controls="view-home" checked><label for="qe-home">今日の配分</label>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-settings" aria-controls="view-settings"><label for="qe-settings">ペース設定</label>
+            <input type="radio" class="sr-only" name="qe-screen" id="qe-credit" aria-controls="view-credit"><label for="qe-credit">クレジット</label>
+            <figure id="view-home">
+              <figcaption>週間枠の残りは86.0%。今日このあとに6.6%、明日以降に79.4%を配分した例です。</figcaption>
+              <img src="./assets/1.2/ja-home.png" width="360" height="700" alt="今日すでに使った量と、今日の残り、明日以降の配分を表示した例">
+            </figure>
+            <figure id="view-settings">
+              <figcaption>使う日数と普段の開始・終了時刻を設定します。残り枠に応じて配分が変わります。</figcaption>
+              <img src="./assets/1.2/ja-settings.png" width="360" height="700" alt="利用ペースの設定で、開始時刻、終了時刻、日数を指定する画面">
+            </figure>
+            <figure id="view-credit">
+              <figcaption>週間枠を使い切った後は、最後に記録された残高と日時を、次のリセットまで確認できます。</figcaption>
+              <img src="./assets/1.2/ja-credit.png" width="360" height="560" alt="リセットまでの時間と、このMacで最後に記録された残高の表示例">
+            </figure>
+          </fieldset></div>
       </div>
     </section>
-
     <section class="features story-features" id="features">
       <div class="story-section-label section-inner"><span class="section-number">02 / WHAT YOU CAN SEE</span><p>残り枠から、作業の振り返りまで。</p></div>
       <article class="scroll-story pace-story" data-story="pace" aria-labelledby="pace-title">
         <div class="story-sticky">
           <div class="story-inner">
-            <div class="story-topline"><span>01 — 今のペース</span><a href="#pace-in-app">アプリ画面へ <span aria-hidden="true">↘</span></a></div>
+            <div class="story-topline"><span>01 — 今のペース</span><a href="#pace-in-app">ペースを試す <span aria-hidden="true">↘</span></a></div>
             <h2 class="sr-only" id="pace-title">時間と残量を並べると、今の余力が見えてくる。</h2>
             <div class="story-headlines" aria-hidden="true">
               <p class="story-title" data-step="0">残り枠は、26.5%。</p>
@@ -161,12 +185,33 @@
         </div>
       </article>
 
-      <div class="story-landing section-inner" id="pace-in-app">
-        <div class="story-landing-copy"><span class="feature-kicker">アプリでの別の表示例</span><h3>その気づきを、<br>いつものメニューバーに。</h3><p>残り時間と使用枠を、同じ目盛りで。二つの差を見ると、消費が先行しているか、余力があるかを確認できます。</p><ul class="feature-list"><li>Codexが記録したリセット時刻までを「時間：分」で表示</li><li>プラスの差分は消費が先行、マイナスなら余裕</li><li>最新のCodex記録に合わせて、自動で更新</li></ul><a class="story-next" href="#work-story">では、大きく減った時間には？ <span aria-hidden="true">↓</span></a></div>
-        <figure class="story-app-shot"><img src="./assets/quotaecho-home-ja.png?v=100-30" alt="QuotaEchoの実際の日本語画面。残り時間85.7%、使用枠80.0%、差分プラス5.7ポイントを表示した例" width="360" height="560" loading="lazy"><figcaption>QuotaEcho · 今のペース</figcaption></figure>
-      </div>
-
-      <article class="scroll-story work-story" id="work-story" data-story="work" aria-labelledby="work-title">
+      <div class="story-landing section-inner qe-demo" id="pace-in-app">
+        <div class="behavior-copy">
+          <span class="feature-kicker">MAC MENU BAR</span>
+          <h3>消費ペースを、5段階で。</h3>
+          <p>リセットまで残り75%。週間枠の残りを動かすと、メニューバーの表示が変わります。</p>
+          <div class="qe-drag"><label for="qe-remaining">週間枠の残り</label><output for="qe-remaining" id="qe-value">70.0%</output></div>
+          <input type="range" id="qe-remaining" min="65" max="85" step="0.5" value="70" aria-describedby="qe-effect">
+          <p id="qe-effect">括弧内は、追加で使わずに差がゼロに戻るまでの目安です。</p>
+          <a class="story-next" href="#work-story">大きく減った時間を振り返る <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="menubar-journey">
+          <button type="button" class="qe-menu-switch" aria-expanded="true" aria-controls="qe-menu-details">
+             <span class="menu-status"><span>〔70.0%｜+5.0pt〕</span><strong>High Speed</strong><span>（8h25m）</span></span>
+             <span class="qe-switch-caption" data-closed="詳細を開く" data-open="詳細を閉じる">詳細を閉じる</span>
+          </button>
+          <div class="menu-popover" id="qe-menu-details">
+                <div class="menu-popover-head"><strong>QuotaEcho</strong><span>表示例</span></div>
+                <div class="menu-metric"><span>残り時間</span><strong>75.0%</strong></div>
+                <div class="menu-meter"><i style="--meter: 75%; --meter-color: var(--time);"></i></div>
+                <div class="menu-metric accent"><span>差分</span><strong>+5.0 pt</strong></div>
+                <div class="menu-metric"><span>残り使用枠</span><strong>70.0%</strong></div>
+                <div class="menu-meter"><i style="--meter: 70%; --meter-color: var(--blue);"></i></div>
+                
+           <p class="qe-signal" aria-live="polite"></p>
+          </div>
+        </div></div>
+        <article class="scroll-story work-story" id="work-story" data-story="work" aria-labelledby="work-title">
         <div class="story-sticky">
           <div class="story-inner">
             <div class="story-topline"><span>02 — 作業の手掛かり</span><a href="#work-in-app">アプリ画面へ <span aria-hidden="true">↘</span></a></div>
@@ -193,7 +238,7 @@
       </article>
 
       <div class="story-landing work-landing section-inner" id="work-in-app">
-        <div class="story-landing-copy"><span class="feature-kicker">アプリでの別の表示例</span><h3>時間帯から、<br>仕事を振り返る。</h3><p>直近7日間（168時間）から、使用量の変化が大きかった時間帯を最大5件表示。選ぶとタスクとモデル設定が見られ、該当するタスクをCodexで開けます。</p><ul class="feature-list"><li>約1時間ごとに確認した使用量を比較。表示にはCodexが実際に記録した時刻を使い、時刻がない古い履歴はQuotaEchoの確認時刻を使います</li><li>記録の間隔が約1時間と異なる場合は、その長さも表示</li><li>リセット後も履歴を保持。区間全体が直近7日間に入るものを表示し、古い区間から対象外に</li><li>使用量の変化は、それぞれの週間枠の中で計算</li><li>処理の回数・時間・同時実行、ツールの利用を確認。選択した区間の記録間隔が約1時間で、ほかに比較できる区間が3件以上あれば、最近の中央値も表示</li><li>画面の消灯中やロック中も自動で確認。取り逃した区間は、残っている使用量記録から確認できる範囲で補完</li></ul></div>
+        <div class="story-landing-copy"><span class="feature-kicker">アプリでの別の表示例</span><h3>時間帯から、<br>仕事を振り返る。</h3><p>直近7日間（168時間）から、使用量の変化が大きかった時間帯を最大5件表示。選ぶとタスクとモデル設定が見られ、該当するタスクをCodexで開けます。</p><details class="qe-history-terms"><summary>履歴の集計条件を見る</summary><ul class="feature-list"><li>約1時間ごとに確認した使用量を比較。表示にはCodexが実際に記録した時刻を使い、時刻がない古い履歴はQuotaEchoの確認時刻を使います</li><li>記録の間隔が約1時間と異なる場合は、その長さも表示</li><li>リセット後も履歴を保持。区間全体が直近7日間に入るものを表示し、古い区間から対象外に</li><li>使用量の変化は、それぞれの週間枠の中で計算</li><li>処理の回数・時間・同時実行、ツールの利用を確認。選択した区間の記録間隔が約1時間で、ほかに比較できる区間が3件以上あれば、最近の中央値も表示</li><li>画面の消灯中やロック中も自動で確認。取り逃した区間は、残っている使用量記録から確認できる範囲で補完</li></ul></details></div>
         <div class="story-app-pair"><figure class="story-app-shot"><img src="./assets/quotaecho-top5-ja.png?v=100-30" alt="使用量の変化が大きかった時間帯を最大5件表示するQuotaEchoの日本語画面" width="360" height="560" loading="lazy"><figcaption>時間帯を選ぶ</figcaption></figure><figure class="story-app-shot"><img src="./assets/quotaecho-detail-ja.png?v=100-30" alt="タスク名、モデル設定、その時間の処理を表示するQuotaEchoの日本語画面" width="360" height="560" loading="lazy"><figcaption>タスクとモデルを振り返る</figcaption></figure></div>
       </div>
       <div class="section-inner ucl-chapter-rule"><p class="boundary-note">使用枠はCodexやWorkなどで共有されています。QuotaEchoは、Codexがご利用のPCに保存した使用量と、同じPCで確認できるタスクや処理を表示します。使用量の変化と、その時間の作業を振り返る手掛かりとしてご利用ください。タスク別の消費量や、変化の原因を示すものではありません。</p></div>
@@ -202,47 +247,20 @@
     <section class="section everyday" id="daily-use">
       <div class="section-inner ucl-chapter-rule">
         <div class="behavior-stack">
-          <article class="behavior-panel menu-story reveal">
-            <div class="behavior-copy">
-              <span class="section-number">02.1 / MENU BAR</span>
-              <h2>起動後は、メニューバーからすぐ確認。</h2>
-              <p>起動すると、メニューバーに今の差分が表示されます。クリックすれば詳細が開き、残り枠や気になる時間帯をすぐに確認できます。</p>
-            </div>
-            <div class="menubar-journey" aria-hidden="true">
-              <div class="menu-strip">
-                <div class="menu-status">
-                  <i><b></b><b></b><b></b></i>
-                  <span>QuotaEcho</span>
-                  <strong>+5.7 pt</strong>
-                </div>
-              </div>
-              <div class="menu-cue"><span>クリック</span><b>↓</b></div>
-              <div class="menu-popover">
-                <div class="menu-popover-head"><strong>QuotaEcho</strong><span>現在の状態</span></div>
-                <div class="menu-metric"><span>残り時間</span><strong>85.7%</strong></div>
-                <div class="menu-meter"><i style="--meter: 86%; --meter-color: var(--time);"></i></div>
-                <div class="menu-metric accent"><span>差分</span><strong>+5.7 pt</strong></div>
-                <div class="menu-metric"><span>残り使用枠</span><strong>80.0%</strong></div>
-                <div class="menu-meter"><i style="--meter: 80%; --meter-color: var(--blue);"></i></div>
-                <div class="menu-open-row">詳細を確認 <span>›</span></div>
-              </div>
-            </div>
-          </article>
-
           <article class="behavior-panel appearance-story reveal">
             <div class="behavior-copy">
-              <span class="section-number">02.2 / APPEARANCE</span>
+              <span class="section-number">02.1 / APPEARANCE</span>
               <h2>ライトも、ダークも。<br>使いやすい方で。</h2>
               <p>外観はヘルプから切り替えられます。Macの設定とは別に選べて、次回の起動後もそのまま。ボタンの操作音も、お好みでオン・オフできます。</p>
             </div>
             <div class="appearance-pair" aria-label="QuotaEchoのライト表示とダーク表示">
               <figure class="appearance-shot is-light">
                 <figcaption>LIGHT</figcaption>
-                <img src="./assets/quotaecho-home-ja-light.png?v=100-30" alt="QuotaEchoの日本語ライト表示" width="360" height="560" loading="lazy">
+                <img src="./assets/1.2/ja-light.png" alt="QuotaEchoの日本語ライト表示" width="360" height="700" loading="lazy">
               </figure>
               <figure class="appearance-shot is-dark">
                 <figcaption>DARK</figcaption>
-                <img src="./assets/quotaecho-home-ja.png?v=100-30" alt="QuotaEchoの日本語ダーク表示" width="360" height="560" loading="lazy">
+                <img src="./assets/1.2/ja-home.png" alt="QuotaEchoの日本語ダーク表示" width="360" height="700" loading="lazy">
               </figure>
             </div>
           </article>
@@ -250,7 +268,13 @@
       </div>
     </section>
 
-    <section class="section privacy" id="privacy">
+    <div class="qe-download section-inner"><div><strong>QuotaEcho 1.2</strong>
+          <p>初回起動時にサンプルで試せます。</p></div><!-- store-cta:start -->
+            <a class="app-store-download" href="https://apps.apple.com/jp/app/quotaecho/id6816256561?mt=12" aria-label="Mac App Storeからダウンロード" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/mac-app-store-ja.svg" alt="Mac App Storeからダウンロード" width="168" height="48">
+            </a>
+            <!-- store-cta:end --></div>
+        <section class="section privacy" id="privacy">
       <div class="section-inner ucl-chapter-rule">
         <div class="section-heading reveal">
           <div>
