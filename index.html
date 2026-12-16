@@ -51,6 +51,28 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
 .contact-intro [data-contact-copy="rdGuidance"]{max-width:52ch;margin:12px 0 0;line-height:1.7}
 .other-support summary{cursor:pointer;padding:10px 0;font-weight:500}.other-support p{margin:6px 0 12px}
 </style><link rel="stylesheet" href="/assets/research-services/design.css?v=20261212e"><link rel="stylesheet" href="/assets/design-20261212/design.css"><script defer src="/assets/design-20261212/design.js?v=studio-20261214"></script><script defer src="/assets/case-20261212b/loop.js"></script><link rel="stylesheet" href="/assets/studio-20261214/site.css"><script defer src="/assets/studio-20261214/site.js"></script>
+<style id="news-revision-style">
+html:lang(ja) .news-revisions [lang="en"],html:lang(en) .news-revisions [lang="ja"]{display:none}
+html:lang(ja) body .home-news .news-revisions h3{text-wrap:balance}
+html:lang(ja) body .home-news .news-copy.news-revisions p{text-wrap:pretty}
+@media(max-width:410px){
+  html:lang(ja) body .home-news .news-revisions h3{font-size:clamp(15.5px,4.45vw,18px)}
+}
+.news-revisions .revision-links{list-style:none;margin:12px 0 0;padding:0}
+.news-revisions .revision-links li{margin:0;padding:0}
+.news-revisions .revision-links a{
+  display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:center;
+  min-height:44px;box-sizing:border-box;padding:8px 0;
+  font-size:14px;line-height:1.6;font-weight:500;letter-spacing:.004em;
+  color:var(--petrol);text-decoration:none;scroll-margin-block:125px
+}
+.news-revisions .revision-links span{overflow-wrap:anywhere;text-wrap:balance}
+.news-revisions .revision-links svg{width:16px;height:16px;color:var(--warm)}
+.news-revisions .revision-links a:is(:hover,:focus-visible){color:var(--warm);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1099px){
+  .news-revisions .revision-links a{font-size:13px;gap:9px}
+}
+</style>
 </head>
 <body class="ucl-continuous-surface"><div class="ucl-page-background" aria-hidden="true"></div>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -127,6 +149,23 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
       <section class="home-news" aria-labelledby="news-heading">
         <h2 class="ucl-chapter-rule" id="news-heading" tabindex="-1">News</h2>
         <ol class="news-list" role="list">
+          <li class="news-item" data-research-news="arithmetic-tensor-geometry-revisions">
+            <span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-research"/></svg></span>
+            <div class="news-copy news-revisions">
+              <time datetime="2026-12-16" data-group="Research" data-group-en="Research" data-group-ja="研究" data-content-ja="2026年12月16日">December 16, 2026</time>
+              <h3><span lang="en">Arithmetic Tensor Geometry inspires revisions to four papers in quantum information and discrete mathematics</span><span lang="ja"><span class="ja-phrase">数論的テンソル幾何学を手がかりに、</span><span class="ja-phrase">量子情報と離散数学の</span><span class="ja-phrase">研究論文4本を改訂</span></span></h3>
+              <p data-content-ja="数論的テンソル幾何学（Arithmetic Tensor Geometry）から着想を得て、UCLがこれまでに発表した研究成果を改めて検討しました。">Drawing inspiration from Arithmetic Tensor Geometry, UCL revisited four of its previously published research papers.</p>
+              <p data-content-ja="「何を観測し、どの情報を残すことで、どこまで正確に元の状態を知ることができるのか」という共通の問いから、量子状態の復元精度、測定回数、判定可能性の限界、観測情報の欠損からの復旧について、新たな数学的成果を得ました。">A common question guided this work. What should we observe and retain, and how accurately can we reconstruct the original state from that information?</p>
+              <p lang="en">The resulting mathematical advances concern quantum state reconstruction, measurement requirements, the limits of statistical testing, and recovery from missing observations.</p>
+              <p data-content-ja="これらの成果を反映した論文4本の改訂版と検算プログラムをZenodoで公開しました。">The four revised papers and their accompanying verification programs are now available on Zenodo.</p>
+              <ul class="revision-links" role="list">
+                <li><a href="https://doi.org/10.5281/zenodo.25265318" target="_blank" rel="noopener noreferrer"><span data-content-ja="量子状態の復元精度と追加観測の条件">Quantum state reconstruction and additional observations</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" d="M3 13 13 3M4 3h9v9"/></svg></a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.25265619" target="_blank" rel="noopener noreferrer"><span data-content-ja="量子測定記録の保存方法と必要な測定回数">Quantum measurement records and sample complexity</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" d="M3 13 13 3M4 3h9v9"/></svg></a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.25265817" target="_blank" rel="noopener noreferrer"><span data-content-ja="集約された量子測定記録から判定できることの限界">Limits of statistical testing with pooled quantum measurement records</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" d="M3 13 13 3M4 3h9v9"/></svg></a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.25265087" target="_blank" rel="noopener noreferrer"><span data-content-ja="三次元多数決モデルにおける観測情報の欠損と復旧">Recovery from missing observations in a three-dimensional majority rule</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" d="M3 13 13 3M4 3h9v9"/></svg></a></li>
+              </ul>
+            </div>
+          </li>
           <li class="news-item">
             <span class="news-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-update"/></svg></span>
             <div class="news-copy">
@@ -1314,6 +1353,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && location.pathname=
         const page=links.some(link=>link.dataset.pageLink===requestedPage)?requestedPage:'home';
         const words=copy[language];
         root.lang=language;root.dataset.page=page;
+        document.querySelectorAll('.home-news time[data-group-ja]').forEach(time=>{
+          time.dataset.group=language==='ja'?time.dataset.groupJa:time.dataset.groupEn;
+        });
         // Preserve old shared #company/#products/#contact URLs while normalizing
         // them to the same real path used by current navigation.
         if(['home','company','products','contact'].includes(page)){
