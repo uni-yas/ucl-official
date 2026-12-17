@@ -2,7 +2,7 @@
   'use strict';
 
   // Translate individual text nodes so that dates, links, icons, and semantic
-  // markup survive language changes. The English DOM remains the source copy.
+  // markup survive language changes. Each static edition retains the English source for in-place language changes.
   const japanese = new Map([
     ['News', 'ニュース'],
     ['Scroll to news', 'ニュースへスクロール'],
@@ -97,12 +97,12 @@
     while ((node = walker.nextNode())) {
       if (textRecords.has(node) || !node.nodeValue.trim()) continue;
       const original = node.nodeValue;
-      const key = original.trim();
+      const key = node.parentElement.getAttribute('data-content-en') || original.trim();
       const translated = node.parentElement.getAttribute('data-content-ja') || japanese.get(key);
       if (translated !== undefined) {
         const leading = original.match(/^\s*/)[0];
         const trailing = original.match(/\s*$/)[0];
-        textRecords.set(node, { en: original, ja: leading + translated + trailing });
+        textRecords.set(node, { en: leading + key + trailing, ja: leading + translated + trailing });
       }
     }
     for (const element of article.querySelectorAll('[aria-label], [alt], [title]')) {
@@ -113,7 +113,7 @@
       }
       for (const attribute of ['aria-label', 'alt', 'title']) {
         if (records.has(attribute)) continue;
-        const original = element.getAttribute(attribute);
+        const original = element.getAttribute('data-en-'+attribute) || element.getAttribute(attribute);
         if (original && japanese.has(original)) {
           records.set(attribute, { en: original, ja: japanese.get(original) });
         }

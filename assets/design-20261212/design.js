@@ -141,7 +141,7 @@ const mge=$('.visual-mge');
 if(mge){
  cover(mge,'1200 800','');
  const a=doc.createElement('a');a.className='portfolio-link lab-contact';$('.mge-collaboration').after(a);
- const sync=()=>{a.href='/contact/?lang='+root.lang;a.textContent=tx('共同研究を相談する','Discuss joint research')+'　→'};
+ const sync=()=>{a.href=root.lang==='ja'?'/contact/ja/':'/contact/';a.textContent=tx('共同研究を相談する','Discuss joint research')+'　→'};
  sync();addEventListener('ucl:pagechange',sync);
 }
 const qe=$('.visual-quotaecho');
