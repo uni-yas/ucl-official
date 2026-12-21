@@ -1,0 +1,17 @@
+#contact-form{position:relative}
+#contact-form fieldset{min-width:0;border:0;margin:0;padding:0}
+#contact-form .requirement{margin-inline-start:10px;color:var(--quiet);font-size:.8em}
+#contact-form :is(input,textarea,button,summary,a,[tabindex]){scroll-margin-block:calc(var(--bar) + 24px) 128px}
+#contact-form [aria-invalid="true"]{border-color:var(--patina)}
+#contact-form .contact-error,#contact-form[data-state="failed"] #contact-status{color:var(--patina)}
+#contact-form .contact-error{font-size:14px;margin:-1em 0 1.2em}
+#contact-form :is(input,textarea)::placeholder{color:#606b6a;opacity:1}
+#contact-form button{display:block;color:white;background:var(--deep);font:500 15px/1.6 var(--roman);border-radius:3px;padding:.85em 1.65em}
+#contact-form button:enabled:hover{background:#235052}
+#contact-form button:focus-visible{outline-color:var(--deep)}
+#contact-form #contact-local{color:var(--patina);font-size:14px;margin:0 0 .8em}
+#contact-form :is(#contact-note,.contact-privacy){margin:1em 0 0;color:var(--quiet);font-size:14px;line-height:1.7}
+#contact-form .contact-privacy summary{cursor:pointer;color:var(--deep);padding:.3em 0}
+#contact-form .contact-privacy a{display:block;width:fit-content;max-width:100%;color:var(--deep);text-decoration:underline;text-underline-offset:.2em;margin-top:.55em}
+#contact-form #contact-status:not(:empty){margin:.9em 0}
+#contact-form[data-state="complete"] #contact-status{color:var(--deep);font-size:1.13em}

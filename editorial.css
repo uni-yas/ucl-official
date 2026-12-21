@@ -1,0 +1,51 @@
+/* Complete the existing Mincho subset with the three glyphs in 私たちの研究と事業. */
+@font-face{font-family:"Folio JP";font-style:normal;font-weight:500;src:url("/fonts/company-jp.woff2") format("woff2");unicode-range:U+4E8B,U+696D,U+79C1;font-display:swap}
+/* Keep each form of collaboration with its explanation. */
+[data-page=business] .ways {margin-bottom:.95em}
+[data-page=business] .ways dt {color:var(--deep);font-weight:500;line-height:1.43;text-wrap:balance}
+[data-page=business] .ways dd {
+  margin-top:.18em;color:#354d4e;font-size:max(15px,.9em);line-height:1.55;
+  text-wrap:pretty
+}
+[data-page=business] .ways dd+dt {margin-top:.9em}
+[data-page=business] .ways:lang(ja) dt {font-size:1.09em;font-feature-settings:"palt"}
+[data-page=business] .ways:lang(ja) dd {line-height:1.75;text-wrap:balance;word-break:auto-phrase}
+[data-page=business] [data-part=advisory] .passage .finding {text-wrap:balance}
+[data-page=business] [data-part=advisory]:lang(ja) .passage p {word-break:auto-phrase}
+/* Keep the telescope objective and the front stair inside the feathered paper edge. */
+[data-page=company] .engraving :is(img,video) {
+  mask-image:radial-gradient(closest-side,#000 86%,#000a 93%,transparent 99%);
+}
+[data-page=company] .lead p:not(.motto) strong,
+[data-page=company] [data-part=profile] .passage strong {font-weight:500;color:var(--deep)}
+html[lang=ja] [data-page=company] .heading .lead p:has(strong+br) {line-height:inherit}
+[data-page=company] .endeavour+.endeavour {margin-top:clamp(28px,2.6vw,42px)}
+[data-page=company] .endeavour .references {margin-top:.68em}
+[data-page=company] .endeavour .references a {padding-inline:0 1.5em}
+[data-page=company] .endeavour .references a::before {left:auto;right:0}
+[data-page=company] .endeavour p:lang(ja) {word-break:auto-phrase}
+@media(min-width:821px) {
+  [data-page=company] .opening {--scale:104%;--aspect:1.12}
+}
+
+/* News. The heading follows the same two columns as the dated entries. */
+[data-page=news] .opening {
+  display:grid;grid-template-columns:26% 1fr;align-items:center;
+  margin-block:clamp(14px,1.35vw,22px);--aspect:1.07
+}
+[data-page=news] .opening .engraving {
+  width:min(92%,19vw,196px);justify-self:start;left:0;margin:0;
+}
+[data-page=news] .opening h1 {margin:0}
+[data-page=news] .copy .date {font-size:clamp(14px,1.15vw,17px)}
+[data-page=news] .copy .date span:first-child {font-weight:500}
+[data-page=news] .related-links {
+  margin-top:clamp(20px,2.5vw,40px);padding:1.15em 0 0 26%;
+  border-top:1px solid var(--hair)
+}
+[data-page=news] .related-links .lead {max-width:none}
+@media(max-width:820px) {
+  [data-page=news] .opening {grid-template-columns:min(33%,156px) 1fr;gap:4%}
+  [data-page=news] .opening .engraving {width:100%}
+  [data-page=news] .related-links {padding-left:0}
+}

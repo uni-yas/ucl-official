@@ -1,0 +1,44 @@
+/* A single comparison in reading order, after the question. */
+.leaf .copy .sensor-study {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1em 5%;margin:1.65em 0 1.45em;
+  color:var(--quiet);font-size:clamp(13px,1.04vw,15px);
+  line-height:1.6;
+}
+.sensor-study figcaption {
+  grid-column:1/-1;display:flex;align-items:center;gap:.36em 1.35em;
+  flex-wrap:wrap;
+}
+.sensor-study figcaption>span {display:inline-flex;align-items:center;gap:.46em}
+.sensor-study .sensor {
+  display:inline-block;width:.88em;height:.88em;vertical-align:middle;
+  border:1px solid #839391;border-radius:50%;
+}
+.sensor-study .sensor.active {background:#195456;border-color:#195456}
+.sensor-study caption {
+  text-align:left;font:500 1.24em/1.55 var(--face);
+  color:var(--deep);padding-bottom:.36em;
+}
+.sensor-study caption:lang(ja) {font:500 1.15em/1.55 var(--jp)}
+.copy .sensor-study :is(th,td) {
+  padding:.4em 0;vertical-align:middle;text-align:center;
+  font-variant-numeric:normal;width:18%;border-color:var(--hair);
+}
+.copy .sensor-study :is(th,td):last-child {width:46%}
+.copy .sensor-study th {color:var(--quiet);font-weight:400;font-size:.94em}
+.copy .sensor-study td:last-child {
+  color:var(--patina);font-weight:500;word-spacing:.24em;
+  font-family:var(--roman);letter-spacing:.01em;
+}
+.copy .sensor-study td:last-child span {color:#7c8e8d;font-weight:400}
+@media(max-width:510px){
+  .leaf .copy .sensor-study {grid-template-columns:100%}
+  .sensor-study figcaption {column-gap:1em}
+}
+@media(forced-colors:active){
+  .sensor-study .sensor.active {border-width:.44em}
+}
+@media (min-width:821px) {
+  [data-page=technology] .opening {--scale:103%;--aspect:1.29}
+  [data-page=solutions-products] .opening {--scale:103%;--aspect:1.24}
+}

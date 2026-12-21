@@ -1,0 +1,51 @@
+/* Measurements remain in the adjacent tables. Draw the old and new limits on one scale. */
+.evidence .study-plot{display:block;width:100%;height:auto;fill:#203c3d;font:13px var(--roman)}
+.study-plot .grid-rule{stroke:#456662;stroke-opacity:.32;stroke-dasharray:1 3}
+.study-plot .prior-limit{stroke:#436e6a;stroke-dasharray:4 3;stroke-opacity:.74}
+.study-plot .limit-zone{transform-origin:36px 82px}
+.study-plot .trial-A,.study-plot .trial-B{font:italic 17px Georgia,serif;fill:#1d5154}
+.study-plot .trial-B{fill:#96391d}
+.study-guides{fill:none;stroke:#a14725;stroke-width:1.2;stroke-opacity:.5}
+.study-guides path{stroke-dasharray:320}
+@media(min-width:821px){
+  .copy [data-part=recovery] td.above-minimum{background:#b3562214;color:#8a361a;font-weight:500}
+  .copy [data-part=recovery] .n6 :is(td,th):not(:first-child){text-align:center;padding-inline:4px}
+  .copy [data-part=algorithms] :is(.unique-b,.unique-c){font-weight:600;color:#913e22}
+  .copy [data-part=materials] tbody tr:last-child td{border-top:1px dashed #52676366;border-bottom-color:#52676344;color:#485b59}
+  .copy [data-part=materials] tbody tr:nth-child(2) td{border-bottom:0}
+  .copy [data-part=statistics] .n2 :is(td,th):first-child{width:48%}
+  .copy [data-part=statistics] td:last-child strong{color:var(--patina);white-space:nowrap}
+  .copy [data-part=statistics] tr+tr td:last-child strong{color:#1d5154}
+  /* A closed stop marks an inclusive upper bound. An open stop marks a strict lower bound. */
+  .copy :is(.bound-upper,.bound-lower){
+    color:#984323;--edge:63.31%;position:relative;display:block;height:2px;margin:12px 4px 7px;
+    background:linear-gradient(to right,currentColor 0 var(--edge),#48646438 var(--edge) 100%)
+  }
+  .copy .bound-lower{color:#195455;--edge:98.31%;background:linear-gradient(to right,#48646438 0 var(--edge),currentColor var(--edge) 100%)}
+  .copy :is(.bound-upper,.bound-lower)::after{
+    content:"";position:absolute;top:50%;left:var(--edge);transform:translate(-50%,-50%);
+    width:8px;height:8px;border-radius:50%;border:1.6px solid currentColor;background:currentColor;box-sizing:border-box
+  }
+  .copy .bound-lower::after{background:var(--paper)}
+}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  .study-turn .limit-zone{animation:raise-limit 1.52s ease-in-out both}
+  .study-turn .limit-line{animation:slide-limit 1.52s ease-in-out both}
+  .study-turn .trial-ring{animation:mark-trial 1.64s ease both;transform-origin:0 0}
+  .study-turn[data-part=materials] tr:first-child td{animation:study-mark 1.65s ease both}
+  .study-turn .to-b,.study-turn .to-c{animation:read-column .8s ease both}
+  .study-turn .to-c{animation-delay:.6s}
+  .study-turn .unique-b,.study-turn .unique-c{animation:study-mark 1s .28s ease both}
+  .study-turn .unique-c{animation-delay:.88s}
+  .study-turn [cy="155"],.study-turn [y="160.7"]{animation:pair-result 1.8s ease both}
+  .study-turn .bound-upper,.study-turn .bound-lower{animation:study-ink 1.5s ease both}
+  .study-turn .above-minimum{animation:study-cost 1.5s ease both}
+}
+@keyframes raise-limit{0%,20%{transform:scaleX(.2)}90%,100%{transform:scaleX(1)}}
+@keyframes slide-limit{0%,20%{transform:translateX(-112px)}90%,100%{transform:translateX(0)}}
+@keyframes mark-trial{0%,47%{opacity:0;transform:scale(1.6)}74%,100%{opacity:1;transform:scale(1)}}
+@keyframes study-ink{0%,22%{opacity:.12}85%,100%{opacity:1}}
+@keyframes read-column{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
+@keyframes pair-result{0%,65%{opacity:0}100%{opacity:1}}
+@keyframes study-mark{0%,45%,100%{background:transparent}70%{background:#39766322}}
+@keyframes study-cost{0%{background-color:transparent}70%{background-color:#b356222a}100%{background-color:#b3562214}}

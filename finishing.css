@@ -1,0 +1,113 @@
+@font-face{
+  font-family:"Folio JP";src:url("/fonts/bridge-jp.woff2") format("woff2");
+  font-weight:500;unicode-range:U+4EBA,U+4FE1,U+5916,U+5BB9,U+643A,U+6790,U+6CC1,U+89A7,U+8DE1,U+95B2;font-display:swap;
+}
+/* If the film controller did not start, the registered plate is still a usable title page. */
+.static-plate #origin{background:var(--paper) url("/optical/research-plate.jpg") center / cover no-repeat}
+.static-plate #origin>:not(#edition),.static-plate #track,.static-plate #colophon,
+.static-plate #edition>:not([data-place="1"]){display:none!important}
+.static-plate #edition,.static-plate #origin #edition [data-place="1"],
+.static-plate [data-page="film"] .mast{visibility:visible!important;opacity:1!important}
+.static-plate [data-page="film"] .mast{pointer-events:auto!important;top:0}
+.static-plate #origin #edition [data-place="1"]{transform:translate(-50%,-50%)!important;top:68%;text-shadow:0 0 .5em #fffaf1}
+.static-plate #edition [data-place="1"] h2{font-size:min(9cqw,9svh)}
+.static-plate #edition [data-place="1"] p{font-size:min(4.6cqw,3svh)}
+.report-drawing,.lens-light,.radio-echo{display:none}
+@media(min-width:821px){
+  body.edition::before{background:url('/assets/rag.svg') 0 0 / 216px 216px,var(--vellum)}
+  .leaf .copy .passage>p:not(.references,.finding), .paper p, .lead p:not(.references){text-wrap:pretty}
+  html[lang=ja] .leaf :where(h1,h2,h3,p,li,dd,dt){line-break:strict}
+  .edition :is(time,.date,.byline),.edition .copy td{font-variant-numeric:tabular-nums}
+  .edition .date{letter-spacing:.045em;font-weight:500;font-size:clamp(14px,1.09vw,16px)}
+
+  .edition .copy section:before{
+    width:42px;height:5px;top:-3px;background:
+    linear-gradient(90deg,#9b4f27,#936135) left center / 34px 1px,
+    linear-gradient(#8f5c36,#8f5c36) 33px center / 1px 5px,
+    linear-gradient(#8f5c36,#8f5c36) 36px center / 1px 3px;
+    background-repeat:no-repeat
+  }
+  .leaf [data-part=materials] .report-drawing{
+    display:block;float:right;clear:right;width:19%;height:auto;max-width:154px;
+    margin:.05em 0 .45em 4.4%;color:#285354;stroke:currentColor;stroke-width:1.25;
+    stroke-linecap:round;stroke-linejoin:round;fill:none
+  }
+  .leaf .report-drawing .draft{stroke:#987546;stroke-width:.7;opacity:.57}
+  .leaf .report-drawing .accent{stroke:#a3441f;stroke-width:1.7}
+  .leaf [data-part=materials] h3{clear:both}
+  #contact-form :is(input,textarea):focus{
+    border-color:#24575b;outline:1px solid #24575b;outline-offset:-1px;
+    box-shadow:0 0 0 3px #276c7124;background-color:#ffffffc4
+  }
+  #contact-form [aria-invalid=true]:focus{
+    border-color:var(--patina);outline-color:var(--patina);box-shadow:0 0 0 3px #aa4a2326
+  }
+  @media (forced-colors:active){#contact-form :is(input,textarea):focus{outline:2px solid Highlight;outline-offset:2px}}
+  [data-page=contact] .opening .engraving{
+    position:sticky;align-self:start;top:calc(var(--bar) + clamp(10px,3.25vh,40px));
+    max-width:calc(93svh - var(--bar));left:auto;margin-right:10%;
+  }
+  .engraving :is(.lens-light,.radio-echo){
+    display:block;pointer-events:none;position:absolute;top:50%;translate:0 -50%;
+    width:100%;height:auto;aspect-ratio:1;left:0;overflow:visible
+  }
+  .engraving .lens-light{mix-blend-mode:screen;opacity:0;transition:opacity .52s}
+  .lens-light i{
+    position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;
+    translate:-50% -50%;border-radius:100%;
+    background:radial-gradient(closest-side,#fffef6dc,#a3e4ff87 24%,#a3e4ff25 54%,transparent);
+    transition:transform .28s cubic-bezier(.25,.6,.22,1)
+  }
+  .engraving .radio-echo{mix-blend-mode:screen}
+}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  .copy section.rule-set:before{animation:measure-line .72s var(--curve) backwards}
+  .edition .imprint.rule-set::before,.edition .imprint.rule-set::after{
+    animation:close-line .86s var(--curve) backwards
+  }
+  @keyframes measure-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes close-line{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+}
+/* Existing covers only. All action is on the paper, not on the links. */
+@media(min-width:960px) and (hover:hover){
+  #folio>div:nth-child(1){--tilt:10deg;--dx:6%;--dy:-4%}
+  #folio>div:nth-child(2){--tilt:-8deg;--dx:-6%;--dy:2%}
+  #folio>div:nth-child(3){--tilt:4deg;--dx:-1%;--dy:-2%}
+  #folio>div:nth-child(4){--tilt:-3deg;--dx:0%;--dy:-9%}
+  #story:not(.narrow) #edition:has(.browse-original:is(:hover,:focus-visible)) #folio>div:nth-child(1),
+  #story:not(.narrow) #edition:has(.browse-computational:is(:hover,:focus-visible)) #folio>div:nth-child(2),
+  #story:not(.narrow) #edition:has(.browse-graph:is(:hover,:focus-visible)) #folio>div:nth-child(3),
+  #story:not(.narrow) #edition:has(.browse-quantum:is(:hover,:focus-visible)) #folio>div:nth-child(4){
+    z-index:6;translate:var(--dx) var(--dy);rotate:var(--tilt);
+    box-shadow:0 1px 1px #46290c61,0 8px 18px #46260525,0 22px 43px #45250131
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #story #folio>div{transition:translate .43s var(--curve),rotate .43s var(--curve),box-shadow .38s}
+  }
+}
+.date b{font-weight:inherit}
+@media(min-width:821px){
+  .edition .date span:first-child{white-space:nowrap;font-family:"Helvetica Neue",Arial,var(--jp)}
+  .edition .date b{display:inline-block;min-width:2.04ch;text-align:right;letter-spacing:.04em}
+  .edition .date span:lang(ja) b{margin-inline:.1em}
+  .edition .date span:lang(ja) b:first-child{margin-left:0}
+  .paper h1,.library h2,.leaf [data-part] h2{overflow-wrap:anywhere;line-break:strict}
+  .library .byline, .paper .byline{line-height:1.7}
+}
+@media(min-width:821px){
+  #contact-form fieldset :is(input,textarea)[id]{scroll-margin-top:calc(var(--bar) + 56px)}
+  .leaf [data-part=materials]:has(.report-drawing) h3+p{margin-right:23.4%}
+  /* Carry the wash from the drawing into the margin on square monitors. */
+  #story #bench.fit-study{
+    background:
+    url('/assets/rag.svg') 0 0/170px 170px,
+    radial-gradient(ellipse 36% 73% at 87% 90%,#f9e2b9,transparent),
+    radial-gradient(ellipse 58% 81% at 1% 4%,#f5dbb4c2,transparent),
+    linear-gradient(103deg,#f6e3c5,#f3f2e8 55%,#f1ebde)
+  }
+  #story #bench.fit-study :is(#plate,.study){
+    --margin-blend:calc(3.2 * var(--feather));
+    mask-image:linear-gradient(transparent,rgba(0,0,0,.14) calc(.25 * var(--margin-blend)),rgba(0,0,0,.86) calc(.75 * var(--margin-blend)),#000 var(--margin-blend),
+    #000 calc(100% - var(--margin-blend)),rgba(0,0,0,.86) calc(100% - .75 * var(--margin-blend)),rgba(0,0,0,.14) calc(100% - .25 * var(--margin-blend)),transparent)
+  }
+}
