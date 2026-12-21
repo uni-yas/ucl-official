@@ -2,6 +2,7 @@
 // created for measurement. Language preferences belong to the navigation module.
 import {siteToken} from './analytics-config.mjs?v=20261111-cookieless';
 const production=location.protocol==='https:' && location.hostname==='universion-closure-logic.com';
+if(production){
 // One-time removal of identifiers left by our previous Google Analytics setup.
 try{localStorage.removeItem('ucl-analytics-consent-v1')}catch{}
 for(const item of document.cookie.split(';')){
@@ -22,3 +23,5 @@ function start(){
   document.head.append(script);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+
+}
