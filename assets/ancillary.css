@@ -1,0 +1,36 @@
+/* Two static language editions. Use real links with the same affordance as
+   the main site's in-place language controls. */
+.mast .locales a{min-width:34px;padding:0 4px}
+.mast .locales a[lang=ja]{font-family:var(--jp);min-width:48px}
+.mast .locales a::after{content:"";position:absolute;left:50%;bottom:4px;height:2px;width:23px;
+  background:var(--lang);opacity:0;transform:translateX(-50%) scaleX(.25);transition:transform .2s,opacity .2s}
+.mast .locales a[aria-current]{font-weight:600}
+.mast .locales a[aria-current]::after,.mast .locales a:hover::after{opacity:1;transform:translateX(-50%)}
+@media(max-width:624px){.mast .locales a{min-width:32px}.mast .locales a[lang=ja]{min-width:42px}}
+@media(max-width:365px){.mast .locales a[lang=ja]{min-width:39px}}
+/* The app keeps its functional layouts, dial and scroll chapters. Only the
+   surrounding paper, typography and reserved menu heights are shared. */
+html:has(.product-reader){background:var(--paper);scroll-padding-top:calc(var(--bar) + 20px);
+  scroll-padding-bottom:calc(var(--shelf) + 18px)}
+body.product-reader{padding-top:var(--bar);padding-bottom:var(--shelf);font-family:var(--roman);color:var(--deep)}
+html[lang=ja] body.product-reader{font-family:var(--jp)}
+.product-reader::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--vellum);pointer-events:none}
+.product-reader::after{display:none}
+.product-reader .mast{z-index:100}
+.product-reader :is(.product-breadcrumb,.product-toc,.platform-line,.section-number){color:var(--quiet)}
+.product-reader .product-breadcrumb a,.product-reader .company-row a,.product-reader .policy-item a{color:var(--patina);text-decoration:underline;text-underline-offset:.23em}
+.product-reader :is(.scroll-story,.menubar-journey,.appearance-pair){background:transparent;border-block:0}
+.product-reader .section>.section-inner:not(.ucl-chapter-rule){border-top:0}
+.product-reader .ucl-chapter-rule{border-top:1px solid var(--hair);position:relative;padding-top:24px}
+.product-reader .ucl-chapter-rule:before{content:"";position:absolute;inset:-1px auto auto 0;width:34px;border-top:1px solid var(--patina)}
+.product-reader .is-enhanced .story-sticky{top:var(--bar);height:calc(100vh - var(--bar) - var(--shelf));height:calc(100svh - var(--bar) - var(--shelf))}
+.product-reader .ucl-site-footer{width:min(calc(100% - 2*var(--gutter)),var(--max));margin:auto;
+  text-align:center;border-top:1px solid var(--hair);padding:24px 0 30px;color:var(--quiet)}
+.ucl-footer-inner,.ucl-footer-bottom{display:grid;justify-items:center;gap:12px;font:13px/1.55 var(--roman)}
+.ucl-footer-bottom small{font-size:inherit}
+.ucl-back-top{min-height:44px;display:flex;align-items:center;gap:14px;padding:0 10px;border:0;background:none;
+  color:var(--patina);font:inherit;cursor:pointer}
+.ucl-footer-notes{font-size:12px;line-height:1.8;max-width:880px}
+.edition[data-page=privacy] .imprint{width:100%}
+.product-reader .mast .identity img{max-width:none}
+@media print{.mast,.ucl-back-top,.skip-link{display:none!important}.product-reader{padding:0!important}}
