@@ -365,11 +365,11 @@ html[lang=ja] #edition .topic .question {
   font:400 min(1.57cqw,2.88svh)/1.48 Georgia,"Times New Roman",serif;
   color:#344849;letter-spacing:.005em;
 }
-html[lang=ja] #story #edition .card.end .proposition {
+html[lang=ja] #story:where(:not(.narrow)) #edition .card.end .proposition {
   font:500 min(2.18cqw,3.91svh)/1.52 var(--mincho);
   font-feature-settings:"palt";letter-spacing:.044em;
 }
-html[lang=ja] #story #edition .card.end :is(.scope,.fields) {
+html[lang=ja] #story:where(:not(.narrow)) #edition .card.end :is(.scope,.fields) {
   font:500 min(1.49cqw,2.8svh)/1.72 var(--mincho);
   font-feature-settings:"palt";letter-spacing:.04em;
 }
@@ -419,3 +419,28 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 /* Focusing a control at the lower edge must not scroll the drawing inside
    its sticky frame. Keep all motion on the main document's scroll axis. */
 #story #origin.landed {overflow:clip}
+
+/* The mark is ink on the portrait drawing, never a floating logo. */
+#story.narrow #bench #plate{transition:none}
+#story.narrow #bench.moving-paper #plate{position:relative;z-index:1}
+#story.narrow #bench #exposure{z-index:2}
+#story.narrow #edition .card[data-place="1"]{
+  top:55%;isolation:isolate;color:#13282d;text-shadow:0 0 .28em #fffdf7,0 0 .52em #fffdf7
+}
+#story.narrow #edition .card[data-place="1"]::before{
+  inset:-20% -20% -40%;background:radial-gradient(ellipse closest-side,#fffdf7dd,transparent)
+}
+#story.narrow #edition .card[data-place="1"] p{margin-top:1.4svh}
+#story.narrow #edition #tool-plate canvas{position:absolute;inset:0;width:100%;height:100%}
+#story:not(.narrow) #tool-plate canvas,#story:not(.narrow) #folio canvas{display:none}
+#story.narrow #folio>div{aspect-ratio:1250/1768}
+#story.narrow #folio canvas{display:block;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+#story.narrow #edition.await-ink :is([data-place],#folio){visibility:hidden!important}
+@media(max-height:720px){
+ #story.narrow #origin #onward{flex-direction:row;gap:9px;padding-block:5px;min-height:44px}
+ #story.narrow #origin #onward svg{height:25px}
+}
+
+html[lang=ja] #story.narrow #edition .card.end :is(.proposition,.scope,.fields){
+  font-family:var(--mincho);font-weight:500;letter-spacing:.025em;font-feature-settings:"palt"
+}
