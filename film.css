@@ -420,13 +420,24 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
    its sticky frame. Keep all motion on the main document's scroll axis. */
 #story #origin.landed {overflow:clip}
 
-/* The mark is ink on the portrait drawing, never a floating logo. */
-/* Once the camera settles, #bench loses its transform. Keep the video
-   and light above the still, but inside the paper, behind all captions. */
-#story.narrow #bench{isolation:isolate}
-#story.narrow #bench #plate{transition:none}
-#story.narrow #bench.moving-paper #plate{position:relative;z-index:1}
-#story.narrow #bench #exposure{z-index:2}
+/* Keep the mobile prints on a native layer underneath validated motion.
+   Do not promote a seekable video element over a still. */
+#story.secured #bench{isolation:isolate}
+#story.secured :is(#bench #plate,#tool-plate #kinetic){opacity:0;transition:none}
+#story.secured #bench #exposure{z-index:3}
+#story.secured #bench .atlas-print{background-image:url('/phone-prints.webp');background-repeat:no-repeat}
+#story.secured #bench .paper-dissolve{z-index:2;background-size:cover}
+#story.secured .proof-motion{pointer-events:none;z-index:1}
+#story.secured .proof-motion[hidden]{display:none!important}
+#story.secured #edition #tool-plate canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:25.5% center;
+}
+#story.secured #edition #tool-plate img{opacity:1}
+#story #folio .print-base{display:none}
+#story.secured #folio>div{aspect-ratio:1250/1768}
+#story.secured #folio>div:not(.complete) .print-base{display:block}
+#story.secured #folio>div:not(.complete) img:not(.print-base){display:none}
 #story.narrow #edition .card[data-place="1"]{
   top:55%;isolation:isolate;color:#13282d;text-shadow:0 0 .28em #fffdf7,0 0 .52em #fffdf7
 }
@@ -434,11 +445,6 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
   inset:-20% -20% -40%;background:radial-gradient(ellipse closest-side,#fffdf7dd,transparent)
 }
 #story.narrow #edition .card[data-place="1"] p{margin-top:1.4svh}
-#story.narrow #edition #tool-plate canvas{position:absolute;inset:0;width:100%;height:100%}
-#story:not(.narrow) #tool-plate canvas,#story:not(.narrow) #folio canvas{display:none}
-#story.narrow #folio>div{aspect-ratio:1250/1768}
-#story.narrow #folio canvas{display:block;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
-#story.narrow #edition.await-ink :is([data-place],#folio){visibility:hidden!important}
 @media(max-height:720px){
  #story.narrow #origin #onward{flex-direction:row;gap:9px;padding-block:5px;min-height:44px}
  #story.narrow #origin #onward svg{height:25px}
