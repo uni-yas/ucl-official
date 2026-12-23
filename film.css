@@ -421,6 +421,9 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 #story #origin.landed {overflow:clip}
 
 /* The mark is ink on the portrait drawing, never a floating logo. */
+/* Once the camera settles, #bench loses its transform. Keep the video
+   and light above the still, but inside the paper, behind all captions. */
+#story.narrow #bench{isolation:isolate}
 #story.narrow #bench #plate{transition:none}
 #story.narrow #bench.moving-paper #plate{position:relative;z-index:1}
 #story.narrow #bench #exposure{z-index:2}

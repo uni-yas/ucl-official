@@ -759,6 +759,21 @@ function visible(el,on){
   if(!on){el.style.opacity=0;el.inert=true}
   return on;
 }
+// When scrubbing the four portrait topics, finish the short type dissolve
+// even if the finger stops exactly between drawings. Never move the film or
+// the reader's scroll position to achieve this. Jump cuts stay immediate.
+let titleFrame=1,titleTime=0;
+function titlePosition(p){
+  const now=performance.now(), step=Math.min(32,now-titleTime)*.006;
+  titleTime=now;
+  if(!tall||automatic||reduce.matches||p<=2||p>=5)return titleFrame=p;
+  const at=Math.round(p);
+  const target=clamp(p,at-.17,at+.17);
+  if(Math.abs(p-titleFrame)>.48||Math.abs(target-titleFrame)<=step)return titleFrame=target;
+  titleFrame+=Math.sign(target-titleFrame)*step;
+  schedule();
+  return titleFrame;
+}
 function drawTitle(node,p){
   const n=Number(node.dataset.place),rel=p-n;
   const entry=n===1?.52:n===6?5.49:n===7?6.44:n-.49;
@@ -902,7 +917,8 @@ function compose(){
   if(visible(edition,p>.27)){
     edition.inert=false;
     edition.style.opacity=1;
-    for(const node of labels)drawTitle(node,p);
+    const title=titlePosition(p);
+    for(const node of labels)drawTitle(node,title);
     showPapers(p);
     showInstrument(p);
     edition.classList.toggle('await-ink',waitForPrint(p));
