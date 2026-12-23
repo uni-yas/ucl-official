@@ -345,3 +345,21 @@ html[lang=ja] .library p{line-height:1.84;font-size:clamp(15px,1.1vw,16px)}
 .abstract summary{color:var(--patina);cursor:pointer;padding:.4em 0}
 .abstract p{font-family:var(--roman);line-height:1.68;letter-spacing:normal}
 .abstract p:last-child{margin-bottom:.75em}
+
+/* Touch-sized publication links keep the edition and its files together. */
+@media(max-width:820px){
+ .paper .copy p.citation-meta:not(:first-child){
+   display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.05em;
+   line-height:1.55;font-size:clamp(13px,3.5vw,14px)
+ }
+ .paper .copy .citation-meta a{display:inline-block;min-height:44px;padding-block:11px;line-height:1.6}
+ .paper .copy .citation-meta:not(:first-child) a{min-width:44px}
+ .paper .copy .citation-meta:not(:first-child) span:not(:has(a)){flex-basis:100%}
+ .paper .copy .citation-meta:nth-child(3){margin-top:0}
+ .paper .copy .references a,.library .sources a{min-height:44px;padding-block:.68em}
+ .paper .copy .revision-link{margin:0;border-top:1px solid var(--hair);
+   font-size:clamp(13px,3.5vw,14px);line-height:1.55}
+ .paper .copy .revision-link a{color:var(--deep);font-weight:500;text-wrap:balance}
+ .paper .copy .revision-link+.finding{margin-top:1em}
+ .paper .copy .abstract summary{min-height:44px;padding-block:.63em}
+}

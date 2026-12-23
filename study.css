@@ -7,12 +7,15 @@
 .study-plot .trial-B{fill:#96391d}
 .study-guides{fill:none;stroke:#a14725;stroke-width:1.2;stroke-opacity:.5}
 .study-guides path{stroke-dasharray:320}
-@media(min-width:821px){
+/* A static comparison is essential at every width. Only motion needs a wide screen. */
+.study-small{display:none}
+@media(min-width:651px){
+  .copy [data-part=materials] tbody tr:last-child td{border-top:1px dashed #52676366;border-bottom-color:#52676344;color:#485b59}
+  .copy [data-part=materials] tbody tr:nth-child(2) td{border-bottom:0}
+}
   .copy [data-part=recovery] td.above-minimum{background:#b3562214;color:#8a361a;font-weight:500}
   .copy [data-part=recovery] .n6 :is(td,th):not(:first-child){text-align:center;padding-inline:4px}
   .copy [data-part=algorithms] :is(.unique-b,.unique-c){font-weight:600;color:#913e22}
-  .copy [data-part=materials] tbody tr:last-child td{border-top:1px dashed #52676366;border-bottom-color:#52676344;color:#485b59}
-  .copy [data-part=materials] tbody tr:nth-child(2) td{border-bottom:0}
   .copy [data-part=statistics] .n2 :is(td,th):first-child{width:48%}
   .copy [data-part=statistics] td:last-child strong{color:var(--patina);white-space:nowrap}
   .copy [data-part=statistics] tr+tr td:last-child strong{color:#1d5154}
@@ -27,7 +30,6 @@
     width:8px;height:8px;border-radius:50%;border:1.6px solid currentColor;background:currentColor;box-sizing:border-box
   }
   .copy .bound-lower::after{background:var(--paper)}
-}
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
   .study-turn .limit-zone{animation:raise-limit 1.52s ease-in-out both}
   .study-turn .limit-line{animation:slide-limit 1.52s ease-in-out both}
@@ -49,3 +51,81 @@
 @keyframes pair-result{0%,65%{opacity:0}100%{opacity:1}}
 @keyframes study-mark{0%,45%,100%{background:transparent}70%{background:#39766322}}
 @keyframes study-cost{0%{background-color:transparent}70%{background-color:#b356222a}100%{background-color:#b3562214}}
+
+/* On a narrow page the question, comparison and conclusion share one column.
+   Keep the full table for keyboard and screen-reader navigation. */
+@media(max-width:820px){
+  .study-wide{display:none}
+  .study-small{display:inline}
+  .leaf .copy .passage .study-lead .study-small{
+    display:block;text-wrap:pretty;line-break:strict;
+    line-height:1.52;font-size:.97em;letter-spacing:0
+  }
+  .leaf .copy .passage .study-lead .study-small:lang(ja){line-height:1.73}
+  .copy [data-part=algorithms] .n3 :is(th,td):first-child{width:18%}
+  .copy [data-part=algorithms] .n3 :is(th,td):last-child{width:17%}
+  .copy [data-part=algorithms] .n3 :is(th,td):not(:nth-child(2)){white-space:nowrap}
+  .copy [data-part=algorithms] .n3 td:nth-child(2){letter-spacing:.075em}
+  .copy [data-part=algorithms] td :is(.unique-b,.unique-c){text-decoration:underline;text-underline-offset:.24em}
+  .copy [data-part=statistics] .n2 :is(td,th){vertical-align:bottom}
+  .copy [data-part=statistics] .n2 td:last-child{font-variant-numeric:tabular-nums}
+  .copy [data-part=statistics] .n2 td strong{display:block}
+  .copy [data-part=statistics] .n2 :is(.bound-upper,.bound-lower){margin-inline:5px}
+  /* One header for all five deadlines. Small second-line counts show only excess. */
+  .leaf .copy [data-part=recovery] .n6 table{
+    display:table;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums
+  }
+  .copy .n6 caption.study-small{
+    display:table-caption;text-align:left;color:var(--deep);font-size:1.08em;
+    font-weight:500;padding-bottom:.8em
+  }
+  .n6 caption small{display:block;color:var(--quiet);font-size:.9em;font-weight:400}
+  .leaf .copy [data-part=recovery] .n6 thead{
+    display:table-header-group;position:static;clip-path:none;
+    overflow:visible;width:auto;height:auto;white-space:normal
+  }
+  .leaf .copy [data-part=recovery] .n6 tbody{display:table-row-group}
+  .leaf .copy [data-part=recovery] .n6 tr{display:table-row;padding:0;border:0}
+  .leaf .copy [data-part=recovery] .n6 :is(th,td){
+    display:table-cell;padding:.75em 0;width:auto;line-height:1.25;
+    border-block:1px solid var(--hair);vertical-align:top;text-align:center
+  }
+  .leaf .copy [data-part=recovery] .n6 :is(th,td):first-child{width:25%;text-align:left}
+  .leaf .copy [data-part=recovery] .n6 :is(th,td):before{content:none}
+  .leaf .copy [data-part=recovery] .n6 th{font-size:clamp(11.5px,3.35vw,13px);white-space:nowrap}
+  .copy .n6 .increment{display:block;font-size:.88em;line-height:1;font-weight:500;margin-top:.26em}
+  .copy .n6 tr:not(:first-child) td:first-child{font-weight:500}
+  /* The two bounds meet at the same density. */
+  .copy .density-note{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    gap:.6em;text-align:center;color:#315555;font-size:.86em;
+    line-height:1.48;text-wrap:balance;margin:1.4em 0
+  }
+  .copy .density-note strong{padding:.5em .92em;color:var(--patina);border-inline:1px solid var(--hair)}
+  .copy .density-note span:first-child::after,.copy .density-note span:last-child::after{
+    display:block;content:"";height:8px;margin-top:5px;
+    background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;
+    border-right:2px solid currentColor
+  }
+  .copy .density-note span:last-child::after{transform:scaleX(-1)}
+  .copy .proof-path{display:block;margin:1.5em 0;text-align:center;color:#245553;font-size:.9em;line-height:1.5}
+  .proof-path>div{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .proof-path svg{display:block;stroke:#94704f;fill:none}
+  .copy .proof-path strong{color:var(--patina);display:block;margin-top:.35em}
+  .leaf .copy .passage h3.delivery{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(58px,18vw,98px);align-items:center;gap:4%
+  }
+  .delivery small{display:block;color:var(--patina);font:500 .7em/1.7 var(--roman);margin-bottom:.28em;letter-spacing:.02em}
+  .delivery .study-small{grid-column:1;grid-row:1;text-wrap:pretty}
+  .leaf .delivery .report-drawing{
+    display:block;grid-column:2;grid-row:1;width:100%;height:auto;fill:none;color:#285354;
+    stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round
+  }
+  .delivery .draft{stroke:#987546;stroke-width:1;opacity:.66}
+  .delivery .accent{stroke:#a3441f;stroke-width:2}
+}
+@media(max-width:650px){
+  .leaf .copy [data-part=materials] .n3 tbody tr:last-child{border-top:1px dashed #52676380;color:#435955}
+  .leaf .copy [data-part=materials] .n3 td:first-child{color:#164e50;font-weight:600}
+  .leaf .copy [data-part=materials] .n3 td:nth-child(2){text-wrap:pretty}
+}

@@ -15,3 +15,35 @@
 #contact-form .contact-privacy a{display:block;width:fit-content;max-width:100%;color:var(--deep);text-decoration:underline;text-underline-offset:.2em;margin-top:.55em}
 #contact-form #contact-status:not(:empty){margin:.9em 0}
 #contact-form[data-state="complete"] #contact-status{color:var(--deep);font-size:1.13em}
+
+#contact-message-advice{display:none}
+@media(max-width:760px){
+  [data-page=contact] .opening .engraving{width:min(64%,24svh,228px);margin-bottom:12px}
+  [data-page=contact] .heading .lead p+p{margin-top:.6em}
+  [data-page=contact] .heading .references{gap:0 1.3em}
+  [data-page=contact] .heading .references a{min-height:42px;align-content:center}
+  [data-page=contact] .contact-intro-advice{display:none}
+  #contact-form{margin-top:1em;padding-top:.9em}
+  #contact-form #contact-message-advice{
+    display:block;margin:.12em 0 .5em;color:var(--quiet);font-size:14px;line-height:1.65;text-wrap:pretty
+  }
+  #contact-form #contact-message{scroll-margin-top:calc(var(--bar) + 124px)}
+  #contact-form :is(input,textarea):focus{border-color:var(--deep);box-shadow:0 0 0 3px #276c711c}
+  #contact-form [aria-invalid=true]:focus{border-color:var(--patina);box-shadow:0 0 0 3px #aa4a2326}
+}
+/* Shallow screens share the first line between the drawing and title. */
+@media(max-width:760px) and (max-height:735px){
+  [data-page=contact] .opening{
+    display:grid;grid-template-columns:1fr min(30%,104px);column-gap:4%;align-items:center
+  }
+  [data-page=contact] .opening .heading{display:contents}
+  [data-page=contact] .opening .engraving{width:100%;margin-bottom:0;grid-area:1/2/3/3}
+  [data-page=contact] .opening .running{grid-area:1/1;align-self:end;margin-bottom:.6em}
+  [data-page=contact] .heading h1{grid-area:1/1/3/2;margin:0;font-size:clamp(38px,10.5vw,48px)}
+  html[lang=ja] [data-page=contact] .heading h1{
+    grid-area:2/1;align-self:start;font-size:clamp(26px,8.5vw,36px);letter-spacing:.015em;margin:0
+  }
+  [data-page=contact] .heading :is(.lead,form){grid-column:1/-1}
+  [data-page=contact] .heading .lead{margin-top:.8em}
+  [data-page=contact] #contact-form{margin-top:.65em;padding-top:.68em}
+}

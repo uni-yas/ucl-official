@@ -52,6 +52,7 @@ function translateURLs(){
   if(a.hasAttribute('data-library-return')||a.hasAttribute('data-paper')){
     if(lens()==='all')u.searchParams.delete('lens');else u.searchParams.set('lens',lens());
   }
+  if(a.hasAttribute('data-library-return')&&slug.startsWith('papers/'))u.hash=slug.slice(7);
   u.searchParams.delete('lang');
   if(u.pathname==='/'&&html.lang==='en')u.searchParams.set('lang','en');
   a.href=u.pathname+u.search+u.hash;
@@ -71,7 +72,12 @@ function filter(){
   art.dataset.lens=lens();
   const pic={graph:9,quantum:7,computational:8,original:11}[lens()];
   if(pic===undefined){
-   art.innerHTML=['tuza','limits','hex','cert'].map(id=>'<img alt="" src="/plates/'+id+'.jpg">').join('');
+   const covers=['tuza','limits','hex','cert'].map(id=>{
+     const cover=new Image();cover.alt='';
+     cover.src=matchMedia('(max-width:820px)').matches?'/library/figures/'+id+'-thumb.jpg':'/plates/'+id+'.jpg';
+     return cover;
+   });
+   art.replaceChildren(...covers);
   }else{
    const plate=new Image();plate.alt='';plate.src='/art/'+pic+'.webp';art.replaceChildren(plate);
   }
@@ -128,6 +134,23 @@ function localize(lang,manual=false){
  }
 }
 localize(html.lang);
+// Restore the open article's position. A plain fragment still works across
+// language and device changes, or when the browser blocks session storage.
+if(papers.length){
+ const item=papers.find(el=>!el.hidden&&'#'+el.id===location.hash);
+ const key=el=>[el.id,lens(),html.lang,innerWidth].join('/');
+ if(item){
+   const [id,offset]=String(read('library-place')||'').split(':');
+   if(id===key(item)&&Number.isFinite(Number(offset))){
+     item.style.scrollMarginTop=Number(offset)+'px';
+     put('library-place','');
+   }
+ }
+ for(const link of all('a[data-paper]'))link.addEventListener('click',()=>{
+   const el=link.closest('[data-lenses]');
+   if(el)put('library-place',key(el)+':'+el.getBoundingClientRect().top);
+ });
+}
 for(const btn of locales)btn.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();localize(btn.dataset.locale,true);
@@ -140,6 +163,23 @@ for(const a of filters)a.addEventListener('click',e=>{
 // Place the figure beside its chapter on a wide page. On phones the explanation
 // should precede it, with the corresponding table immediately afterwards.
 const figures=all('.rail .evidence'), oneColumn=matchMedia('(max-width:820px)');
+// Keep each revised record and its date together. A deep link from News
+// opens the revision itself, so keep its DOI there on that landing.
+for(const revision of all('.paper section[data-part="revision"]')){
+ const copy=revision.closest('.copy'),meta=all('.citation-meta',copy);
+ const reference=$('.references',revision);
+ if(meta.length!==3||!reference)continue;
+ const date=meta[1].lastElementChild;
+ function placeRevision(){
+   const compact=oneColumn.matches&&location.hash!=='#revision';
+   date.hidden=compact;
+   reference.classList.toggle('revision-link',compact);
+   if(compact)meta[2].after(reference);
+   else revision.lastElementChild.before(reference);
+ }
+ placeRevision();oneColumn.addEventListener('change',placeRevision);
+ addEventListener('hashchange',placeRevision);
+}
 function placeFigures(){
  for(const figure of figures){
   const section=figure.closest('section');

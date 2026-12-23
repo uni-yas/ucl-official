@@ -1,5 +1,5 @@
 // Frame math stays independent of the DOM so the narrative can be regression-tested.
-function quotaEchoStoryFrame(progress) {
+function quotaEchoStoryFrame(progress, settleTitle = false) {
   const p = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
   const ramp = (start, end) => {
     const x = Math.min(1, Math.max(0, (p - start) / (end - start)));
@@ -10,8 +10,11 @@ function quotaEchoStoryFrame(progress) {
     gap: ramp(.48, .66),
     expand: ramp(.18, .43),
     detail: ramp(.44, .64),
-    // Scrolling can stop at any point: never overlay two readable headlines.
-    title: [1 - ramp(.18, .24), ramp(.24, .30) * (1 - ramp(.52, .58)), ramp(.58, .64)]
+    // On a phone the drawing still follows the finger, but the type finishes
+    // its own dissolve even when the user stops exactly at either cut.
+    title: settleTitle
+      ? [Number(p < .24), Number(p >= .24 && p < .58), Number(p >= .58)]
+      : [1 - ramp(.18, .24), ramp(.24, .30) * (1 - ramp(.52, .58)), ramp(.58, .64)]
   };
 }
 
@@ -23,11 +26,12 @@ function quotaEchoStoryFrame(progress) {
   const short = window.matchMedia('(max-height: 700px)');
   const narrow = window.matchMedia('(max-width: 767px)');
   const shortPhone = window.matchMedia('(max-height: 599px)');
+  const compact = window.matchMedia('(max-width: 820px)');
   let scheduled = false;
   let active = false;
 
   const paint = (chapter, progress) => {
-    const frame = quotaEchoStoryFrame(progress);
+    const frame = quotaEchoStoryFrame(progress, compact.matches);
     for (const key of ['time', 'gap', 'expand', 'detail']) {
       chapter.style.setProperty(`--${key}`, frame[key].toFixed(4));
     }

@@ -32,7 +32,6 @@
 }
 .copy .sensor-study td:last-child span {color:#7c8e8d;font-weight:400}
 @media(max-width:510px){
-  .leaf .copy .sensor-study {grid-template-columns:100%}
   .sensor-study figcaption {column-gap:1em}
 }
 @media(forced-colors:active){
@@ -41,4 +40,14 @@
 @media (min-width:821px) {
   [data-page=technology] .opening {--scale:103%;--aspect:1.29}
   [data-page=solutions-products] .opening {--scale:103%;--aspect:1.24}
+}
+@media(max-width:820px){
+  .leaf .copy .sensor-study{gap:1em 5%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leaf .copy .sensor-study figcaption{row-gap:.25em;column-gap:1em;text-wrap:balance}
+  .sensor-study caption strong{float:right;color:var(--patina);font:500 .91em/1.6 var(--roman);font-variant-numeric:tabular-nums}
+  .sensor-study tbody tr:not(:has(td:last-child span)){background:#215c5311}
+  .sensor-study table{table-layout:fixed}
+  .copy .sensor-study :is(th,td){width:15%;padding-block:.57em}
+  .copy .sensor-study :is(th,td):last-child{width:55%;word-spacing:0;font-size:1em;letter-spacing:0}
+  .copy .sensor-study tbody td:last-child:not(:has(span)){font-weight:600}
 }

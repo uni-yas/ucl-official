@@ -164,7 +164,7 @@ noscript a{position:fixed;inset:0;display:grid;place-items:center;z-index:5;back
   --safe:max(54px,calc(env(safe-area-inset-bottom) + 48px));
   --sheet:min(48cqw,27svh,max(60px,calc((100svh - var(--safe)) * .47 - 121px)));
 }
-#story.narrow #folio{left:51%;top:calc(var(--sheet) * .935 + 1.55svh);width:var(--sheet)}
+#story.narrow #folio{left:51%;top:calc(var(--sheet) * .935 + 1.55svh);width:calc(var(--sheet) * .94)}
 #story.narrow #catalog{
   --rows:clamp(44px,6.32svh,78px);--seal:clamp(24px,3.45svh,42px);
   --gap:clamp(9px,1.66svh,24px);--title:min(8.85cqw,4.45svh);
@@ -446,4 +446,22 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 
 html[lang=ja] #story.narrow #edition .card.end :is(.proposition,.scope,.fields){
   font-family:var(--mincho);font-weight:500;letter-spacing:.025em;font-feature-settings:"palt"
+}
+
+/* Leave space for the playback rail, its final lift and the signature. */
+@media(max-width:1009px) and (max-height:680px) {
+  #story.narrow #edition .card.end { top:calc(64% - var(--shelf)*.64) }
+  #story.narrow #edition .card.end .end-link { margin-top:0 }
+  #story.narrow #edition #tool-plate {top:calc(24svh + var(--bar)*.5 - var(--shelf)*.28)}
+}
+@media(max-width:1009px) and (max-height:500px) and (orientation:landscape) {
+  #story.short #edition .card.end {top:calc(49% - var(--shelf)*.5)}
+  #story.short #edition .card.end .end-link {margin-top:.35svh;min-height:40px;font-size:clamp(13px,3.85svh,16px)}
+  #story.short #edition .card.end :is(.proposition,.scope,.fields) {margin-top:1.4svh}
+  #story.short #edition .card.end .fields + .scope {margin-top:.1em}
+}
+
+@media(max-width:1009px) and (max-height:600px) {
+  #story.narrow #edition .card.end :is(.scope,.fields){font-size:clamp(11.5px,2.16svh,3.85cqw)}
+  #story.narrow #edition .card.end .proposition{font-size:clamp(13px,2.68svh,4.82cqw)}
 }

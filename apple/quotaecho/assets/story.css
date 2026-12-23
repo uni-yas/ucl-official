@@ -146,3 +146,12 @@ html[lang="en"] .story-landing h3 { line-height: 1.25; }
   .scroll-story { --time: 1 !important; --gap: 1 !important; --expand: 1 !important; --detail: 1 !important; --title-0: 0 !important; --title-1: 0 !important; --title-2: 1 !important; }
   .story-scroll-cue { display: none !important; }
 }
+
+/* The outgoing step clears before the incoming one starts. Keep the
+   non-animated, short-screen layout and reduced motion at the final step. */
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .is-enhanced .story-title { transition: opacity 85ms ease-out; }
+  .is-enhanced .story-title[data-step="0"] { transition-delay: calc(85ms * var(--title-0)); }
+  .is-enhanced .story-title[data-step="1"] { transition-delay: calc(85ms * var(--title-1)); }
+  .is-enhanced .story-title[data-step="2"] { transition-delay: calc(85ms * var(--title-2)); }
+}

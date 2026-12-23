@@ -342,7 +342,8 @@ function portraitFrame(p,missing){
  const behind=missing||Math.abs(decodedPaper-Math.min(6,p))>.24;
  // Keep opaque paper under the video surface through every seek, even a
  // single-frame one. A late decoder moves behind this proof until it catches up.
- bench.classList.toggle('moving-paper',!behind&&!reduce.matches&&p<6.98&&!(p===1&&imprint.naturalWidth));
+ const clearPage=at===6&&p<5.98&&inkReady&&readingMode();
+ bench.classList.toggle('moving-paper',!behind&&!clearPage&&!reduce.matches&&p<6.98&&!(p===1&&imprint.naturalWidth));
  if(at===1&&imprint.naturalWidth&&(behind||p===1||reduce.matches))return imprint;
  if(!inkReady||p>=6.98)return null;
  if(!paperPreview){
@@ -713,14 +714,17 @@ scale.addEventListener('keydown',e=>{
 
 function prepare(){
   const src=isPlatePC()?'/drawing/paper'+(lite?'-small':'')+'.mp4?v=graphite2':'/vertical'+(lite?'-small':'')+'.mp4?v=ink1';
-  const stillsOnly=reduce.matches&&!automatic&&(isPlatePC()||scene===1);
-  if(reelFile===src&&(plate.hasAttribute('src')||stillsOnly))return;
+  const stillsOnly=reduce.matches&&!automatic;
+  if(reelFile===src&&plate.hasAttribute('src')!==stillsOnly)return;
   if(automatic&&reelFile&&reelFile!==src&&!hold)takeOver();
   reelFile=src;decodedPaper=-1;
   bench.classList.remove('ready');
   clearSeekDelay();
   preparePaper();
-  if(stillsOnly){plate.removeAttribute('src');return}
+  if(stillsOnly){
+    if(plate.hasAttribute('src')){plate.removeAttribute('src');plate.load()}
+    return;
+  }
   plate.preload='auto';plate.src=src;
   plate.load();
 }
@@ -759,14 +763,17 @@ function visible(el,on){
   if(!on){el.style.opacity=0;el.inert=true}
   return on;
 }
-// When scrubbing the four portrait topics, finish the short type dissolve
-// even if the finger stops exactly between drawings. Never move the film or
-// the reader's scroll position to achieve this. Jump cuts stay immediate.
+// All nine spreads share a reading position on handheld screens. Finish
+// the type dissolve independently of the camera, thumb and progress ruler.
+// The optical handoff and continuous playback retain their original timing.
+function readingMode(){
+  return landed&&!automatic&&(tall||W<=1009);
+}
 let titleFrame=1,titleTime=0;
 function titlePosition(p){
   const now=performance.now(), step=Math.min(32,now-titleTime)*.006;
   titleTime=now;
-  if(!tall||automatic||reduce.matches||p<=2||p>=5)return titleFrame=p;
+  if(!readingMode()||reduce.matches)return titleFrame=p;
   const at=Math.round(p);
   const target=clamp(p,at-.17,at+.17);
   if(Math.abs(p-titleFrame)>.48||Math.abs(target-titleFrame)<=step)return titleFrame=target;
@@ -782,7 +789,11 @@ function drawTitle(node,p){
   const outgoing=ease(n===6?6.27:n+.17,exit,p);
   const alpha=incoming*(1-outgoing);
   if(!visible(node,alpha>.002))return;
-  node.inert=alpha<(n===6?.08:.4);
+  // A link may only be operated on the one readable page.
+  node.inert=readingMode()?(Math.round(scene)!==n||alpha<.6):alpha<(n===6?.08:.4);
+  if(n===1&&readingMode()&&!tall&&registration){
+    origin.style.setProperty('--research-title',f(alpha));
+  }
   const z=outgoing+incoming-1;
   const hero=n===1||n>=7;
   const dx=hero||reduce.matches?0:(tall?.008:.047)*(n%2?1:-1)*W*z;
@@ -861,8 +872,8 @@ kinetic.addEventListener('error',()=>{
   toolPlate.classList.remove('exposed');
   if(landed&&scene>continuumStart)preferStill();
 });
-function showInstrument(p){
-  const opacity=ease(continuumStart,6.78,p);
+function showInstrument(p,lighting){
+  const opacity=ease(continuumStart,6.78,lighting);
   if(visible(toolPlate,opacity>.0001))toolPlate.style.opacity=f(opacity);
   if(p<5.1)return;
   if(tall&&p>continuumStart)instrumentPrint(clamp(Math.round(p),7,9));
@@ -901,7 +912,12 @@ function showPapers(p){
 // Do not compete with the opening shot for network or image decode time.
 function cueImages(group){
   for(const image of group.querySelectorAll('img[data-src]')){
-    image.src=image.dataset.src;
+    const original=image.dataset.src;
+    if(tall&&lite&&group===folio){
+      // The small cover still exceeds the physical width on low-data phones.
+      image.addEventListener('error',()=>{image.src=original},{once:true});
+      image.src=original.replace('/plates/','/library/figures/').replace('.jpg','-thumb.jpg');
+    }else image.src=original;
     image.removeAttribute('data-src');
   }
 }
@@ -909,18 +925,20 @@ function compose(){
   const p=scene;
   if(!landed)return;
   if(p<7)prepare();
-  if(p>=3.2&&p<7.3&&!folio.dataset.cued){cueImages(folio);folio.dataset.cued='1'}
+  if(p>=(tall&&lite?4.35:3.2)&&p<7.3&&!folio.dataset.cued){cueImages(folio);folio.dataset.cued='1'}
   syncPlate();
   frameStudy(p);refreshPaper();registerPlate(p);
   drawGuide(p);
-  if(visible(bench,p<6.98))bench.style.opacity=f(1-ease(6.31,6.98,p));
+  const title=titlePosition(p);
+  const turn=readingMode()&&p>5&&p<7?title:p;
+  if(visible(bench,p<6.98))bench.style.opacity=f(1-ease(6.31,6.98,turn));
   if(visible(edition,p>.27)){
     edition.inert=false;
     edition.style.opacity=1;
-    const title=titlePosition(p);
     for(const node of labels)drawTitle(node,title);
-    showPapers(p);
-    showInstrument(p);
+    // Keep the floating stack away from the active catalogue rows.
+    showPapers(turn);
+    showInstrument(p,turn);
     edition.classList.toggle('await-ink',waitForPrint(p));
   }
   cut=p;
@@ -1237,7 +1255,20 @@ addEventListener('pageshow',e=>{
   resume();
   restore(history.state);
 });
-reduce.addEventListener('change',()=>{if(reduce.matches){takeOver();if(!landed)skipIntro()}resize()});
+reduce.addEventListener('change',()=>{
+  if(reduce.matches){
+    takeOver();
+    if(!landed)skipIntro();
+    prepare();
+    if(requested){
+      clearTimeout(delayCheck);delayCheck=0;
+      requested=false;exposed=-1;
+      toolPlate.classList.remove('exposed');
+      kinetic.removeAttribute('src');kinetic.load();
+    }
+  }
+  resize();
+});
 document.addEventListener('visibilitychange',()=>{
  if(hold)return;
  if(automatic&&document.hidden)takeOver();

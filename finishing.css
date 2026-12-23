@@ -111,3 +111,20 @@
     #000 calc(100% - var(--margin-blend)),rgba(0,0,0,.86) calc(100% - .75 * var(--margin-blend)),rgba(0,0,0,.14) calc(100% - .25 * var(--margin-blend)),transparent)
   }
 }
+
+@media(max-width:820px){
+  /* Use the editor's wbr before the second phrase. Allow emergency breaks
+     for users with large text or unusually narrow viewports. */
+  html[lang=ja] .leaf .copy [data-part=clues] .rail h2,
+  html[lang=ja] [data-page=privacy] .paper h1 {
+    word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;line-break:strict
+  }
+  [data-page=news] .copy [data-part=revisions] li{padding:0}
+  [data-page=news] .copy [data-part=revisions] li::before{
+    top:.5em;margin:0;pointer-events:none
+  }
+  [data-page=news] .copy [data-part=revisions] li a{
+    display:block;min-height:44px;padding:.6em 0 .6em 1.7em;text-wrap:pretty
+  }
+  [data-page=news] .copy .references a{min-height:44px;align-content:center}
+}
