@@ -404,6 +404,24 @@ function frameStudy(p){
  bench.style.setProperty('--study-inset',f(50*fit)+'%');
  bench.style.setProperty('--feather',f(Math.min(.055,fit)*100)+'%');
 }
+let paperGround;
+// Dissolve the last drawing into the actual paper texture. In particular,
+// changing from a decoded frame to its fallback at 5.5 must be invisible.
+function fadeDrawing(p){
+ const amount=tall&&inkReady&&readingMode()&&!reduce.matches?ease(5.19,5.5,p):0;
+ if(amount===0||p>=5.5){
+   if(paperGround?.isConnected)paperGround.remove();
+   return;
+ }
+ if(!paperGround){
+   paperGround=proofCanvas(432,768);
+   paperGround.className='study';
+   paperGround.style.zIndex='1';
+ }
+ paintProof(paperGround,864,768,6);
+ paperGround.style.opacity=f(amount);
+ if(!paperGround.isConnected)bench.append(paperGround);
+}
 function displayStudy(image){
  if(printInView===image)return;
  if(printInView)printInView.remove();
@@ -425,6 +443,7 @@ function refreshPaper(){
  }
  if(tall)proof=portraitFrame(p,missing);
  displayStudy(proof);
+ fadeDrawing(p);
  const useStill=plateOrigin===1&&stockIsReady&&(p===1||Math.round((p-1)*2*fps)===0||(n===1&&missing));
  bench.classList.toggle('fine-print',useStill);
 }
@@ -794,7 +813,8 @@ function drawTitle(node,p){
   if(n===1&&readingMode()&&!tall&&registration){
     origin.style.setProperty('--research-title',f(alpha));
   }
-  const z=outgoing+incoming-1;
+  // Keep the list almost still while its type finishes dissolving.
+  const z=(outgoing+incoming-1)*(n===6&&readingMode() ? .16 : 1);
   const hero=n===1||n>=7;
   const dx=hero||reduce.matches?0:(tall?.008:.047)*(n%2?1:-1)*W*z;
   const dy=reduce.matches?0:-H*(tall?.065:.043)*z;
@@ -872,8 +892,8 @@ kinetic.addEventListener('error',()=>{
   toolPlate.classList.remove('exposed');
   if(landed&&scene>continuumStart)preferStill();
 });
-function showInstrument(p,lighting){
-  const opacity=ease(continuumStart,6.78,lighting);
+function showInstrument(p){
+  const opacity=readingMode()?ease(6.36,6.68,p):ease(continuumStart,6.78,p);
   if(visible(toolPlate,opacity>.0001))toolPlate.style.opacity=f(opacity);
   if(p<5.1)return;
   if(tall&&p>continuumStart)instrumentPrint(clamp(Math.round(p),7,9));
@@ -889,24 +909,30 @@ function showInstrument(p,lighting){
   seekInstrument();
 }
 function showPapers(p){
-  const appear=ease(5.32,5.91,p),leave=ease(6.27,6.93,p);
-  if(!visible(folio,appear>0&&leave<1))return;
-  const zoom=reduce.matches?0:1-appear;
-  const travel=reduce.matches?0:leave;
+  // All geometry follows the scroll clock, never the settled caption.
+  // Land above the heading by mid-turn, then fan the pages out in place.
+  const hand=readingMode()&&!reduce.matches;
+  const alpha=hand?ease(5.16,5.57,p)*(1-ease(6.36,6.68,p)):
+    ease(5.32,5.87,p)*(1-ease(6.24,6.93,p));
+  if(!visible(folio,alpha>0))return;
+  const zoom=reduce.matches?0:1-(hand?ease(5.06,5.5,p):ease(5.32,5.91,p));
+  const travel=reduce.matches?0:(hand?ease(6.45,6.94,p):ease(6.27,6.93,p));
   const x=zoom*(tall?.015:.19)+travel*(tall?.01:.21);
   const y=zoom*(tall?.19:.018)+travel*(tall?.37:.12);
   const mag=1+1.6*zoom*zoom+3.4*travel*travel;
-  setLayer(folio,ease(5.32,5.87,p)*(1-ease(6.24,6.93,p)),
+  setLayer(folio,alpha,
     'translate3d(calc(-50% + '+f(x*W)+'px),calc(-50% + '+f(y*H)+'px),0) scale('+f(mag)+')');
+  const unfold=hand?p+.33*(1-ease(5.40,6.08,p)):p;
   const turns=[-15,12,-7,3.4],shift=[-12,15,-6,4.2],lift=[-1,-7,-4,4];
   sheets.forEach((page,i)=>{
-    const deploy=reduce.matches?1:ease(5.34+i*.065,5.94+i*.035,p);
+    const deploy=reduce.matches?1:ease(5.34+i*.065,5.94+i*.035,unfold);
     const a=turns[i]*deploy+(1-deploy)*(i-2)*9-3*travel;
     const d=1-deploy;
     const sx=shift[i]*deploy+19*(i-1.5)*d;
     const sy=lift[i]*deploy+9*(2-i)*d;
     page.style.transform='translate3d('+f(sx)+'%,'+f(sy)+'%, '+(2*i)+'px) rotateZ('+f(a)+'deg) rotateX('+f((d*52+4)*(1-travel))+'deg)';
-    page.style.opacity=f(ease(5.31+i*.055,5.69+i*.06,p));
+    // Fade the stack as a unit so adjacent pages never show through the ink.
+    page.style.opacity=hand?'1':f(ease(5.31+i*.055,5.69+i*.06,p));
   });
 }
 // Do not compete with the opening shot for network or image decode time.
@@ -930,15 +956,13 @@ function compose(){
   frameStudy(p);refreshPaper();registerPlate(p);
   drawGuide(p);
   const title=titlePosition(p);
-  const turn=readingMode()&&p>5&&p<7?title:p;
-  if(visible(bench,p<6.98))bench.style.opacity=f(1-ease(6.31,6.98,turn));
+  if(visible(bench,p<6.98))bench.style.opacity=f(1-ease(6.31,6.98,p));
   if(visible(edition,p>.27)){
     edition.inert=false;
     edition.style.opacity=1;
     for(const node of labels)drawTitle(node,title);
-    // Keep the floating stack away from the active catalogue rows.
-    showPapers(turn);
-    showInstrument(p,turn);
+    showPapers(p);
+    showInstrument(p);
     edition.classList.toggle('await-ink',waitForPrint(p));
   }
   cut=p;
