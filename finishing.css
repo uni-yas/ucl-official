@@ -1,7 +1,3 @@
-@font-face{
-  font-family:"Folio JP";src:url("/fonts/bridge-jp.woff2") format("woff2");
-  font-weight:500;unicode-range:U+4EBA,U+4FE1,U+5916,U+5BB9,U+643A,U+6790,U+6CC1,U+89A7,U+8DE1,U+95B2;font-display:swap;
-}
 /* If the film controller did not start, the registered plate is still a usable title page. */
 .static-plate #origin{background:var(--paper) url("/optical/research-plate.jpg") center / cover no-repeat}
 .static-plate #origin>:not(#edition),.static-plate #track,.static-plate #colophon,
@@ -12,7 +8,16 @@
 .static-plate #origin #edition [data-place="1"]{transform:translate(-50%,-50%)!important;top:68%;text-shadow:0 0 .5em #fffaf1}
 .static-plate #edition [data-place="1"] h2{font-size:min(9cqw,9svh)}
 .static-plate #edition [data-place="1"] p{font-size:min(4.6cqw,3svh)}
-.report-drawing,.lens-light,.radio-echo{display:none}
+.report-drawing,.lens-light,.plate-response{display:none}
+/* Match the square print on both sides of the mobile layout breakpoint. */
+@media(prefers-reduced-motion:no-preference){
+  .engraving .plate-response {
+    display:block;position:absolute;left:0;top:50%;translate:0 -50%;
+    width:100%;height:auto;aspect-ratio:1;pointer-events:none;overflow:hidden;
+    mix-blend-mode:screen
+  }
+}
+@media(forced-colors:active){.engraving .plate-response,.engraving .lens-light{display:none!important}}
 @media(min-width:821px){
   body.edition::before{background:url('/assets/rag.svg') 0 0 / 216px 216px,var(--vellum)}
   .leaf .copy .passage>p:not(.references,.finding), .paper p, .lead p:not(.references){text-wrap:pretty}
@@ -47,7 +52,7 @@
     position:sticky;align-self:start;top:calc(var(--bar) + clamp(10px,3.25vh,40px));
     max-width:calc(93svh - var(--bar));left:auto;margin-right:10%;
   }
-  .engraving :is(.lens-light,.radio-echo){
+  .engraving .lens-light{
     display:block;pointer-events:none;position:absolute;top:50%;translate:0 -50%;
     width:100%;height:auto;aspect-ratio:1;left:0;overflow:visible
   }
@@ -58,7 +63,6 @@
     background:radial-gradient(closest-side,#fffef6dc,#a3e4ff87 24%,#a3e4ff25 54%,transparent);
     transition:transform .28s cubic-bezier(.25,.6,.22,1)
   }
-  .engraving .radio-echo{mix-blend-mode:screen}
 }
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
   .copy section.rule-set:before{animation:measure-line .72s var(--curve) backwards}
@@ -68,22 +72,44 @@
   @keyframes measure-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   @keyframes close-line{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 }
-/* Existing covers only. All action is on the paper, not on the links. */
-@media(min-width:960px) and (hover:hover){
-  #folio>div:nth-child(1){--tilt:10deg;--dx:6%;--dy:-4%}
-  #folio>div:nth-child(2){--tilt:-8deg;--dx:-6%;--dy:2%}
-  #folio>div:nth-child(3){--tilt:4deg;--dx:-1%;--dy:-2%}
-  #folio>div:nth-child(4){--tilt:-3deg;--dx:0%;--dy:-9%}
-  #story:not(.narrow) #edition:has(.browse-original:is(:hover,:focus-visible)) #folio>div:nth-child(1),
-  #story:not(.narrow) #edition:has(.browse-computational:is(:hover,:focus-visible)) #folio>div:nth-child(2),
-  #story:not(.narrow) #edition:has(.browse-graph:is(:hover,:focus-visible)) #folio>div:nth-child(3),
-  #story:not(.narrow) #edition:has(.browse-quantum:is(:hover,:focus-visible)) #folio>div:nth-child(4){
-    z-index:6;translate:var(--dx) var(--dy);rotate:var(--tilt);
-    box-shadow:0 1px 1px #46290c61,0 8px 18px #46260525,0 22px 43px #45250131
-  }
-  @media(prefers-reduced-motion:no-preference){
-    #story #folio>div{transition:translate .43s var(--curve),rotate .43s var(--curve),box-shadow .38s}
-  }
+/* Separate the release from the settling motion so a change of mind
+   reverses either movement at its current depth, without a reset frame. */
+@property --loose{syntax:"<number>";inherits:false;initial-value:0}
+@property --drawn{syntax:"<number>";inherits:false;initial-value:0}
+/* Original four prints. Their camera pose belongs to the reel; handling a
+   sheet uses the independent translate + rotate channels, never its clock. */
+@media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #folio>div:nth-child(1){--axis:-.22 .07 1;--turn:11deg;--x:6%; --y:-3%;--pull:-7%;--swing:-2deg;--edge:16%}
+ #folio>div:nth-child(2){--axis:.26 .06 1;--turn:-9deg;--x:-5%;--y:0%; --pull:3%; --swing:1deg; --edge:84%}
+ #folio>div:nth-child(3){--axis:-.54 .14 1;--turn:4deg; --x:-1%;--y:-1%;--pull:-8%;--swing:-4deg;--edge:20%}
+ #folio>div:nth-child(4){--axis:.55 .16 1;--turn:-3deg;--x:0%; --y:-7%;--pull:1%; --swing:-1deg;--edge:75%}
+ #story:not(.narrow) #folio>div {
+   z-index:0;
+   --loose:0;--drawn:0;--arched:max(0,calc(var(--loose) - var(--drawn)));
+   translate:calc(var(--x)*var(--drawn) + var(--pull)*var(--arched))
+             calc(var(--y)*var(--drawn) - 2.5%*var(--arched))
+             calc(9px*var(--drawn) + 19px*var(--arched));
+   rotate:var(--axis) calc(var(--turn)*var(--drawn) + var(--swing)*var(--arched));
+   transition:--loose .26s ease-out .09s,--drawn .36s var(--curve),box-shadow .36s,
+     z-index 0s .148s;
+ }
+ #folio>div::before{
+   content:"";pointer-events:none;position:absolute;inset:0;opacity:0;
+   background:radial-gradient(ellipse 67% 24% at var(--edge) -1%,#fffcf4fa,#fffefa08 84%,transparent),
+      linear-gradient(157deg,transparent 66%,#7b54270c 90%,#5c40110d);
+   transition:opacity .25s;
+ }
+ #story:not(.narrow) #edition:has(.browse-original:is(:hover,:focus-visible)) #folio>div:nth-child(1),
+ #story:not(.narrow) #edition:has(.browse-computational:is(:hover,:focus-visible)) #folio>div:nth-child(2),
+ #story:not(.narrow) #edition:has(.browse-graph:is(:hover,:focus-visible)) #folio>div:nth-child(3),
+ #story:not(.narrow) #edition:has(.browse-quantum:is(:hover,:focus-visible)) #folio>div:nth-child(4){
+   --picked:1; z-index:1;
+   --loose:1;--drawn:1;
+   transition:--loose .18s ease-out,--drawn .39s var(--curve) .11s,box-shadow .32s,z-index 0s .13s;
+   box-shadow:1px 1px 2px #52301140,3px 4px 9px #46260523,7px 12px 24px #45250120,12px 19px 36px #4c2c110c;
+
+ }
+ #story #folio>div::before{opacity:var(--picked,0)}
 }
 .date b{font-weight:inherit}
 @media(min-width:821px){
@@ -127,4 +153,141 @@
     display:block;min-height:44px;padding:.6em 0 .6em 1.7em;text-wrap:pretty
   }
   [data-page=news] .copy .references a{min-height:44px;align-content:center}
+}
+
+/* Small type follows the same composing rules on either side of the fold. */
+.edition :is(.date,.citation-meta,.table-wrap,.byline,.ledger,time),
+#story :is(time,output){font-variant-numeric:lining-nums tabular-nums}
+.edition :is(.copy,.lead,.heading,.sources,.byline,.citation-meta){hanging-punctuation:allow-end}
+.edition :is(.copy,.lead) :where(p,li,dd):lang(en){text-wrap:pretty;hyphens:manual}
+.edition :is(.copy,.lead,.heading) :where(p,li,dd,dt,h1,h2,h3,th,td):lang(ja){
+  line-break:strict;text-spacing-trim:trim-start
+}
+.edition :is(.copy,.lead) :where(h2,h3):lang(en){text-wrap:balance}
+.edition :is(.byline,.citation-meta) a{overflow-wrap:anywhere}
+.edition :is(.copy,.lead) :where(a,summary,button):focus-visible,
+#story .end-link:focus-visible {
+  outline:2px solid var(--deep,#184544);outline-offset:3px;
+  text-decoration-thickness:1px
+}
+@media(max-width:820px){
+ .edition .copy section::before{
+   width:32px;height:5px;top:-3px;background:
+   linear-gradient(90deg,#a55330,#956338) left center / 26px 1px,
+   linear-gradient(#986136,#986136) 25px center / 1px 5px,
+   linear-gradient(#986136,#986136) 28px center / 1px 3px;
+   background-repeat:no-repeat
+ }
+ #contact-form :is(input,textarea):focus{
+   border-color:#24575b;outline:1px solid #24575b;outline-offset:-1px;
+   box-shadow:0 0 0 3px #276c711f;background-color:#ffffffbf
+ }
+ #contact-form [aria-invalid=true]:focus{
+   border-color:var(--patina);outline-color:var(--patina);box-shadow:0 0 0 3px #aa4a2326
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .edition :is(.copy,.lead) a{transition:color .16s,text-decoration-color .16s}
+ #contact-form :is(input,textarea){transition:background-color .15s,border-color .15s,box-shadow .15s}
+ #contact-form button{transition:background-color .15s,box-shadow .15s}
+ #contact-form button:enabled:active{box-shadow:inset 0 2px 3px #071d2190}
+}
+@media(prefers-reduced-motion:reduce){
+ .mast,.mast :is(img,a,a::after,button,button::after),.edition .engraving video,
+ .edition :is(.references,.sources) a::before,#story #edition a i{transition:none}
+ .engraving video.in-view{opacity:0}
+}
+@media(forced-colors:active){
+ #contact-form :is(input,textarea):focus{outline:2px solid Highlight;outline-offset:2px}
+}
+/* The privacy reference already includes a literal outbound mark. */
+.edition[data-page=privacy] .copy a[target][href*="developers.cloudflare.com/web-analytics/"]::after{content:none}
+
+/* Reading pages: one pre-lit, seamless fibre tile. The light is carried
+   by the existing fixed paper layer and never drawn over text or figures. */
+@media screen {
+  body.edition::before {
+    background:
+      url('/assets/laid.webp') 0 0 / 296px 296px repeat,
+      radial-gradient(ellipse 48% 64% at 23% 36%, #f6dda847, #f9e6c220 48%, transparent 84%),
+      radial-gradient(ellipse 77% 84% at 15% 8%, #fffef575, #fffef61a 48%, transparent 80%),
+      linear-gradient(137deg,#edf8ff08 5%,transparent 56%,#ae79380b 92%,#926f3908),
+      var(--vellum);
+  }
+  .edition :is(.heading,.paper,.library) h1 { text-shadow:0 .65px 0 #fffef8cc }
+  /* Fine incisions in the existing chapter rule. Keep its measured length
+     at each breakpoint and keep the graduation centre on the hairline. */
+  .edition .copy section::before {
+    background:
+      linear-gradient(#926036,#c99856 42%,#83512c) right 5px center / 1px 100%,
+      linear-gradient(#98633e,#c58945) right 1px center / 1px 3px,
+      linear-gradient(#ae773f,#96683c) right 9px center / 1px 3px,
+      linear-gradient(#ad7746a6,#bf8a52a6) right 13px center / 1px 3px,
+      linear-gradient(90deg,#8a4926 0%,#c99551 19%,#d4a356 28%,#a2642e 43%,#824522 94%) left center / calc(100% - 5px) 1px;
+    background-repeat:no-repeat;
+    pointer-events:none;
+  }
+  /* A feathered reflection confined to the printed object. It can only
+     brighten existing ink. Transparent edges and white paper stay clear. */
+  .edition .opening .engraving::after {
+    content:"";pointer-events:none;position:absolute;left:0;top:50%;
+    width:100%;aspect-ratio:1;translate:0 -50%;mix-blend-mode:screen;
+
+    mask-image:radial-gradient(closest-side,#000 58%, transparent 94%);
+  }
+  .edition .copy section {
+    box-shadow:inset 0 1px 0 #fffef7b0;
+  }
+  .edition main ::selection { color:#102b2b;background:#c6dedc }
+}
+@media screen and (prefers-contrast:more), screen and (forced-colors:active) {
+  body.edition::before {background:var(--paper)}
+  .edition .opening .engraving::after{content:none}
+  .edition .copy section{box-shadow:none}
+  .edition :is(.heading,.paper,.library) h1 {text-shadow:none}
+  .edition main ::selection {color:HighlightText;background:Highlight}
+}
+/* One workbench. The key in the optical plate is (-.55,-.67,.57).
+   At desktop scale the penumbra falls 9px right for 11px down.
+   Registration positions sampled from the NW brass in each still. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
+  .engraving[data-turn=prism]{--brass-at:38% 41%;--fill:.68}
+  .engraving[data-turn=focus]{--brass-at:35% 39%;--fill:1}
+  .engraving[data-turn=section]{--brass-at:40% 40%;--fill:.73}
+  .engraving[data-turn=flight]{--brass-at:35% 46%;--fill:.71}
+  .engraving[data-turn=observatory]{--brass-at:37% 39%;--fill:.92}
+  .engraving[data-turn=chronometer]{--brass-at:36% 37%;--fill:.78}
+  .engraving[data-turn="6"]{--brass-at:34% 40%;--fill:.62}
+  /* Warm key and a small skylight reflection. Screen on the actual ink
+     keeps all paper whites at the plate's own white point. */
+  .edition .opening .engraving::after{
+    opacity:var(--fill,.7);
+    background:
+      radial-gradient(ellipse 21% 18% at var(--brass-at,35% 40%),#ffd27e29,#f6bf5b09 65%,transparent),
+      radial-gradient(ellipse 38% 31% at 28% 23%,#fff3d926,#fff5e50b 60%,transparent),
+      radial-gradient(ellipse 18% 24% at 73% 66%,#ade8fe12,transparent);
+  }
+  #story #edition #tool-plate::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;
+    background:
+      radial-gradient(ellipse 17% 26% at 18% 37%,#ffde9a16,transparent),
+      radial-gradient(ellipse 14% 23% at 33% 64%,#9bdef310,transparent)
+  }
+  #story.narrow #edition #tool-plate::after{
+    background:radial-gradient(ellipse 33% 28% at 36% 35%,#ffde9a1a,transparent),
+      radial-gradient(ellipse 22% 19% at 68% 64%,#9bdef30e,transparent)
+  }
+  #folio>div,.paper-fan>div{
+    background:linear-gradient(141deg,#fffefb,#fcf9ef 47%,#f5f0e3 87%,#f8f3e9);
+  }
+  #folio>div{
+    box-shadow:.7px 1px 1px #3b291c57,2.4px 3px 7px #442b1024,8px 10px 23px #49321c1f,17px 21px 40px #54321511
+  }
+  .paper-fan>div,.lens-art[data-lens=all] img{
+    box-shadow:.3px .4px .8px #38241355,1px 1.2px 3px #3d240f24,3.3px 4px 9px #462b141e,6.5px 8px 16px #5432150f;
+  }
+  .paper-fan>div::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 1px #fffdf1b3,inset .7px 0 #fffef5aa,inset 0 -.6px #6d452337;
+  }
 }

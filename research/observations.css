@@ -62,3 +62,19 @@ html[lang] .leaf .copy section[data-part=questions] .passage .fault-example .ref
   .lens-note .next-question {display:block}
   .lens-note:lang(ja) p {text-wrap:balance}
 }
+
+/* Same field of view and mask. The third observation is the moment of recognition. */
+@media screen {
+  .observations figure:nth-child(3) figcaption span{
+    color:#85391d;font-weight:bold;letter-spacing:.045em;
+  }
+  .observations figure:nth-child(3) figcaption{color:#103e41}
+  .observations figure:nth-child(4) .field-glass image[href="/art/ladybird.svg"] {
+    filter:saturate(.74);opacity:.91
+  }
+  .observations figure:nth-child(4) .field-glass>g[stroke]{opacity:.82}
+}
+@media (forced-colors:active),(prefers-contrast:more) {
+ .observations .brass-focus,.observations .wing-light{display:none}
+ .observations figure:nth-child(4) .field-glass image[href="/art/ladybird.svg"]{filter:none;opacity:1}
+}

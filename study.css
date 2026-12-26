@@ -31,17 +31,20 @@
   }
   .copy .bound-lower::after{background:var(--paper)}
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  /* The animated blob carries no filename. Keep the recovery print at its
+     original optical size (section.css) throughout the swap. */
+  .rail .miniature.recovery-motion{width:min(98%,253px);margin-inline-start:-4%}
   .study-turn .limit-zone{animation:raise-limit 1.52s ease-in-out both}
   .study-turn .limit-line{animation:slide-limit 1.52s ease-in-out both}
   .study-turn .trial-ring{animation:mark-trial 1.64s ease both;transform-origin:0 0}
-  .study-turn[data-part=materials] tr:first-child td{animation:study-mark 1.65s ease both}
+  [data-part=materials] .ink-read tr:first-child td{animation:study-mark 1.65s ease both}
   .study-turn .to-b,.study-turn .to-c{animation:read-column .8s ease both}
   .study-turn .to-c{animation-delay:.6s}
-  .study-turn .unique-b,.study-turn .unique-c{animation:study-mark 1s .28s ease both}
-  .study-turn .unique-c{animation-delay:.88s}
+  .ink-read .unique-b,.ink-read .unique-c{animation:study-mark 1s .28s ease both}
+  .ink-read .unique-c{animation-delay:.88s}
   .study-turn [cy="155"],.study-turn [y="160.7"]{animation:pair-result 1.8s ease both}
-  .study-turn .bound-upper,.study-turn .bound-lower{animation:study-ink 1.5s ease both}
-  .study-turn .above-minimum{animation:study-cost 1.5s ease both}
+  .ink-read .bound-upper,.ink-read .bound-lower{animation:study-ink 1.5s ease both}
+  .ink-read .above-minimum{animation:study-cost 1.5s ease both}
 }
 @keyframes raise-limit{0%,20%{transform:scaleX(.2)}90%,100%{transform:scaleX(1)}}
 @keyframes slide-limit{0%,20%{transform:translateX(-112px)}90%,100%{transform:translateX(0)}}
@@ -66,11 +69,19 @@
   .copy [data-part=algorithms] .n3 :is(th,td):last-child{width:17%}
   .copy [data-part=algorithms] .n3 :is(th,td):not(:nth-child(2)){white-space:nowrap}
   .copy [data-part=algorithms] .n3 td:nth-child(2){letter-spacing:.075em}
-  .copy [data-part=algorithms] td :is(.unique-b,.unique-c){text-decoration:underline;text-underline-offset:.24em}
+  /* Repeat the plate's copper rings around the two distinctive observations. */
+  .copy [data-part=algorithms] td :is(.unique-b,.unique-c){
+    display:inline-block;position:relative;margin-inline:.12em;
+    letter-spacing:0;line-height:1.2;color:#1d5154
+  }
+  .copy [data-part=algorithms] td :is(.unique-b,.unique-c)::after{
+    content:"";position:absolute;box-sizing:border-box;left:50%;top:50%;
+    width:1.38em;height:1.38em;transform:translate(-50%,-50%);
+    border:1px solid #ad4723;border-radius:50%;pointer-events:none
+  }
   .copy [data-part=statistics] .n2 :is(td,th){vertical-align:bottom}
   .copy [data-part=statistics] .n2 td:last-child{font-variant-numeric:tabular-nums}
   .copy [data-part=statistics] .n2 td strong{display:block}
-  .copy [data-part=statistics] .n2 :is(.bound-upper,.bound-lower){margin-inline:5px}
   /* One header for all five deadlines. Small second-line counts show only excess. */
   .leaf .copy [data-part=recovery] .n6 table{
     display:table;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums
@@ -129,3 +140,178 @@
   .leaf .copy [data-part=materials] .n3 td:first-child{color:#164e50;font-weight:600}
   .leaf .copy [data-part=materials] .n3 td:nth-child(2){text-wrap:pretty}
 }
+
+/* The same three pairs appear on three separate lines, or on a single line.
+   Register the four readings along each caption and mark the observed rows. */
+.leaf .copy .sensor-study {gap:1.05em clamp(12px,4%,38px)}
+.sensor-study caption strong.study-small{
+  display:block;float:right;font:500 .91em/1.6 var(--roman);
+  color:var(--patina);font-variant-numeric:tabular-nums;letter-spacing:.025em
+}
+.sensor-study .reading-bar{
+  display:grid;clear:both;grid-template-columns:repeat(4,1fr);gap:3px;
+  padding:.42em 0 .2em
+}
+.reading-bar i{height:3px;background:#27615d24}
+.reading-bar .hit{background:#20605d}
+.leaf .copy .sensor-study .paired{background:#215c530c}
+.leaf .copy .sensor-study .paired td:first-child{box-shadow:inset 2px 0 #235b59}
+.sensor-study .paired td:last-child{color:#813e23;white-space:nowrap}
+.sensor-study .pair-tag{font-weight:600;letter-spacing:.02em}
+.sensor-study .sensor.active{
+  background:radial-gradient(ellipse at 33% 24%,#659791,#1a5b59 52%,#0e4345 95%);
+  box-shadow:0 0 0 1px #faf7ee,0 0 0 1.55px #3567636b
+}
+.sensor-study .paired .sensor.active{outline:1px solid #20565c55;outline-offset:2px}
+@media(max-width:374px){
+  .leaf .copy .sensor-study td:last-child{font-size:12px;letter-spacing:0}
+  .leaf .copy .sensor-study .pair-tag{letter-spacing:0}
+  .leaf .copy .sensor-study{font-size:12px}
+  .sensor-study .paired .sensor.active{outline-offset:1px}
+}
+
+/* Same 0–100 scale for the two probability bounds. The blank segment and
+   open stop above 98.31 are intentional. The marked interval goes right. */
+.copy [data-part=statistics] :is(.bound-upper,.bound-lower){
+  margin:1.1em 6px 1.55em;isolation:isolate;
+}
+.scale-steps{
+  display:block;position:absolute;inset:auto 0 2px;height:9px;
+  background:
+    linear-gradient(#54706c,#54706c) right bottom / 1px 100% no-repeat,
+    linear-gradient(90deg,#54706c 1px,transparent 1px) left bottom / 25% 100% repeat-x,
+    linear-gradient(90deg,#7e928e 1px,transparent 1px) left bottom / 5% 43% repeat-x;
+}
+.scale-steps::before,.scale-steps::after{
+  position:absolute;top:calc(100% + 8px);color:#435b5b;
+  font:400 11px/1 var(--roman);letter-spacing:.03em
+}
+.scale-steps::before{content:"0";left:-2px}
+.scale-steps::after{content:"100%";right:-4px}
+.copy [data-part=statistics] :is(.bound-upper,.bound-lower)::before{
+  content:"";position:absolute;left:var(--edge);bottom:0;height:1.05em;
+  border-left:1px solid;opacity:.75
+}
+.copy [data-part=statistics] .bound-lower::after{background:#fbfaf5}
+.copy [data-part=statistics] .bound-upper::after{outline:1px solid #fef8ee}
+/* On phones the final 1.69% is shorter than the open stop's radius.
+   Draw direction above the ticks, anchored to the same two exact bounds. */
+@media screen and (max-width:820px){
+  .copy [data-part=statistics] .n2 :is(.bound-upper,.bound-lower){
+    margin-top:23px;margin-inline:5px 15px
+  }
+  .copy [data-part=statistics] :is(.bound-upper,.bound-lower)::before{
+    width:14px;height:22px;margin-left:-.65px;border:0;opacity:1;
+    background:currentColor;transform-origin:.65px 50%;
+    clip-path:polygon(0 100%,0 4px,11px 4px,7.8px .95px,8.75px 0,14px 4.65px,
+      8.75px 9.3px,7.8px 8.35px,11px 5.3px,1.3px 5.3px,1.3px 100%)
+  }
+  .copy [data-part=statistics] .bound-upper::before{transform:scaleX(-1)}
+  @media(forced-colors:active){
+    .copy [data-part=statistics] :is(.bound-upper,.bound-lower)::before{
+      forced-color-adjust:none;background:CanvasText
+    }
+  }
+}
+@media(min-width:821px){
+  .leaf .copy [data-part=recovery] .n6 .increment{
+    display:block;font-size:.84em;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums
+  }
+  .leaf .copy [data-part=recovery] .n6 caption{
+    display:table-caption;text-align:left;color:var(--deep);font-size:1.05em;margin-bottom:.9em;
+  }
+  .leaf .copy [data-part=recovery] .n6 caption small{display:block;color:var(--quiet);font-size:.9em}
+}
+.leaf .copy [data-part=recovery] .n6 td:not(:first-child){font-variant-numeric:tabular-nums}
+.leaf .copy [data-part=recovery] .n6 .above-minimum{box-shadow:inset 0 -2px #a54f2d80}
+.leaf .copy [data-part=recovery] .n6 tr:first-child td:not(:first-child){background:#32625e0a}
+
+/* Matching upper and lower bounds arrive at a shared stop, never an
+   approximate percentage. The exact fraction remains selectable text. */
+.copy [data-part=density] .density-note strong,
+.copy [data-part=density] .study-wide strong{font-variant-numeric:tabular-nums}
+@media(min-width:821px){
+  .copy [data-part=density] .study-wide strong{
+    position:relative;display:inline-block;white-space:nowrap;
+    color:#164b4c;padding:0 .36em;margin-inline:1.36em;border-inline:1px solid #976142;
+  }
+  .copy [data-part=density] .study-wide strong::before,.copy [data-part=density] .study-wide strong::after{
+    content:"";position:absolute;top:50%;width:1.12em;height:9px;translate:0 -50%;
+    background:linear-gradient(#396663,#396663) 0 center / 100% 1px no-repeat,
+      linear-gradient(90deg,#99623c 1px,transparent 1px) right center / 4px 5px repeat-x;
+  }
+  .copy [data-part=density] .study-wide strong::before{right:100%}
+  .copy [data-part=density] .study-wide strong::after{left:100%;transform:scaleX(-1)}
+}
+@media(max-width:820px){
+  .leaf .copy [data-part=density] .density-note{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .leaf .copy [data-part=density] .density-note strong{padding:.4em .58em;color:#184e50;border-color:#976142}
+  .leaf .copy .density-note span::after{
+    background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+    linear-gradient(90deg,#896041a6 1px,transparent 1px) left center / 6px 4px repeat-x
+  }
+}
+
+/* The two independent inputs meet at the verifier. */
+.copy [data-part=verification] .proof-path{
+  display:block;grid-column:1/-1;grid-row:3;order:1;align-self:center;
+  margin:1.25em auto .3em;text-align:center;width:min(100%,306px);
+  color:#245553;font-size:clamp(12px,1.04vw,15px);line-height:1.4;
+}
+.proof-path>div{display:grid;grid-template-columns:1fr 1fr;align-items:end;text-wrap:balance}
+.proof-path>div span{padding-inline:.2em}
+.proof-path svg{display:block;stroke:#97613f;fill:none;stroke-width:1.1;stroke-linejoin:round}
+.proof-path .compass-ticks{stroke:#90623d;opacity:.57;stroke-width:.65}
+.proof-path .compass-ticks + .check-feed{stroke:#1f5b5b}
+.proof-path .check-nexus{fill:#f8f5ea;stroke:#1b5757}
+.proof-path .check-tip{stroke:#1b5757;stroke-width:1.5}
+.proof-path strong{display:block;margin-top:.22em;font-weight:500;color:#823d1e}
+@media(min-width:821px){
+  .leaf .copy [data-part=verification] .rail{display:flex;flex-direction:column}
+  .leaf .copy [data-part=verification] .proof-path{max-width:262px;align-self:start;margin-inline:0}
+}
+@media(max-width:820px){
+  .leaf .copy [data-part=verification] .proof-path{font-size:clamp(13px,3.35vw,15px)}
+}
+
+/* The same circle and diamond occur at the same test conditions in both
+   the feasibility plot and the drawing of the resulting review. */
+.study-plot .finer,.study-plot .dimension,.study-plot .reading-rays,.study-plot .separate-tests{
+  fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round
+}
+.study-plot .finer{stroke:#486560;opacity:.55;stroke-width:.75}
+.study-plot .dimension{stroke:#9f592b;stroke-width:1.15}
+.study-plot .reading-rays{stroke:#164d4d;stroke-dasharray:1 2;opacity:.78}
+.study-plot .separate-tests{stroke:#9f4927;stroke-width:1;opacity:.78}
+.study-plot .grid-rule{stroke-opacity:.23}
+.study-plot .trial-ring{stroke-width:1.15}
+.copy [data-part=materials] .trial-key{
+  display:inline-flex;align-items:center;gap:.68em;color:#1c5454;
+  white-space:nowrap;font-weight:600;
+}
+.trial-key::before{content:"";width:.68em;height:.68em;box-sizing:border-box;display:inline-block;flex:none}
+.trial-key.key-A::before{background:currentColor;border-radius:50%;outline:1px solid;outline-offset:2px}
+.copy [data-part=materials] .key-B{color:#96391d}
+.trial-key.key-B::before{transform:rotate(45deg);border:1.6px solid currentColor}
+@media(min-width:651px){.copy [data-part=materials] .trial-key{margin-left:3px}}
+@media(forced-colors:active){
+  .copy .sensor-study .sensor.active,.reading-bar .hit,.trial-key::before{background:CanvasText}
+  .copy .sensor-study .sensor.active{border-color:CanvasText}
+  .copy :is(.bound-upper,.bound-lower){border-top:1px solid}
+  .copy .bound-upper::after{border-color:CanvasText;background:CanvasText}
+  .copy .bound-lower::after{border-color:CanvasText;background:Canvas}
+}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  .ink-read .paired,.ink-read .reading-bar .hit{animation:read-pair .64s ease-out both}
+  .sensor-study.ink-read tr:nth-child(3),.ink-read .reading-bar .hit:nth-child(3){animation-delay:.32s}
+  .sensor-study.ink-read tr:nth-child(4),.ink-read .reading-bar .hit:nth-child(4){animation-delay:.64s}
+  .ink-read .check-feed{stroke-dasharray:1;animation:check-line .85s cubic-bezier(.35,.4,.38,1) both}
+  .ink-read .check-nexus{animation:check-join .8s .68s ease both}
+  .ink-read .scale-steps{animation:read-scale 1.05s ease both}
+  .ink-read .scale-steps::before,.ink-read .scale-steps::after{animation:none}
+  .ink-read .trial-key::before{animation:study-ink .84s .38s ease both}
+}
+@keyframes read-pair{0%,100%{box-shadow:inset 0 0 0 0 #ba713300}36%{box-shadow:inset 0 0 0 1px #ab653278}}
+@keyframes check-line{from{stroke-dashoffset:.93}to{stroke-dashoffset:0}}
+@keyframes check-join{0%,100%{fill:#f8f5ea}45%{fill:#e4bc83}}
+@keyframes read-scale{from{opacity:.42}to{opacity:1}}

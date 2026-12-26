@@ -153,11 +153,6 @@ noscript a{position:fixed;inset:0;display:grid;place-items:center;z-index:5;back
   #catalog a:hover path{stroke:#fffaf0}
   #catalog a.browse-all:hover:not(:active){transform:translateY(-2px);box-shadow:0 5px 12px #2b190b2e}
   #catalog a.browse-all:hover svg{transform:translateX(.23em)}
-  #folio>div{transition:translate .38s cubic-bezier(.2,.72,.25,1)}
-  #edition:has(.browse-graph:hover) #folio>div:nth-child(3){translate:-4% -5%}
-  #edition:has(.browse-quantum:hover) #folio>div:nth-child(4){translate:1% -4%}
-  #edition:has(.browse-computational:hover) #folio>div:nth-child(2){translate:4% -5%}
-  #edition:has(.browse-original:hover) #folio>div:nth-child(1){translate:-6% -4%}
 }
 #story.compact #catalog{left:57%;width:37cqw;--title:4.18cqw}
 #story.narrow{
@@ -178,30 +173,107 @@ noscript a{position:fixed;inset:0;display:grid;place-items:center;z-index:5;back
 }
 #story.short:not(.narrow) #catalog .browse-all{height:var(--rows);font-size:min(1.85cqw,3.2svh)}
 
-/* The hand-off sits in the clear area under the Research title. */
-#onward{
-  position:absolute;z-index:2;left:50%;bottom:max(12.8svh,65px);
-  transform:translateX(-50%);white-space:nowrap;visibility:hidden;opacity:0;
-  display:flex;align-items:center;flex-direction:column;gap:13px;padding:9px 12px;
-  font:550 clamp(11px,.91cqw,16px)/1.2 var(--text);letter-spacing:.205em;text-indent:.205em;
-  color:#1c3536;text-transform:uppercase;text-shadow:0 0 11px #fffcf4,0 1px 2px #f8f4e6;
+/* One gesture for mouse, trackpad and touch. The leaf travels up.
+   The down arrow shows where the story continues. */
+#story #origin #onward{
+  --brass:#a16c27;--hand:clamp(42px,6.7svh,66px);
+  position:absolute;z-index:2;left:50%;bottom:auto;
+  top:calc(84.5svh - 24px - var(--shelf,0px)*.5);
+  transform:translate(-50%,-50%);isolation:isolate;
+  white-space:nowrap;visibility:hidden;opacity:0;min-height:44px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:4px 14px;gap:clamp(4px,.8svh,9px);
+  font:600 clamp(13px,1.13cqw,20px)/1.25 var(--text);
+  letter-spacing:.155em;text-indent:.155em;text-transform:uppercase;
+  color:#142f32;text-shadow:0 1px 3px #fffdf6,0 0 9px #fffdf6;
 }
-#onward svg{width:21px;height:34px;color:#863619;stroke-width:1.18}
-#onward circle{fill:currentColor;stroke:none}
-#onward.up svg{transform:rotate(180deg)}
-#onward:not([inert]) circle{animation:trace 2.65s cubic-bezier(.44,0,.32,1) 3}
-@keyframes trace{
-  0%,15%{transform:translateY(0);opacity:1}
-  55%{transform:translateY(21px);opacity:1}
-  70%,78%{transform:translateY(25px);opacity:0}
-  79%{transform:translateY(0);opacity:0}
-  100%{transform:translateY(0);opacity:1}
+#story.narrow #origin #onward{top:calc(82svh - 24px - var(--shelf)*.5)}
+#onward::before{
+  content:"";position:absolute;inset:-24% -20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#fffaf0f5 15%,#fffaf0df 44%,#fbf6e7a6 67%,transparent);
 }
-#onward:hover{color:#94361d}
+#story #origin #onward .gesture{width:var(--hand);height:var(--hand);stroke-width:1.95;overflow:visible}
+#onward .page{fill:#fffaf0}
+#onward .ruling{stroke-width:1.45;opacity:.64}
+#onward .join{stroke:var(--brass);stroke-width:1.4}
+#onward .join circle{stroke:none;fill:var(--brass)}
+#onward .contact-ring{transform-origin:26px 27px;stroke:var(--brass);opacity:0}
+#onward .finger{fill:#fffaf0;stroke-width:2.1}
+#onward .index{fill:var(--brass);stroke:none}
+#story #origin #onward .below{width:1.33em;height:1.33em;stroke:var(--brass);stroke-width:1.65}
+#story #origin #onward:is(:hover,:focus-visible){color:#77501a}
+@media(max-height:680px),(max-width:1009px) and (max-height:720px),(max-width:1009px) and (min-aspect-ratio:93/100){
+  #story #origin #onward{
+    --hand:clamp(32px,6.1svh,41px);
+    flex-direction:row;gap:11px;font-size:clamp(12px,1.5cqw,15px);letter-spacing:.12em;
+  }
+  #story:not(.narrow) #origin #onward{top:calc(83svh - 24px - var(--shelf)*.5)}
+}
+/* Accommodate the bottom navigation in low tablet windows. */
+@media(max-width:1009px) and (min-height:501px) and (max-height:760px) and (min-aspect-ratio:93/100){
+  #story:not(.narrow) #origin.registered .card[data-place="1"]{top:min(60%,calc(72svh - var(--shelf) - 6px))}
+  #story:not(.narrow) #origin.registered .card[data-place="1"] h2{font-size:min(6.8cqw,9.5svh)}
+  #story:not(.narrow) #origin #onward{
+    top:min(calc(84.4svh - 22px - var(--shelf)*.5),calc(99.4svh - var(--shelf) - 73px));
+  }
+}
+@media(orientation:landscape) and (max-height:500px){
+  #story:not(.narrow) #origin #onward{
+    top:auto;bottom:calc(max(env(safe-area-inset-bottom),var(--shelf)) + 48px);
+    transform:translateX(-50%);padding:0 6px;gap:6px;--hand:31px;font-size:11px;
+  }
+  #story:not(.short):not(.narrow) #origin #onward{bottom:calc(var(--shelf) + 65px)}
+}
+@media(orientation:landscape) and (max-width:730px) and (min-height:421px) and (max-height:500px){
+  #story #origin.registered .card[data-place="1"]{top:min(59.5%,calc(69svh - var(--shelf) - 8px))}
+}
+/* The slim landscape controls share one row with the cue. */
+@media(orientation:landscape) and (max-width:730px) and (max-height:420px),
+      (orientation:landscape) and (max-width:1009px) and (max-height:342px){
+  #story.short:not(.narrow) #origin #onward{
+    left:calc(75% - env(safe-area-inset-right)*.5);
+    bottom:max(var(--shelf),env(safe-area-inset-bottom));padding:0;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  #origin.landed.demonstrating{
+    --beat:2.4s cubic-bezier(.33,0,.22,1) 2;
+  }
+  .landed.demonstrating #onward .finger{animation:guide-swipe var(--beat)}
+  .landed.demonstrating #onward .contact-ring{animation:guide-ring var(--beat)}
+  .landed.demonstrating #onward .sheet-lines{animation:guide-lines var(--beat)}
+  .landed.demonstrating #onward .below{animation:guide-below var(--beat)}
+  /* Individual transforms leave the optical registration untouched.
+     The slight extra coverage keeps the lower edge outside the frame. */
+  .landed.demonstrating #bench{animation:guide-paper var(--beat)}
+}
+@keyframes guide-swipe{
+  0%,100%{transform:translate(0,0)}
+  16%,27%{transform:translate(-2px,-2px)}
+  49%,57%{transform:translate(-2px,-16px)}
+  70%{transform:translate(7px,-9px)}
+  90%{transform:translate(0,0)}
+}
+@keyframes guide-ring{
+  0%,14%{transform:scale(.28);opacity:0}
+  18%{opacity:1}
+  35%,100%{transform:scale(1.4);opacity:0}
+}
+@keyframes guide-lines{
+  0%,27%,96%,100%{transform:translateY(0)}
+  49%{transform:translateY(-14px);animation-timing-function:ease-out}
+  62%,72%{transform:translateY(-18px)}
+}
+@keyframes guide-below{
+  0%,42%,90%,100%{transform:translateY(0)}
+  64%{transform:translateY(3px)}
+}
+@keyframes guide-paper{
+  0%,27%,96%,100%{translate:0 0;scale:1}
+  49%{translate:0 calc(-.46svh * var(--cue-lift));scale:calc(1 + .011 * var(--cue-lift));animation-timing-function:ease-out}
+  62%,72%{translate:0 calc(-.6svh * var(--cue-lift));scale:calc(1 + .014 * var(--cue-lift))}
+}
 #reprise{visibility:hidden}
-#story.narrow #onward{bottom:max(13.8svh,calc(60px + env(safe-area-inset-bottom)))}
-#story.short #onward{bottom:45px;padding-block:4px;gap:5px}
-#story.short #onward svg{height:23px}
 
 /* A brass scale. The six intervals match the six scrolls from Research
    through the four topics and the papers to the beginning of Technology. */
@@ -298,11 +370,8 @@ html:has(> body[data-page=film] > .mast:not(.arrived)){scroll-padding-bottom:0}
 #origin.registered .card[data-place="1"]{top:62.1%;color:#13282d;text-shadow:0 0 .28em #fffdf7,0 0 .52em #fffdf7}
 #origin.registered .card[data-place="1"] h2{font-size:min(6.8cqw,10.5svh)}
 #origin.registered .card[data-place="1"] p{font-size:min(2.18cqw,3.16svh);margin-top:1.6svh}
-#origin.registered #onward{bottom:max(10.95svh,52px);gap:6px}
 @media(max-height:635px){
  #origin.registered .card[data-place="1"]{top:59.5%}
- #origin.registered #onward{gap:3px;bottom:48px}
- #origin.registered #onward svg{height:23px}
 }
 
 #origin.registered .card[data-place="1"]::before{
@@ -390,7 +459,7 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 
 /* The plate includes its paper and cast shadows. The drawing's optical
    centre is 25.5% from the left, constant through all three shots. */
-#story #edition #tool-plate {
+#story #edition :is(#tool-plate,.instrument-draft) {
   position:absolute;left:0;top:0;width:100%;height:100%;
   aspect-ratio:auto;transform:none;mix-blend-mode:normal;
   pointer-events:none;overflow:hidden;
@@ -401,20 +470,33 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
   object-fit:cover;object-position:25.5% center;
   transform:none;mask-image:none;
 }
-#tool-plate:not(.exposed) #kinetic,#tool-plate.exposed img {opacity:0}
-#edition :is(#catalog,#folio) {z-index:1}
+#tool-plate:not(.exposed) #kinetic,#tool-plate.exposed img:not(.print-base) {opacity:0}
+/* The drafting plane uses exactly the same crop as the moving lens. */
+#story #edition .instrument-draft {mix-blend-mode:multiply}
+.instrument-draft canvas{position:absolute;top:50%;left:25.5%;height:max(100%,45cqw);
+  width:auto;transform:translate(-50%,-50%);pointer-events:none}
+.narrow .instrument-draft canvas{top:51.2%;left:50%;height:100%}
+@media (forced-colors:active),(prefers-contrast:more),(prefers-reduced-motion:reduce){
+ .instrument-draft{display:none}
+}
+/* Each film stays below its caption even at full opacity. Otherwise the
+   mobile canvas at z=1 escapes its parent just as the camera stops. */
+#edition #tool-plate {isolation:isolate;z-index:0}
+#edition :is(#catalog,#folio,.card.end) {z-index:1}
 #edition #steps {z-index:2}
 /* A shorter plate protects the right-hand text on squarer screens.
    Feather the paper alone into the underlying opal at the cut edges. */
-#story.compact #edition #tool-plate {
+#story.compact #edition :is(#tool-plate,.instrument-draft) {
   height:min(100%,65cqw);top:50%;transform:translateY(-50%);
   mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 89%,transparent);
 }
-#story.narrow #edition #tool-plate {
-  width:min(222cqw,104svh);height:auto;aspect-ratio:20/9;
+#story.narrow #edition :is(#tool-plate,.instrument-draft) {
+  width:min(111cqw,50svh);height:auto;aspect-ratio:9/8;
   left:50%;top:calc(26svh + var(--bar)*.5 - var(--shelf)*.28);
-  transform:translate(-25.5%,-50%);
-  mask-image:radial-gradient(ellipse 27% 52% at 25.5% 50%,#000 76%,transparent 99%);
+  transform:translate(-50%,-50%);mix-blend-mode:multiply;
+  mask-image:linear-gradient(transparent,#000 12%,#000 86%,transparent),
+    linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask-composite:intersect;
 }
 /* Focusing a control at the lower edge must not scroll the drawing inside
    its sticky frame. Keep all motion on the main document's scroll axis. */
@@ -425,7 +507,7 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 #story.secured #bench{isolation:isolate}
 #story.secured :is(#bench #plate,#tool-plate #kinetic){opacity:0;transition:none}
 #story.secured #bench #exposure{z-index:3}
-#story.secured #bench .atlas-print{background-image:url('/phone-prints.webp');background-repeat:no-repeat}
+#story.secured #bench .atlas-print{background-image:url('/phone-prints.webp?v=press2');background-repeat:no-repeat}
 #story.secured #bench .paper-dissolve{z-index:2;background-size:cover}
 #story.secured .proof-motion{pointer-events:none;z-index:1}
 #story.secured .proof-motion[hidden]{display:none!important}
@@ -436,8 +518,8 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
 #story.secured #edition #tool-plate img{opacity:1}
 #story #folio .print-base{display:none}
 #story.secured #folio>div{aspect-ratio:1250/1768}
-#story.secured #folio>div:not(.complete) .print-base{display:block}
-#story.secured #folio>div:not(.complete) img:not(.print-base){display:none}
+#story #folio>div:not(.complete) .print-base{display:block}
+#story #folio>div:not(.complete) img:not(.print-base){display:none}
 #story.narrow #edition .card[data-place="1"]{
   top:55%;isolation:isolate;color:#13282d;text-shadow:0 0 .28em #fffdf7,0 0 .52em #fffdf7
 }
@@ -445,10 +527,6 @@ html[lang=ja] #story.narrow #edition .card.end .scope .phrase {display:block}
   inset:-20% -20% -40%;background:radial-gradient(ellipse closest-side,#fffdf7dd,transparent)
 }
 #story.narrow #edition .card[data-place="1"] p{margin-top:1.4svh}
-@media(max-height:720px){
- #story.narrow #origin #onward{flex-direction:row;gap:9px;padding-block:5px;min-height:44px}
- #story.narrow #origin #onward svg{height:25px}
-}
 
 html[lang=ja] #story.narrow #edition .card.end :is(.proposition,.scope,.fields){
   font-family:var(--mincho);font-weight:500;letter-spacing:.025em;font-feature-settings:"palt"
@@ -458,7 +536,7 @@ html[lang=ja] #story.narrow #edition .card.end :is(.proposition,.scope,.fields){
 @media(max-width:1009px) and (max-height:680px) {
   #story.narrow #edition .card.end { top:calc(64% - var(--shelf)*.64) }
   #story.narrow #edition .card.end .end-link { margin-top:0 }
-  #story.narrow #edition #tool-plate {top:calc(24svh + var(--bar)*.5 - var(--shelf)*.28)}
+  #story.narrow #edition :is(#tool-plate,.instrument-draft) {width:min(101cqw,42svh);top:calc(25.3svh + var(--bar)*.5 - var(--shelf)*.28)}
 }
 @media(max-width:1009px) and (max-height:500px) and (orientation:landscape) {
   #story.short #edition .card.end {top:calc(49% - var(--shelf)*.5)}
@@ -470,4 +548,31 @@ html[lang=ja] #story.narrow #edition .card.end :is(.proposition,.scope,.fields){
 @media(max-width:1009px) and (max-height:600px) {
   #story.narrow #edition .card.end :is(.scope,.fields){font-size:clamp(11.5px,2.16svh,3.85cqw)}
   #story.narrow #edition .card.end .proposition{font-size:clamp(13px,2.68svh,4.82cqw)}
+}
+
+/* The fore-edge moves with its own leaf. No additional raster texture. */
+#folio>div::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(96deg,#7854370e,#fff9de14 2%,transparent 6%),
+    linear-gradient(173deg,transparent 88%,#98683408 98%,#63463213);
+  box-shadow:inset 0 1px #fffdf1c9,inset 1px 0 #fffef69e,
+    inset 0 -1px #664c302e,0 1px #f3ecdc,0 2px #7354364a;
+}
+@media(prefers-reduced-motion:reduce){
+  #origin #exposure{animation:none}
+  #story #folio>div{transition:none;translate:none}
+}
+
+/* Multiply into the opal on the sticky plane, including on WebKit. */
+#story.narrow #origin.landed{background:var(--opal)}
+/* First light · a very low exposure of each actual opening at 0.56s.
+   Only the pre-roll animates. No network or script clock, including on a cold load. */
+#film .first-light{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #film .first-light{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;opacity:1;transition:opacity .61s ease-in,visibility 0s .64s}
+ #film.ready .first-light{opacity:0;visibility:hidden}
+ .first-light::before{content:"";position:absolute;inset:0;background:center / cover no-repeat url("data:image/webp;base64,UklGRvwDAABXRUJQVlA4IPADAABQFQCdASoAAZAAPj0ejUUiIaEQJEAgA8S0tvIDfwdBgWaxXo903WbU5mI1THVAC3vB51M+y1Itym9RqagI1k1ATK3J878mO8Wev9zcydZoVAAjQT0KFTnomURHNYPDKwQhZVyu4lDbvgKZFyrjnFphjuHaUwg42BsmxC5JWdB/h1BQU0SHkxmhscEArTM0lZVHZWVztF27RdtwLLk3Sjd9CsaNsvnOPRB4Qqi87qb1VZiFQAD+/keA6fcuaXOAAQcQtTDpKdsCe8u5OJlEAIk8eMPbEKKbQdv9khm6A/8XJbz8LvqyxBcXRJcfuQGOeeUgDLwkGKZCIAKknNUnEjwALHoKqfiW9FxFbk4dqmOk0Jb4pxI7mnRtZpBJ7ITkzHTufPz597G9dWmLSTBeSMRm6dNYcQJXcO5b2GJUcxPERFNFsEgsDtM4hNx9UIl41V/r5wNcVR9IEelhxcWUkOw5IIMzKDQFt6/INNiXfIbk16Fe1vwBD2RVofolILkQq8GmwQJQJkB6YK+ABFU+drmYRMx1RpOYG04lGgEYQLzGo5HrUoCdYD4n0R4k8VJoJkermKF9LmpN+RZMGzM30EpCGtTGZ0/ratLa4tv5WoCy/PdKh5TYNkcuivtve/rhch5/wqzz+KMlqRsmL45FJ1TTo7wVt7cq+qk6kPU4KT43+bdywczvXHlOP9j6nn/X8MqdhVbvsXwNsKoWhpMZGglwWR8arD2e+ZwS75PPvPvsbXBrgWrQzIIKYQQgcG3/gfcfuObHHAR/7/OLhuHPGAlZM6VIP+ySw3DrTnQ2+QWgPeRzFwbpxYeZJUGd4Hyt4RK+BvXBWWAVjEnlEkW45JYUvidBbJYnrv6QxQ8kDqq5DGgdOirV/WqjevXosaDCiZdT35qLXZK5bPbWdffrJAuGYOqA+bd5W4pHcNWJ2Tnx5DcQepr3dy/WKMNoEkFu7kkI5hRfHIUAvz32yIT3NwhreTld2RGkVCAzwtSrEESU5okBtLE7NjAzSIErgBcVKCn9WxvifSXtIL+lgxUZ8obH8rIc3MuxF1VtXrXFvn44CJ/F7Gw1NR6vmE7d61jOEzjXF4SCJbS3xKyXjrR8kH4qIvacFQhoCYENgnXX7o0c9jOCgMZQaNWqc700ANe37tcyWfTviKfGx9oky0sMq8ZLQp/HraKjDgWypXJduw9EwwK4Xs+Z/fwVt+PQaj5QQMzr9+GxfFJRhKpefsqV0BMxrxJymOYF41gDMEv6DkY0FHq8iIAOeBTgNno+JrMxBKaE2Dimf3ABg+95iQrABODbUYkbYWLA3Gi9sGZgvVkyoaprRvbrMJfvpVkJVxbSAAA=");mask-image:radial-gradient(ellipse closest-side,#000 12%,transparent 85%);animation:first-exposure 3.6s .22s cubic-bezier(.2,.58,.26,.97) both}
+ @media(max-aspect-ratio:93/100){.first-light::before{background-image:url("data:image/webp;base64,UklGRqQDAABXRUJQVlA4IJgDAACwFQCdASqQAAABPj0ejUUiIaEQRCwgA8S0tuCP3ymOEgahTT6tu3sVl6VvSG6zoNiEwA5wKBjVQXEmuV/bbLlw2XEvM3Llx2tUZ+Onk0iYFWs0iu+iKs2rt8aOGpvuU2UW+Ban0aAewITThx7/IqwNH5CfVeX9qzFnhBjpJwqYd78zjZZtTzEwr3pLdJFEUtfeDvVC/V1gFwwEIPVXQwnCPRbJuEO5Z/0kFLE+py5crfhMAOw+kAD+/keAAuZCzqWW1OAABsauqyklaCoLD4Z3AGIDldoZ25BQCMLEOcmzvvPzUxyuUTReSCxhCoqh1xNjD9o7tgPZxbRVOWmbuK9ysFviUZJmobgRfbjwSLnn03Wu+2drjZuCT1Dp6amV2dbXu3bNs7KbnqRLuzq/TcSdFzbbfDe2KyGRQhcH+7BwVi1KzeTNDpJsDAL8ZIvIXf/2k4UUe6fUkvZrabp5/RWoHyUvBYFHhkOHy+xVi+dTThoJySh1CsomPiZ2s5A6eM6elup9hjrAKnUbwG0Vm85MXCEXkKkXfNeqxNY+Ew8azJVLxMNdleARN6LKyOdGTRwocDta9V8fWqry0Rcka2k/9nrArOAqxnitG821Bh0KuhNR+ZFr7MJSI+m05nOE+I4qpg6EEEYkPFLuf2gig7P/IHZgvIL1crci+sWVwvhsjsCnfsHaYJotnndNwxWClP0YBU6T8lPRjtnHOddk32cQwDrkB0P4nc2CupVKkSnBoC3E9LfaMHaJfEzI5zs+SRHe8BB80GrlhGKlVoirMeFbLq36l4Z4oyeqGhHGhOXQtbJDZiwGHfQl3EyWPp/cBJDAdOWNvDZE8BZcMqwI36ms279dshZr+rXrgbBci5OQtbjj/WSCrm1LI7KPb0S3LMTl4GZaAYTQikZg1hMSUnaaIDJsmCXteoCtKuJ7rjjMhbJawogiKLkvUWJ1zc27F7xlRwccflqDoGqErbehJcxWqx6WNPadTJ3FW5tJyzHewD1A6c/GtWTv3vD7oEDLqVZy2OJUEoJhFgNMuphJ+KjjKM731NSVeEGSAQ3isLcWuXVERJwJCwEJDHnqAFqrpOQHc2+WXNj8P/Ut6JYn6yNSdJfw7x1icwoMv9czHpLYMTPyqxD2IVaaPvEuYwJ4bO1t2rE3Fcwm0K7MljTjCYOOQcKgos/joUo0C45uXa3dOZmoQg3nhlCrEdy2Ha7IrfFYnXa5WKgAAA==")}}
+ #origin.landed .first-light{display:none}
+ @keyframes first-exposure{from{opacity:0;transform:scale(.54)}38%{opacity:.42}to{opacity:.64;transform:scale(1)}}
 }

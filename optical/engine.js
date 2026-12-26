@@ -1,8 +1,8 @@
-import {header,markFS,postFS} from './shaders.js';
+import {header,markFS,postFS} from './shaders.js?v=press2';
 import {camera} from './camera.js';
-import {createCrystal} from './crystal.js';
-import {createLiquid} from './liquid.js';
-import {createOptics} from './optics.js';
+import {createCrystal} from './crystal.js?v=press2';
+import {createLiquid} from './liquid.js?v=obs1';
+import {createOptics} from './optics.js?v=etch1';
 const full='void main(){vec2 a=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(2.*a-1.,0.,1.);}';
 export async function build(gl){
  if(!gl || !gl.getExtension("EXT_color_buffer_float")) throw Error('WebGL 2 / HDR');
@@ -58,7 +58,7 @@ export async function build(gl){
  }
  const rows=await notes;
  if(rows.byteLength!==1048576)throw Error('Paper');
- texture(5,2048,512,gl.R8,true);
+ const margin=texture(5,2048,512,gl.R8,true);
  gl.texSubImage2D(T,0,0,0,2048,512,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(rows));gl.generateMipmap(T);
  const mask=texture(3,1024,1024,gl.R16F),plate=target(mask);
  gl.viewport(0,0,1024,1024);gl.disable(gl.DEPTH_TEST);quad(mark);
@@ -71,6 +71,16 @@ export async function build(gl){
   if(!scene)return;
   gl.deleteFramebuffer(stage);gl.deleteRenderbuffer(z);gl.deleteTexture(scene);gl.deleteTexture(behind);
   scene=behind=z=stage=null;sw=sh=0;
+ }
+ // Called only when the projection surface has retired. A replay
+ // constructs fresh geometry and targets using the same WebGL context.
+ function dispose(){
+  gl.bindFramebuffer(FB,null);gl.bindVertexArray(null);gl.useProgram(null);
+  release();
+  crystal.dispose();liquid.dispose();optics.dispose();
+  gl.deleteProgram(post);loc.clear();
+  gl.deleteFramebuffer(cast);gl.deleteTexture(shadows);
+  gl.deleteTexture(mask);gl.deleteTexture(margin);
  }
  function allocate(W,H){
   if(sw===W&&sh===H)return;
@@ -96,9 +106,12 @@ export async function build(gl){
    gl.bindFramebuffer(FB,null);gl.disable(gl.DEPTH_TEST);
    unit(0,scene);gl.generateMipmap(T);
   } else {
+   // The print phase never samples uScene. Keep the sampler complete
+   // without retaining the two full-size 16-bit plates or their depth.
+   release();unit(0,mask);
    gl.bindFramebuffer(FB,null);gl.viewport(0,0,w,h);gl.disable(gl.DEPTH_TEST);
   }
   quad(post);
  }
- return {draw,release};
+ return {draw,release,dispose};
 }

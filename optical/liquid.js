@@ -336,7 +336,8 @@ export function createLiquid({gl,program,bind}) {
   const seeds = makeSeeds(gl);
   const vao = gl.createVertexArray();
   const indexBuffer = gl.createBuffer();
-  const indices = new Uint32Array(384*320*6);
+  const indexCount = 384*320*6;
+  const indices = new Uint32Array(indexCount);
   let cursor = 0;
   for (let y=0; y<320; y++) {
     for (let x=0; x<384; x++) {
@@ -364,7 +365,7 @@ export function createLiquid({gl,program,bind}) {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindVertexArray(vao);
       if (Math.fround(u)<Math.fround(.3)) {
-        gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);
+        gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_INT,0);
       } else {
         gl.drawArrays(gl.TRIANGLE_STRIP,0,6);
       }

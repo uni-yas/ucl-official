@@ -406,7 +406,13 @@ void main(){
  float sweep=atan(P.y,P.x)+.7-2.5*dolly;
  float exposure= .19+.63*fall(sin(sweep)/.64)+.37*fall(sin(sweep+1.43)/.38);
  exposure*=.57+.65*S(7.,56.,P.z)+.13*patina;
- float knurl=S(.16,.84,sin(a*660.))*(1.-S(.93,2.2,fwidth(a)*661.));
+ // Differentiate the local polar basis before wrapping the scale. At the
+ // seam a discontinuous 2pi jump used to select the coarsest texture mip.
+ vec2 dr=vec2(dFdx(r),dFdy(r));
+ vec2 tangent=vec2(-C.y,C.x)/max(dot(C.xy,C.xy),.0001);
+ vec2 da=vec2(dot(tangent,dFdx(C.xy)),dot(tangent,dFdy(C.xy)));
+ float footprint=(abs(da.x)+abs(da.y))*660.;
+ float knurl=S(.16,.84,sin(a*660.))*(1.-S(.93,2.2,footprint));
  if(m==15)N=normalize(N+vec3(C.y/r,-C.x/r,0.)*.35*(knurl-.3));
  vec3 tint=vec3(.672,.397,.184);
  float surface=.53,rough=.072;
@@ -425,12 +431,16 @@ void main(){
  // Engine-turned finish. Fine facets and brass infill inside the outer annuli.
  if(m==11&&(k==1||k==3)){
     vec2 uv=vec2(fract(.5+a/tau+.5/36.),.5+((k==1?167.85:287.76)-r)*.098);
-    float ink=(uv.y<.02||uv.y>.98)?0.:texture(uDial,uv).r;
+    float ink=(uv.y<.02||uv.y>.98)?0.:textureGrad(uDial,uv,vec2(da.x/tau,-.098*dr.x),vec2(da.y/tau,-.098*dr.y)).r;
     tint=mix(tint,vec3(.012,.022,.026),ink);
  }
  if(m==7||m==4||m==1||m==13){
     float wave=sin(24.*a+.8*sin(a*4.));
     float h=cos(r*1.23+2.*wave)+cos(r*1.23-2.*wave);
+    // Fade only relief whose pitch can no longer be sampled.
+    float width=1.23*(abs(dr.x)+abs(dr.y))+.08*footprint;
+    float resolved=1.-S(1.45,3.14,width);
+    h*=resolved;
     float engraving=S(.97,1.86,h);
     float gate=S(.77,.98,abs(N.z))*S(192.,202.,rad);
     tint*=1.+gate*(.041*h+.38*engraving);

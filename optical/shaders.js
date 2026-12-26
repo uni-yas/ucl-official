@@ -857,13 +857,18 @@ void main(){
   vec3 wide=softLight(g,max(lv,7.46+s));
   vec3 body=mix(fine,soft,S(.12,1.43,lv));
   lit=body*.83+diff*.085+haze*.068+wide*.043;
+  // Re-use the two blur levels. Resolve machined edges in the focal plane
+  // without sharpening bokeh, paper or the central mark during registration.
+  lit+=clamp(body-soft,vec3(-.045),vec3(.18))*.077*
+       (1.-S(.24,1.32,lv))*S(.2,1.4,U)*(1.-S(9.0,10.35,U));
+  lit=max(lit,vec3(0.));
   lit*=1.-.86*dot(uv-.5,uv-.5);
   lit+=(1.-S(1.7,3.9,U))*(.11*diff+.068*haze+.078*wide);
  }
  vec3 rgb=printLight(lit);
  if(U>3.94)rgb=expose(rgb,uv,size,U);
  float grain=rand1(uint(gl_FragCoord.y)*uint(size.x)+uint(gl_FragCoord.x)+113u*uint(min(U,12.)*24.))-.5;
- float dithering=.003+.012*S(0.,.42,rgb.g)*(1.-S(2.5,6.96,U));
+ float dithering=.003+.008*S(0.,.42,rgb.g)*(1.-S(2.5,6.96,U));
  color=vec4(saturate(rgb+grain*dithering),1.);
 }
 `;

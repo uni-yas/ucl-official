@@ -110,3 +110,23 @@ html[lang=ja] .paper-pick h2{font:500 clamp(22px,2.6vw,39px)/1.52 var(--mincho);
  .paper-pick:target{grid-template-columns:1fr;padding:28px 0 40px}
  .paper-pick img{width:120px;margin:0 0 20px}
 }
+
+/* A deep link lands on the etched rule. Let the dark ink feather out
+   from the brass marks on that very line, without displacing the text. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (prefers-contrast:no-preference){
+ .edition .leaf .copy section[data-anchor]:target::before{animation:none}
+ .edition .leaf .copy section[data-anchor]:target::after{
+   content:"";pointer-events:none;position:absolute;top:-1px;left:42px;
+   width:min(48%,258px);height:1px;opacity:0;transform-origin:left center;
+   background:linear-gradient(90deg,#99512e 0%,#684125c9 18%,#23484b9c 46%,transparent);
+   animation:landing-ink .52s cubic-bezier(.25,.67,.34,1) .06s;
+ }
+ @media(max-width:820px){
+   .edition .leaf .copy section[data-anchor]:target::after{left:32px}
+ }
+ @keyframes landing-ink{
+   from{opacity:0;transform:scaleX(.03)}
+   30%{opacity:.86}
+   to{opacity:0;transform:scaleX(1)}
+ }
+}

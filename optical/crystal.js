@@ -230,9 +230,21 @@ void main() {
   float flash=fall((age-.405)/.192);
   vec2 warp=(refl.xy*.009+N.xy*.036)*min(size.x,size.y)/size;
   vec3 bounce=textureLod(uBehind,uv+warp*vec2(1.,-1.),1.1+seed*2.).rgb;
+  // Small separation at grazing incidence, within the existing facet.
+  // Keep the existing reflection in the economy pass.
+  if(quality>.88 && tip){
+    vec2 split=warp*vec2(1.,-1.);
+    vec2 fringe=normalize(split*size+vec2(.0001,0.))*(.34+.82*fre)/size;
+    vec3 bands=vec3(textureLod(uBehind,uv+split-fringe,.85+seed).r,
+                    bounce.g,textureLod(uBehind,uv+split+fringe,.85+seed).b);
+    bounce=mix(bounce,bands,.18+.28*fre);
+  }
   vec3 inv=textureLod(uBehind,uv,.2).rgb;
   vec3 spec=light*(.089+fre*.28+.032*bevel)*(.19+.81*direct);
   vec3 rgb;
+  // A second, narrow return from the bevel follows the actual reflection.
+  float rimLight=fall((dot(refl,vec3(.301,.857,.418))-.962)*64.);
+  spec+=mix(ice,gold,seed)*(.012+.09*fre)*direct*rimLight*bevel;
   if(tip) {
     float impulse=wash+.26*glare;
     vec3 transmitted;
